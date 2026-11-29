@@ -1,0 +1,56 @@
+# 09 — Glosarium dan Keputusan
+
+## A. Glosarium
+
+| Istilah | Arti |
+|---|---|
+| **TPS** (Transaction Processing System) | Modul transaksi rutin: penjualan, status, pembatalan, stok, pembelian |
+| **OAS** (Office Automation System) | Modul dokumen: nota, order slip, dokumen pembelian, laporan harian |
+| **KMS** (Knowledge Management System) | Modul pengetahuan: resep, SOP, panduan masalah |
+| **MIS** (Management Information System) | Dashboard indikator untuk manajer |
+| **Transaksi** | Satu pesanan pelanggan yang dibayar di kasir (`transaksi_penjualan`) |
+| **Rincian / item** | Baris produk dalam transaksi (`detail_penjualan`) |
+| **Resep (terstruktur)** | Daftar bahan dan takaran per 1 porsi produk (`resep_bahan`); dasar pengurangan stok |
+| **Takaran** | Banyaknya bahan untuk 1 porsi (`jumlah_takaran`) |
+| **Mutasi stok** | Satu catatan perubahan saldo bahan (`mutasi_stok`); kumpulan mutasi satu bahan = **kartu stok** (DP4) |
+| **Ambang minimum** | Batas stok; di bawahnya bahan berstatus **Menipis** |
+| **Order slip** | Lembar pesanan untuk dapur (DP2), bernomor sama dengan transaksi |
+| **Nota** | Bukti pembayaran untuk pelanggan (DP1) |
+| **Log status** | Riwayat perubahan status transaksi (`log_status_transaksi`) |
+| **Status final** | Selesai atau Dibatalkan; tidak bisa diubah lagi |
+| **Tanggal simulasi** | Sabtu, 28 November 2026 — tanggal fiktif yang dipakai di seluruh laporan |
+| **F1–F8** | Kode aliran integrasi antarmodul di laporan (contoh F1 = resep KMS dipakai TPS, F3 = perubahan stok) |
+| **KF / KNF** | Kebutuhan fungsional / nonfungsional (laporan Tabel 12 dan 13) |
+| **TR / DP / PN / LM** | Kode transaksi rutin / dokumen penting / pengetahuan / laporan manajerial di laporan |
+| **AB-xx** | Kode aturan bisnis di `02-aturan-bisnis.md` |
+| **UJ-xx** | Kode kasus uji di `06-kasus-uji.md` |
+| **Tahap 1 / Tahap 2** | Tahap 1 = pengumpulan 30 Nov 2026 (TPS inti); Tahap 2 = 7 Des 2026 (progres ≥ 50%, video, GitHub) |
+
+## B. Keputusan yang sudah diambil
+
+| No | Keputusan | Alasan |
+|---|---|---|
+| K-01 | Laravel terbaru (13.x), PHP ≥ 8.3, MySQL lewat DBngin, DBeaver | Permintaan pengguna; laporan menyebut Laravel + MySQL InnoDB |
+| K-02 | Blade + Tailwind, tanpa starter kit, autentikasi manual | Mudah dijelaskan di video; tidak menambah tabel di luar ERD |
+| K-03 | Tabel dan kolom berbahasa Indonesia persis seperti ERD; PK `id_<entitas>`; tanpa `created_at`/`updated_at` | Skema sudah tercantum di laporan yang dinilai dosen |
+| K-04 | Tabel `users` bawaan Laravel dihapus; autentikasi memakai `pengguna`; sesi dan cache memakai driver `file` | Menghindari tabel di luar ERD |
+| K-05 | "Ingat saya" dan "Lupa kata sandi?" tidak dibuat | Tidak ada di kebutuhan; tabel `pengguna` tidak punya `remember_token` |
+| K-06 | Logika bisnis di kelas Service; controller tipis | Struktur MVC jelas untuk penjelasan source code |
+| K-07 | Pengembalian stok saat pembatalan memakai angka mutasi penjualan asli, bukan resep saat ini | Tetap benar walau resep diubah setelah penjualan |
+| K-08 | Ubah metode bayar/catatan tidak menulis log status | Status tidak berubah (laporan Tabel 46 langkah 3) |
+| K-09 | Kasir hanya bisa melihat dan mengubah transaksinya sendiri; manajer boleh membatalkan transaksi siapa pun; admin hanya melihat | Laporan Tabel 25 dan KF12 |
+| K-10 | Staf dapur mendapat halaman antrean sederhana di Tahap 1 | KF14 menyebut dapur boleh Tandai Selesai; order slip cetak tetap Tahap 2 |
+| K-11 | Data master hanya lewat seeder di Tahap 1; CRUD di Tahap 2 | Cakupan Tahap 1 = input dan update transaksi |
+| K-12 | Perintah `stok:atur` mencatat mutasi jenis `koreksi` | Diperlukan untuk UJ-06 tanpa melanggar AB-21 |
+| K-13 | `TANGGAL_SIMULASI` di `.env` untuk menetapkan tanggal 28 Nov 2026 | Nomor transaksi dan tangkapan layar cocok dengan laporan |
+| K-14 | Item menu Tahap 2 tampil nonaktif berlabel "Tahap 2" | Menu tetap sesuai desain dan jujur soal progres |
+| K-15 | Nomor transaksi diurutkan per tanggal dengan kunci baris di dalam transaksi database | Mencegah nomor ganda (AB-13) |
+| K-16 | Seluruh 15 tabel ERD dimigrasikan sejak Tahap 1 | Skema langsung sama dengan laporan; Tahap 2 tinggal menambah fitur |
+
+## C. Keputusan baru (diisi agen)
+
+Catat di sini setiap asumsi atau keputusan yang belum tercakup dokumen, beserta alasannya. Tanyakan ke pengguna bila keputusan memengaruhi skema, aturan bisnis, atau tampilan yang terlihat di laporan.
+
+| No | Tanggal | Keputusan | Alasan |
+|---|---|---|---|
+| | | | |
