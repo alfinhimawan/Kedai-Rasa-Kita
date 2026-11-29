@@ -1,0 +1,240 @@
+@extends('layouts.app')
+
+@section('judul', 'Transaksi Penjualan Baru')
+
+@section('konten')
+@php
+    $katalogJson = $daftarProduk->mapWithKeys(fn ($p) => [
+        $p->id_produk => [
+            'id_produk' => $p->id_produk,
+            'kode_produk' => $p->kode_produk,
+            'nama_produk' => $p->nama_produk,
+            'harga_jual' => (float) $p->harga_jual,
+        ],
+    ]);
+
+    $keranjangAwal = old('items', []);
+    $layananAwal = old('jenis_layanan', 'makan_di_tempat');
+    $metodeAwal = old('metode_bayar', 'qris');
+@endphp
+
+{{-- Header judul + nomor perkiraan (Elemen 2) --}}
+<div class="flex flex-wrap items-center gap-3 mb-5">
+    <h1 class="text-[24px] font-bold text-teks">Transaksi Penjualan Baru</h1>
+    <span class="px-3 py-1 rounded-full bg-[#E8E8ED] text-teks-redup text-[12px] font-medium">
+        {{ $nomorPerkiraan }}
+    </span>
+</div>
+
+<form
+    id="form-transaksi-baru"
+    method="POST"
+    action="{{ route('transaksi.store') }}"
+    data-katalog='@json($katalogJson)'
+    data-keranjang-awal='@json($keranjangAwal)'
+>
+    @csrf
+    <input type="hidden" name="jenis_layanan" id="input-jenis-layanan" value="{{ $layananAwal }}">
+    <input type="hidden" name="metode_bayar" id="input-metode-bayar" value="{{ $metodeAwal }}">
+    <div id="input-keranjang-hidden"></div>
+
+    {{-- Baris Pilihan Jenis Layanan & Metode Bayar (Elemen 3 & 4) --}}
+    <div class="bg-white border border-garis rounded-2xl p-5 mb-5 flex flex-wrap items-center gap-8">
+        <div>
+            <div class="text-[11px] font-semibold text-teks-redup uppercase tracking-wider mb-2">
+                JENIS LAYANAN
+            </div>
+            <div class="bg-latar p-1 rounded-xl inline-flex items-center gap-1">
+                <button type="button" data-layanan="makan_di_tempat">
+                    Makan di tempat
+                </button>
+                <button type="button" data-layanan="bawa_pulang">
+                    Bawa pulang
+                </button>
+            </div>
+        </div>
+
+        <div>
+            <div class="text-[11px] font-semibold text-teks-redup uppercase tracking-wider mb-2">
+                METODE BAYAR
+            </div>
+            <div class="bg-latar p-1 rounded-xl inline-flex items-center gap-1">
+                <button type="button" data-metode="tunai">
+                    Tunai
+                </button>
+                <button type="button" data-metode="qris">
+                    QRIS
+                </button>
+                <button type="button" data-metode="transfer">
+                    Transfer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {{-- Grid 2 Kolom: Pilih Produk (kiri) & Rincian Pesanan (kanan) --}}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {{-- Kolom Kiri: Pilih Produk (Elemen 5 & 6) --}}
+        <div class="lg:col-span-7 bg-white border border-garis rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <h2 class="text-[17px] font-semibold text-teks">Pilih produk</h2>
+                <div class="relative w-full sm:w-64">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-teks-redup pointer-events-none">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        id="cari-produk"
+                        placeholder="Cari produk atau kategori..."
+                        class="w-full h-9 pl-9 pr-3 rounded-xl border border-garis text-[13px] text-teks placeholder:text-teks-redup/70 focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
+                    >
+                </div>
+            </div>
+
+            {{-- Chip filter kategori --}}
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <button
+                    type="button"
+                    data-chip-kategori="Semua"
+                    class="px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-primer text-white border border-primer transition cursor-pointer"
+                >
+                    Semua
+                </button>
+                @foreach ($daftarKategori as $kat)
+                    <button
+                        type="button"
+                        data-chip-kategori="{{ $kat->nama_kategori }}"
+                        class="px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-latar/70 text-teks border border-garis hover:bg-latar transition cursor-pointer"
+                    >
+                        {{ $kat->nama_kategori }}
+                    </button>
+                @endforeach
+            </div>
+
+            {{-- Daftar kartu produk --}}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                @foreach ($daftarProduk as $produk)
+                    @php
+                        $infoStok = $ketersediaan[$produk->id_produk] ?? ['status' => 'tersedia', 'label' => 'Tersedia'];
+                        $habis = $infoStok['status'] === 'habis';
+                        $kelasLencana = match ($infoStok['status']) {
+                            'habis' => 'bg-bahaya-muda text-bahaya',
+                            'menipis' => 'bg-peringatan-muda text-peringatan',
+                            default => 'bg-sukses-muda text-sukses',
+                        };
+                    @endphp
+                    <div
+                        data-kartu-produk
+                        data-nama="{{ $produk->nama_produk }}"
+                        data-kode="{{ $produk->kode_produk }}"
+                        data-kategori="{{ $produk->kategori?->nama_kategori }}"
+                        class="border border-garis rounded-xl p-4 flex flex-col justify-between bg-white {{ $habis ? 'opacity-70' : '' }}"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-medium text-teks-redup">{{ $produk->kode_produk }}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $kelasLencana }}">
+                                    {{ $infoStok['label'] }}
+                                </span>
+                            </div>
+                            <div class="text-[15px] font-semibold text-teks leading-snug">
+                                {{ $produk->nama_produk }}
+                            </div>
+                            <div class="text-[13px] text-teks mt-0.5 mb-3">
+                                {{ \App\Support\Format::rupiah($produk->harga_jual) }}
+                            </div>
+                        </div>
+
+                        @if ($habis)
+                            <button
+                                type="button"
+                                disabled
+                                class="w-full h-8 rounded-lg bg-[#E5E5EA] text-teks-redup text-[12px] font-semibold cursor-not-allowed"
+                            >
+                                + Tambah
+                            </button>
+                        @else
+                            <button
+                                type="button"
+                                data-id-produk="{{ $produk->id_produk }}"
+                                class="btn-tambah-produk w-full h-8 rounded-lg bg-primer hover:bg-[#0062C4] text-white text-[12px] font-semibold transition cursor-pointer"
+                            >
+                                + Tambah
+                            </button>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Kolom Kanan: Rincian Pesanan (Elemen 7, 8, 9, 10) --}}
+        <div class="lg:col-span-5 bg-white border border-garis rounded-2xl p-5">
+            <h2 class="text-[17px] font-semibold text-teks mb-4">Rincian pesanan</h2>
+
+            <div class="flex items-center justify-between text-[11px] font-semibold text-teks-redup uppercase tracking-wider pb-2 border-b border-garis">
+                <span class="flex-1">PRODUK</span>
+                <span class="w-24 text-center">JML</span>
+                <span class="w-28 text-right pr-5">SUBTOTAL</span>
+            </div>
+
+            <div id="daftar-keranjang" class="divide-y divide-garis/60"></div>
+
+            {{-- Kotak Total (Elemen 8) --}}
+            <div class="bg-latar rounded-xl px-4 py-3.5 mt-4 flex items-center justify-between">
+                <span class="text-[14px] font-semibold text-teks">Total</span>
+                <span id="total-pesanan" class="text-[22px] font-bold text-teks">Rp0</span>
+            </div>
+
+            {{-- Catatan Pesanan --}}
+            <div class="mt-3.5">
+                <input
+                    type="text"
+                    name="catatan"
+                    id="catatan-pesanan"
+                    value="{{ old('catatan') }}"
+                    maxlength="255"
+                    placeholder="Catatan pesanan (opsional)..."
+                    class="w-full h-10 px-3.5 rounded-xl border border-garis text-[13px] text-teks placeholder:text-teks-redup/70 focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
+                >
+            </div>
+
+            {{-- Area Pesan Galat (Elemen 10) --}}
+            @if ($errors->any())
+                <div class="mt-3.5 rounded-xl bg-bahaya-muda border border-bahaya/25 px-3.5 py-3 flex items-start gap-2.5 text-bahaya text-[13px]">
+                    <span class="w-4 h-4 rounded-full bg-bahaya text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">!</span>
+                    <div class="space-y-1">
+                        @foreach ($errors->all() as $pesan)
+                            <div>{{ $pesan }}</div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            {{-- Tombol Batal & Simpan (Elemen 9) --}}
+            <div class="mt-4 flex items-center justify-end gap-2.5">
+                <button
+                    type="button"
+                    id="btn-batal-pesanan"
+                    class="h-10 px-5 rounded-xl bg-latar hover:bg-garis/80 text-teks font-semibold text-[13px] transition cursor-pointer"
+                >
+                    Batal
+                </button>
+                <button
+                    type="submit"
+                    class="h-10 px-5 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition cursor-pointer"
+                >
+                    Simpan Transaksi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {{-- Catatan kaki --}}
+    <div class="mt-4 flex items-center gap-2 text-[12px] text-teks-redup">
+        <span class="w-4 h-4 rounded-full bg-teks-redup/25 text-teks-redup flex items-center justify-center text-[10px] font-bold shrink-0">i</span>
+        <span>Setelah disimpan: status = Diproses, stok bahan berkurang menurut resep, nota dan order slip tersedia.</span>
+    </div>
+</form>
+@endsection
