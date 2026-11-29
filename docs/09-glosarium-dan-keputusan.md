@@ -53,4 +53,7 @@ Catat di sini setiap asumsi atau keputusan yang belum tercakup dokumen, beserta 
 
 | No | Tanggal | Keputusan | Alasan |
 |---|---|---|---|
-| | | | |
+| K-17 | 2026-11-30 | Database MySQL `kedai_rasa_kita` dijalankan di DBngin (`127.0.0.1:3306`, user `root` tanpa sandi) dan sudah dibuat sebelum Langkah 1 | Lingkungan lokal standar pengembangan |
+| K-18 | 2026-11-30 | `GET /stok` dan `GET /stok/{bahan}` merender satu view `stok/index.blade.php`. Tanpa parameter `{bahan}`, panel Kartu Stok otomatis memilih bahan menipis pertama (atau `B01` jika tidak ada yang menipis); dropdown bahan mengarahkan ke `/stok/{bahan}` | Sesuai desain `GD-01_stok-dan-kartu-mutasi.png` yang menggabungkan tabel saldo dan panel kartu stok dalam satu layar |
+| K-19 | 2026-11-30 | Tanpa parameter query tanggal, `/transaksi` langsung menyaring transaksi ke hari ini (`now()->toDateString()`, mengikuti `TANGGAL_SIMULASI`) dan mengisi kedua input tanggal. Bila pengguna mengosongkan kedua input tanggal lalu menekan Terapkan, tampilkan semua tanggal | Sesuai kebutuhan filter rentang tanggal dengan default hari ini namun tetap memungkinkan melihat seluruh riwayat |
+| K-20 | 2026-11-30 | Semua FK yang belum disebut aksi `onDelete`-nya di `03-database.md` memakai `restrictOnDelete()` (termasuk FK nullable `mutasi_stok.id_transaksi`, `mutasi_stok.id_dokumen`, `id_penyetuju`, `id_penerima`, `id_peninjau`), kecuali `artikel_pengetahuan.id_produk` yang memakai `nullOnDelete()` | Data transaksi dan jejak audit tidak boleh kehilangan rujukan (pengguna/produk cukup dinonaktifkan lewat kolom `aktif`), sedangkan artikel KMS tetap disimpan walau produk dihapus |

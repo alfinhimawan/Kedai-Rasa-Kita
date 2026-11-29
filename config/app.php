@@ -65,7 +65,9 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'Asia/Jakarta'),
+
+    'tanggal_simulasi' => env('TANGGAL_SIMULASI'),
 
     /*
     |--------------------------------------------------------------------------

@@ -90,7 +90,7 @@ Bila sukses: redirect ke detail transaksi dengan flash hijau **"Transaksi TRX-20
 
 | No | Elemen | Perilaku |
 |---|---|---|
-| 2 | Filter | TANGGAL (rentang: dari–sampai, default hari ini), STATUS (Semua/Diproses/Selesai/Dibatalkan), KASIR (Semua atau nama kasir; **untuk peran kasir terkunci pada dirinya sendiri, tampil abu-abu**), NOMOR TRANSAKSI (cari sebagian), tombol hitam **Terapkan**. Filter lewat query string (GET). |
+| 2 | Filter | TANGGAL (rentang: dari–sampai, default hari ini: tanpa parameter URL daftar langsung disaring ke hari ini/`TANGGAL_SIMULASI` dan kedua input terisi; bila kedua input dikosongkan lalu klik Terapkan maka tampilkan semua tanggal), STATUS (Semua/Diproses/Selesai/Dibatalkan), KASIR (Semua atau nama kasir; **untuk peran kasir terkunci pada dirinya sendiri, tampil abu-abu**), NOMOR TRANSAKSI (cari sebagian), tombol hitam **Terapkan**. Filter lewat query string (GET). |
 | — | Tab status | Semua (n), Diproses (n), Selesai (n), Dibatalkan (n) — hitungan mengikuti filter tanggal/kasir/nomor |
 | 3 | Tabel | NO. TRANSAKSI · WAKTU (`28 Nov 2026, 10:15`) · KASIR · LAYANAN · METODE · TOTAL (kanan, tebal) · STATUS · AKSI. Urut terbaru di atas. Total dihitung dari detail (`SUM(jumlah*harga_satuan)`) |
 | 4 | Lencana status | Diproses biru, Selesai hijau, Dibatalkan merah |
@@ -130,7 +130,7 @@ Flash setelah aksi: "Status transaksi diubah menjadi Selesai.", "Metode bayar da
 - Tiga kartu ringkasan: Total Bahan Baku (18 bahan, "Satuan: g, ml, pcs"), Stok Kondisi Aman (n, lencana hijau "Di atas ambang"), Stok Menipis (n, lencana merah "Perlu belanja").
 - Tabel "Saldo Stok Bahan Baku": Kode · Nama Bahan · Satuan · Stok Saat Ini (merah bila menipis) · Ambang Min. · Pemasok Utama · Status (Menipis/Aman) · Aksi "Lihat Kartu Stok". Bahan menipis di atas, lalu urut kode. Kolom cari kode/nama.
 - Tombol "+ Buat Dokumen Pembelian" **tidak** ditampilkan di Tahap 1.
-- Panel "Riwayat Perubahan Stok (DP4): [B02] Susu cair" dengan dropdown pilih bahan. Kolom: Waktu · Jenis Mutasi (lencana: Penjualan biru, Pembatalan oranye, Penerimaan hijau, Koreksi abu) · Jumlah (merah bila negatif "-390 ml", hijau bila positif "+150 ml") · Stok Sesudah · Referensi (nomor transaksi bertaut ke detail, atau nomor dokumen, atau keterangan koreksi) · Pelaku. Urut terbaru di atas, 20 per halaman.
+- Panel "Riwayat Perubahan Stok (DP4): [B02] Susu cair" dengan dropdown pilih bahan. `GET /stok` dan `GET /stok/{bahan}` memakai halaman/view yang sama (`stok/index.blade.php`): `GET /stok/{bahan}` memilih bahan tersebut di panel Kartu Stok, sedangkan `GET /stok` tanpa parameter memilih bahan menipis pertama (atau `B01` bila tidak ada yang menipis). Mengubah dropdown bahan akan berpindah ke `/stok/{bahan}`. Kolom: Waktu · Jenis Mutasi (lencana: Penjualan biru, Pembatalan oranye, Penerimaan hijau, Koreksi abu) · Jumlah (merah bila negatif "-390 ml", hijau bila positif "+150 ml") · Stok Sesudah · Referensi (nomor transaksi bertaut ke detail, atau nomor dokumen, atau keterangan koreksi) · Pelaku. Urut terbaru di atas, 20 per halaman.
 
 ## 4. Format tampilan
 

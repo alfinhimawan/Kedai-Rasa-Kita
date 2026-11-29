@@ -132,9 +132,9 @@ Indeks tambahan: `index(['waktu_transaksi'])`, `index(['status'])` (KNF05).
 | jenis | enum: `penjualan`,`pembatalan`,`penerimaan`,`koreksi` | | |
 | jumlah | decimal(12,2) | | Positif menambah, negatif mengurangi |
 | stok_sesudah | decimal(12,2) | | Saldo setelah mutasi |
-| id_transaksi | FK → transaksi_penjualan, NULL | FK | Isi bila penjualan/pembatalan |
-| id_dokumen | FK → dokumen_pembelian, NULL | FK | Isi bila penerimaan |
-| id_pengguna | FK → pengguna | FK | Pemicu mutasi |
+| id_transaksi | FK → transaksi_penjualan, NULL | FK | Isi bila penjualan/pembatalan (`restrictOnDelete`) |
+| id_dokumen | FK → dokumen_pembelian, NULL | FK | Isi bila penerimaan (`restrictOnDelete`) |
+| id_pengguna | FK → pengguna | FK | Pemicu mutasi (`restrictOnDelete`) |
 | waktu | dateTime | indeks | |
 | keterangan | string(255), NULL | | Wajib untuk `koreksi` |
 
@@ -143,14 +143,14 @@ Indeks tambahan: `index(['waktu_transaksi'])`, `index(['status'])` (KNF05).
 |---|---|---|---|
 | id_dokumen | id | PK | |
 | nomor_dokumen | string(20) | UQ | `PB-YYYYMMDD-NN`, contoh PB-20261128-01 |
-| id_pemasok | FK → pemasok | FK | |
-| id_pembuat | FK → pengguna | FK | Staf gudang |
+| id_pemasok | FK → pemasok | FK | `restrictOnDelete` |
+| id_pembuat | FK → pengguna | FK | Staf gudang (`restrictOnDelete`) |
 | tanggal_ajuan | date | | |
 | status | enum: `diajukan`,`disetujui`,`ditolak`,`diterima`, default `diajukan` | | |
-| id_penyetuju | FK → pengguna, NULL | FK | Manajer |
+| id_penyetuju | FK → pengguna, NULL | FK | Manajer (`restrictOnDelete`) |
 | tanggal_keputusan | date, NULL | | |
 | catatan_keputusan | string(255), NULL | | |
-| id_penerima | FK → pengguna, NULL | FK | |
+| id_penerima | FK → pengguna, NULL | FK | `restrictOnDelete` |
 | tanggal_terima | date, NULL | | |
 
 ### 3.12 `detail_pembelian` (OAS/TPS) — Tahap 2
@@ -158,7 +158,7 @@ Indeks tambahan: `index(['waktu_transaksi'])`, `index(['status'])` (KNF05).
 |---|---|---|---|
 | id_detail_pembelian | id | PK | |
 | id_dokumen | FK → dokumen_pembelian | FK | `cascadeOnDelete` |
-| id_bahan | FK → bahan_baku | FK | |
+| id_bahan | FK → bahan_baku | FK | `restrictOnDelete` |
 | jumlah_diajukan | decimal(12,2) | | |
 | perkiraan_harga | decimal(12,2) | | Per satuan |
 | jumlah_diterima | decimal(12,2), NULL | | |
@@ -169,9 +169,9 @@ Indeks tambahan: `index(['waktu_transaksi'])`, `index(['status'])` (KNF05).
 |---|---|---|---|
 | id_laporan | id | PK | |
 | tanggal | date | UQ | Satu laporan per hari |
-| id_pembuat | FK → pengguna | FK | |
+| id_pembuat | FK → pengguna | FK | `restrictOnDelete` |
 | status | enum: `draf`,`dikirim`,`ditinjau`, default `draf` | | |
-| id_peninjau | FK → pengguna, NULL | FK | |
+| id_peninjau | FK → pengguna, NULL | FK | `restrictOnDelete` |
 | tindak_lanjut | text, NULL | | |
 
 ### 3.14 `artikel_pengetahuan` (KMS) — rancangan
@@ -181,7 +181,7 @@ Indeks tambahan: `index(['waktu_transaksi'])`, `index(['status'])` (KNF05).
 | jenis | enum: `resep`,`sop_pelayanan`,`sop_pengolahan`,`panduan_masalah` | | |
 | judul | string(150) | | |
 | isi | text | | |
-| id_produk | FK → produk, NULL | FK | Untuk jenis resep |
+| id_produk | FK → produk, NULL | FK | Untuk jenis resep (`nullOnDelete`) |
 | diperbarui_pada | dateTime | | |
 
 ### 3.15 `kendala_harian` (OAS/KMS) — rancangan
