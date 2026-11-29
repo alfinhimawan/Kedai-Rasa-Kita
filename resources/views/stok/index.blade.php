@@ -59,9 +59,9 @@
         </div>
     </div>
 
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto max-h-[245px] overflow-y-auto">
         <table class="w-full text-left border-collapse">
-            <thead>
+            <thead class="sticky top-0 bg-white z-10">
                 <tr class="border-b border-garis text-[11px] font-semibold text-teks-redup tracking-wider">
                     <th class="py-3 px-5">Kode</th>
                     <th class="py-3 px-4">Nama Bahan</th>

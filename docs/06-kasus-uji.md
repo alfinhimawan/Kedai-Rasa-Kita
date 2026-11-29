@@ -158,20 +158,20 @@ Ringkasan atas: susu cair 3.610 ≥ ambang 2.500 → Aman.
 
 | Kode | Hasil aktual | Status (Lulus/Gagal) |
 |---|---|---|
-| UJ-01 | | |
-| UJ-02 | | |
+| UJ-01 | Seluruh akun aktif (`manajer`, `kasir1`, `kasir2`, `dapur1`, `dapur2`, `gudang1`, `admin`) berhasil login dan diarahkan ke halaman awal peran masing-masing (AB-28) dengan topbar `[Peran]: [Nama]` dan menu sidebar sesuai peran. Sandi salah ditolak dengan pesan `"Email atau kata sandi salah."` (AB-27). Akun `nonaktif@kedairasakita.id` ditolak dengan pesan `"Akun Anda nonaktif. Hubungi admin."` (AB-26). Logout mengarahkan kembali ke `/masuk`. | **Lulus** |
+| UJ-02 | Seluruh akses lintas peran dan kepemilikan ditolak dengan halaman **403 Akses Ditolak**: Kasir 1 ke `/dapur` → 403; Staf Gudang 1 ke `/transaksi` → 403; Staf Dapur 1 ke `/stok` → 403; Manajer ke `/transaksi/baru` → 403; Kasir 1 ke detail `TRX-20261128-0004` (milik Kasir 2) → 403. | **Lulus** |
 | UJ-03 | Dijalankan pada Tahap 2 | — |
-| UJ-04 | | |
-| UJ-05 | | |
-| UJ-06 | | |
-| UJ-07 | | |
-| UJ-08 | | |
-| UJ-09 | | |
-| UJ-10 | | |
-| UJ-11 | | |
-| UJ-12 | | |
-| UJ-13 | | |
-| UJ-14 | | |
+| UJ-04 | Pesanan 2× Es Kopi Susu, 1× Cappuccino, 1× Kentang Goreng (Makan di tempat, QRIS) tersimpan sebagai `TRX-20261128-0001` berstatus `Diproses` dengan total `Rp83.000`, 3 baris `detail_penjualan`, 1 baris `log_status_transaksi` (`NULL` → `diproses`), dan 6 baris `mutasi_stok` jenis `penjualan`. Saldo stok berubah persis: `B01` 5.000 → 4.946 g (−54), `B02` 4.000 → 3.610 ml (−390), `B03` 6.000 → 5.980 g (−20), `B04` 20.000 → 19.800 g (−200), `B07` 8.000 → 7.850 g (−150), `B15` 10.000 → 9.950 ml (−50). | **Lulus** |
+| UJ-05 | Penambahan, pengurangan, dan penghapusan item memperbarui subtotal serta total seketika di browser (3× Es Kopi Susu = Rp66.000 → 2× = Rp44.000 → +1× Kentang Goreng = Rp59.000 → hapus Kentang Goreng = Rp44.000); total tidak bisa diketik manual; tombol `−` nonaktif pada jumlah 1. | **Lulus** |
+| UJ-06 | Saat stok `B02 Susu cair` diatur ke 200 ml (`stok:atur`), penyimpanan 2× Cappuccino ditolak dengan pesan `"Stok Susu cair tidak cukup untuk pesanan ini: dibutuhkan 300 ml, tersedia 200 ml."`; isi keranjang tetap bertahan; jumlah transaksi tetap 1; saldo `B02` tetap 200 ml (sebelum dipulihkan ke 3.610 ml). | **Lulus** |
+| UJ-07 | Simpan dengan keranjang kosong ditolak dengan `"Pesanan belum berisi produk."`; tanpa metode bayar ditolak dengan `"Pilih metode bayar."`; tanpa jenis layanan ditolak dengan `"Pilih jenis layanan."`. Tidak ada data transaksi tersimpan. | **Lulus** |
+| UJ-08 | Kasir 2 membuat `TRX-20261128-0004` (1× Americano, Rp18.000, `B01` → 4.910 g) dan di Daftar Transaksi hanya melihat `TRX-0004` dengan filter Kasir terkunci `"Kasir 2"`, serta mendapat 403 saat membuka `TRX-0001`. Kasir 1 hanya melihat `TRX-0001..0003` dengan tab `Semua (3)`, `Diproses (0)`, `Selesai (2)`, `Dibatalkan (1)`. Manajer melihat `TRX-0001..0004` dan filter Status, Kasir, serta Nomor Transaksi menyaring data dengan tepat. | **Lulus** |
+| UJ-09 | Manajer dan Admin dapat melihat detail `TRX-20261128-0002` lengkap dengan informasi (Bawa pulang, QRIS, Kasir 1, catatan `"Tidak pedas"`), 2 item (total `Rp33.000`), riwayat status `Diproses` → `Dibatalkan` beserta alasan pembatalan, tanpa tombol aksi pembaruan. | **Lulus** |
+| UJ-10 | Kasir 1 menandai selesai `TRX-20261128-0001` dari halaman detail (dan Staf Dapur 1 menandai selesai `TRX-20261128-0004` dari `/dapur` pada UJ-10b). Status berubah menjadi `Selesai`, `log_status_transaksi` bertambah menjadi 2 baris (`diproses` → `selesai`), saldo stok tidak berubah, dan panel tombol pembaruan disembunyikan. | **Lulus** |
+| UJ-11 | `TRX-20261128-0002` (1× Nasi Goreng + 1× Es Teh Manis, Tunai, catatan `"Tidak pedas"`, total `Rp33.000`) berhasil diubah metode bayarnya menjadi `QRIS`; status tetap `Diproses`; riwayat status tetap 1 baris; stok tidak berubah. Pada `TRX-0001` (Selesai), tombol pembaruan tidak tersedia. | **Lulus** |
+| UJ-12 | `TRX-20261128-0002` dibatalkan dengan alasan `"Pelanggan membatalkan pesanan sebelum diolah"`. Status berubah menjadi `Dibatalkan`, riwayat status mencatat alasan, tercatat 8 baris `mutasi_stok` jenis `pembatalan` (positif), dan stok kembali persis: `B03` 5.980 g, `B04` 19.800 g, `B05` 100 pcs, `B11` 15.000 g, `B13` 120 pcs, `B15` 9.950 ml, `B16` 3.000 ml, `B17` 4.000 g. | **Lulus** |
+| UJ-13 | Pembatalan `TRX-20261128-0003` (1× Espresso, `B01` → 4.928 g) dengan alasan kosong ditolak dengan pesan `"Alasan pembatalan wajib diisi."` dan status tetap `Diproses` (kemudian ditandai Selesai). Pengiriman `PATCH` selesai/batal ke `TRX-0002` (Dibatalkan) dan `TRX-0001` (Selesai) ditolak dengan pesan `"Transaksi sudah [Dibatalkan/Selesai] dan tidak dapat diubah."` | **Lulus** |
+| UJ-14 | Kartu Stok `B02 Susu cair` menampilkan 3 baris mutasi urut terbaru: `Koreksi +3.410 ml → 3.610 ml` (`Pemulihan setelah UJ-06`), `Koreksi -3.410 ml → 200 ml` (`Kondisi uji UJ-06`), dan `Penjualan -390 ml → 3.610 ml` (`TRX-20261128-0001`), dengan status `Aman` (3.610 ≥ 2.500). Kartu Stok `B11 Nasi putih matang` menampilkan `Pembatalan +200 g → 15.000 g` dan `Penjualan -200 g → 14.800 g` (`TRX-20261128-0002`). | **Lulus** |
 | UJ-15 | Dijalankan pada Tahap 2 | — |
 | UJ-16 | Dijalankan pada Tahap 2 | — |
 
