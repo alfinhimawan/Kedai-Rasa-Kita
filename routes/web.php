@@ -1,7 +1,54 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\DapurController;
+use App\Http\Controllers\PembaruanTransaksiController;
+use App\Http\Controllers\StokController;
+use App\Http\Controllers\TransaksiController;
+use App\Support\Format;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    if (auth()->check()) {
+        return redirect()->to(Format::berandaPeran(auth()->user()->peran));
+    }
+
+    return redirect()->route('login');
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/masuk', [LoginController::class, 'create'])->name('login');
+    Route::post('/masuk', [LoginController::class, 'store'])->name('login.store');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/keluar', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::middleware('peran:kasir')->group(function () {
+        Route::get('/transaksi/baru', [TransaksiController::class, 'create'])->name('transaksi.create');
+        Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
+        Route::patch('/transaksi/{transaksi}/pembayaran', [PembaruanTransaksiController::class, 'ubahPembayaran'])->name('transaksi.pembayaran');
+    });
+
+    Route::middleware('peran:kasir,manajer,admin')->group(function () {
+        Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
+        Route::get('/transaksi/{transaksi}', [TransaksiController::class, 'show'])->name('transaksi.show');
+    });
+
+    Route::middleware('peran:kasir,staf_dapur')->group(function () {
+        Route::patch('/transaksi/{transaksi}/selesai', [PembaruanTransaksiController::class, 'selesai'])->name('transaksi.selesai');
+    });
+
+    Route::middleware('peran:kasir,manajer')->group(function () {
+        Route::patch('/transaksi/{transaksi}/batal', [PembaruanTransaksiController::class, 'batal'])->name('transaksi.batal');
+    });
+
+    Route::middleware('peran:staf_dapur')->group(function () {
+        Route::get('/dapur', [DapurController::class, 'index'])->name('dapur.index');
+    });
+
+    Route::middleware('peran:kasir,staf_gudang,manajer,admin')->group(function () {
+        Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
+        Route::get('/stok/{bahan}', [StokController::class, 'show'])->name('stok.show');
+    });
 });

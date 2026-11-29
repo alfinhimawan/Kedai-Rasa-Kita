@@ -1,0 +1,114 @@
+@extends('layouts.tamu')
+
+@section('judul', 'Masuk ke Sistem')
+
+@section('konten')
+<div class="min-h-screen flex flex-col lg:flex-row">
+    {{-- Panel kiri gelap --}}
+    <div class="lg:w-[42%] bg-[#1D1D1F] text-white p-10 lg:p-12 flex flex-col justify-between">
+        <div>
+            <div class="w-10 h-10 rounded-xl bg-aksen-logo flex items-center justify-center shadow-sm">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm4 0a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm4 0a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1ZM4 8h13a4 4 0 0 1 0 8h-1.1A5.002 5.002 0 0 1 11 20H8a5 5 0 0 1-5-5V9a1 1 0 0 1 1-1Zm13 2h-1v4h1a2 2 0 1 0 0-4Z"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="my-12 lg:my-0">
+            <h1 class="text-[36px] lg:text-[40px] font-bold tracking-tight text-white leading-tight mb-4">
+                Kedai Rasa Kita.
+            </h1>
+            <p class="text-[#98989D] text-[15px] leading-relaxed max-w-md">
+                Sistem Informasi Manajemen Terintegrasi untuk operasional kasir, stok, dan laporan dalam satu tempat.
+            </p>
+        </div>
+
+        <div class="text-[#6E6E73] text-[12px]">
+            Simulasi Proyek PMSI • 2026
+        </div>
+    </div>
+
+    {{-- Panel kanan form login --}}
+    <div class="flex-1 bg-latar flex items-center justify-center p-6 lg:p-12">
+        <div class="w-full max-w-[420px] bg-white rounded-3xl border border-garis/80 shadow-[0_10px_35px_rgba(0,0,0,0.05)] p-8 lg:p-10">
+            <h2 class="text-[24px] font-bold text-teks">Masuk ke Sistem</h2>
+            <p class="text-[13px] text-teks-redup mt-1.5 mb-7">
+                Silakan masuk menggunakan akun staf terdaftar.
+            </p>
+
+            @if ($errors->any())
+                <div class="mb-5 rounded-xl bg-bahaya-muda border border-bahaya/25 px-4 py-3 flex items-start gap-2.5 text-bahaya text-[13px]">
+                    <span class="w-4 h-4 rounded-full bg-bahaya text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">!</span>
+                    <div>
+                        @foreach ($errors->all() as $pesan)
+                            <div>{{ $pesan }}</div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('login.store') }}" class="space-y-4">
+                @csrf
+
+                <div>
+                    <label for="email" class="block text-[12px] font-semibold text-teks mb-1.5">
+                        Alamat Surel
+                    </label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value="{{ old('email') }}"
+                        placeholder="kasir1@kedairasakita.id"
+                        required
+                        autofocus
+                        class="w-full h-11 px-3.5 rounded-xl border border-garis bg-white text-[14px] text-teks placeholder:text-teks-redup/60 focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
+                    >
+                </div>
+
+                <div>
+                    <label for="password" class="block text-[12px] font-semibold text-teks mb-1.5">
+                        Kata Sandi
+                    </label>
+                    <div class="relative">
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="••••••••••••"
+                            required
+                            class="w-full h-11 pl-3.5 pr-10 rounded-xl border border-garis bg-white text-[14px] text-teks placeholder:text-teks-redup/60 focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
+                        >
+                        <button
+                            type="button"
+                            onclick="const i = document.getElementById('password'); i.type = i.type === 'password' ? 'text' : 'password';"
+                            class="absolute inset-y-0 right-0 px-3 flex items-center text-teks-redup hover:text-teks cursor-pointer"
+                            aria-label="Tampilkan kata sandi"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button
+                        type="submit"
+                        class="w-full h-11 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[14px] transition cursor-pointer"
+                    >
+                        Masuk
+                    </button>
+                </div>
+            </form>
+
+            <div class="border-t border-garis mt-7 pt-5 text-center">
+                <p class="text-[11px] text-teks-redup leading-relaxed">
+                    Akses peran: Kasir • Staf Dapur • Staf Gudang • Manajer/Pemilik • Admin Sistem
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
