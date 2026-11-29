@@ -21,6 +21,7 @@ class PembaruanTransaksiService
     public function ubahPembayaran(TransaksiPenjualan $transaksi, array $data): TransaksiPenjualan
     {
         return DB::transaction(function () use ($transaksi, $data) {
+            /** @var TransaksiPenjualan $trx */
             $trx = TransaksiPenjualan::where('id_transaksi', $transaksi->id_transaksi)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -47,6 +48,7 @@ class PembaruanTransaksiService
     public function tandaiSelesai(TransaksiPenjualan $transaksi, Pengguna $pelaku): TransaksiPenjualan
     {
         return DB::transaction(function () use ($transaksi, $pelaku) {
+            /** @var TransaksiPenjualan $trx */
             $trx = TransaksiPenjualan::where('id_transaksi', $transaksi->id_transaksi)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -78,6 +80,7 @@ class PembaruanTransaksiService
     public function batalkan(TransaksiPenjualan $transaksi, Pengguna $pelaku, string $alasan): TransaksiPenjualan
     {
         return DB::transaction(function () use ($transaksi, $pelaku, $alasan) {
+            /** @var TransaksiPenjualan $trx */
             $trx = TransaksiPenjualan::where('id_transaksi', $transaksi->id_transaksi)
                 ->lockForUpdate()
                 ->firstOrFail();

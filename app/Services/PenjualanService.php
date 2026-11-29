@@ -28,6 +28,7 @@ class PenjualanService
             $items = $this->gabungItem($data['items'] ?? []);
 
             // AB-03: Ambil produk aktif beserta resepnya dari database server
+            /** @var \Illuminate\Support\Collection<int, Produk> $produkMap */
             $produkMap = Produk::with('resep')
                 ->whereIn('id_produk', array_keys($items))
                 ->where('aktif', true)
@@ -38,6 +39,7 @@ class PenjualanService
             $kebutuhan = $this->stok->hitungKebutuhan($produkMap, $items);
 
             // AB-11: Kunci baris bahan_baku dengan lockForUpdate sebelum memeriksa dan mengurangi stok
+            /** @var \Illuminate\Support\Collection<int, BahanBaku> $bahanMap */
             $bahanMap = BahanBaku::whereIn('id_bahan', array_keys($kebutuhan))
                 ->orderBy('id_bahan')
                 ->lockForUpdate()

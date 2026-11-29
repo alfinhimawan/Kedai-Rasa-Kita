@@ -53,7 +53,7 @@
     @endphp
 
     {{-- Topbar --}}
-    <header class="h-[60px] bg-white border-b border-garis px-6 flex items-center justify-between shrink-0 sticky top-0 z-30">
+    <header class="h-15 bg-white border-b border-garis px-6 flex items-center justify-between shrink-0 sticky top-0 z-30">
         <div class="flex items-center">
             <a href="{{ $pengguna ? \App\Support\Format::berandaPeran($pengguna->peran) : url('/') }}" class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-lg bg-aksen-logo flex items-center justify-center text-white">
@@ -70,7 +70,7 @@
         @if ($pengguna)
             <div class="flex items-center">
                 <div class="bg-latar border border-garis/80 rounded-full pl-1.5 pr-3.5 py-1 flex items-center gap-2 text-[13px]">
-                    <span class="w-6 h-6 rounded-full bg-[#E5E5EA] flex items-center justify-center text-[11px] font-semibold text-teks-redup">
+                    <span class="w-6 h-6 rounded-full bg-garis flex items-center justify-center text-[11px] font-semibold text-teks-redup">
                         {{ mb_strtoupper(mb_substr($pengguna->nama, 0, 1)) }}
                     </span>
                     <span class="text-teks">
@@ -92,7 +92,7 @@
     <div class="flex flex-1 min-h-[calc(100vh-60px)]">
         {{-- Sidebar --}}
         @if ($pengguna)
-            <aside class="w-[240px] shrink-0 bg-latar border-r border-garis p-3.5 flex flex-col justify-between">
+            <aside class="w-60 shrink-0 bg-latar border-r border-garis p-3.5 flex flex-col justify-between">
                 <nav class="space-y-1">
                     @foreach ($daftarMenu as $item)
                         @php
@@ -111,7 +111,7 @@
                         @if ($item['aktif'])
                             <a
                                 href="{{ route($item['route']) }}"
-                                class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-[14px] transition {{ $sedangAktif ? 'bg-primer-muda text-primer font-semibold' : 'text-teks hover:bg-black/[0.03] font-medium' }}"
+                                class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-[14px] transition {{ $sedangAktif ? 'bg-primer-muda text-primer font-semibold' : 'text-teks hover:bg-black/3 font-medium' }}"
                             >
                                 @include('components.ikon-menu', ['ikon' => $item['ikon'], 'aktif' => $sedangAktif])
                                 <span>{{ $item['label'] }}</span>

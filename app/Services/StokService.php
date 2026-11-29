@@ -19,7 +19,7 @@ class StokService
     /**
      * AB-03, AB-06: Hitung total kebutuhan bahan dari seluruh item pesanan sekaligus.
      *
-     * @param  Collection<int, Produk>  $produkMap
+     * @param  Collection  $produkMap
      * @param  array<int, int>  $items  [id_produk => jumlah]
      * @return array<int, float> [id_bahan => total_kebutuhan]
      */
@@ -56,7 +56,7 @@ class StokService
     /**
      * AB-07, AB-08: Pastikan stok seluruh bahan mencukupi. Bila ada yang kurang, lempar StokTidakCukupException.
      *
-     * @param  Collection<int, BahanBaku>  $bahanMap
+     * @param  Collection  $bahanMap
      * @param  array<int, float>  $kebutuhan
      */
     public function pastikanCukup(Collection $bahanMap, array $kebutuhan): void
@@ -92,7 +92,7 @@ class StokService
     /**
      * AB-10, AB-21, AB-22: Kurangi stok bahan baku dan catat mutasi stok jenis penjualan.
      *
-     * @param  Collection<int, BahanBaku>  $bahanMap
+     * @param  Collection  $bahanMap
      * @param  array<int, float>  $kebutuhan
      */
     public function kurangiUntukPenjualan(

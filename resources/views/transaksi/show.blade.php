@@ -298,9 +298,9 @@
                     @endphp
                     <div class="relative">
                         @if ($adaBerikutnya)
-                            <span class="absolute -left-[19px] top-4 bottom-[-26px] w-px bg-garis"></span>
+                            <span class="absolute -left-4.75 top-4 -bottom-6.5 w-px bg-garis"></span>
                         @endif
-                        <span class="absolute -left-[23px] top-1 w-2.5 h-2.5 rounded-full {{ $warnaTitik }}"></span>
+                        <span class="absolute -left-5.75 top-1 w-2.5 h-2.5 rounded-full {{ $warnaTitik }}"></span>
 
                         <div class="text-[13px] font-semibold text-teks">
                             {{ $log->status_baru->label() }}
@@ -318,7 +318,7 @@
 
                 @if ($nilaiStatus === 'diproses')
                     <div class="relative">
-                        <span class="absolute -left-[23px] top-1 w-2.5 h-2.5 rounded-full border-2 border-teks-redup/50 bg-white"></span>
+                        <span class="absolute -left-5.75 top-1 w-2.5 h-2.5 rounded-full border-2 border-teks-redup/50 bg-white"></span>
                         <div class="text-[13px] font-semibold text-teks-redup">
                             Selesai / Dibatalkan
                         </div>

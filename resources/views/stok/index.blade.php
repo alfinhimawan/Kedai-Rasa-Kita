@@ -59,7 +59,7 @@
         </div>
     </div>
 
-    <div class="overflow-x-auto max-h-[245px] overflow-y-auto">
+    <div class="overflow-x-auto max-h-61.25 overflow-y-auto">
         <table class="w-full text-left border-collapse">
             <thead class="sticky top-0 bg-white z-10">
                 <tr class="border-b border-garis text-[11px] font-semibold text-teks-redup tracking-wider">

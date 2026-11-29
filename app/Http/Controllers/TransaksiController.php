@@ -26,12 +26,14 @@ class TransaksiController extends Controller
     {
         $daftarKategori = KategoriProduk::orderBy('id_kategori')->get();
 
+        /** @var \Illuminate\Database\Eloquent\Collection<int, Produk> $daftarProduk */
         $daftarProduk = Produk::with(['kategori', 'resep.bahan'])
             ->where('aktif', true)
             ->orderBy('kode_produk')
             ->get();
 
         $ketersediaan = [];
+        /** @var Produk $produk */
         foreach ($daftarProduk as $produk) {
             $ketersediaan[$produk->id_produk] = $stokService->ketersediaanProduk($produk);
         }

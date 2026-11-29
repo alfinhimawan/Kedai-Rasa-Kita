@@ -151,7 +151,7 @@
                             <button
                                 type="button"
                                 disabled
-                                class="w-full h-8 rounded-lg bg-[#E5E5EA] text-teks-redup text-[12px] font-semibold cursor-not-allowed"
+                                class="w-full h-8 rounded-lg bg-garis text-teks-redup text-[12px] font-semibold cursor-not-allowed"
                             >
                                 + Tambah
                             </button>

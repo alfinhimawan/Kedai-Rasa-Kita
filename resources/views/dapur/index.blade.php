@@ -38,7 +38,7 @@
 @else
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         @foreach ($daftarPesanan as $pesanan)
-            <div class="bg-white border border-garis rounded-2xl p-5 flex flex-col justify-between min-h-[380px]">
+            <div class="bg-white border border-garis rounded-2xl p-5 flex flex-col justify-between min-h-95">
                 <div>
                     {{-- Header Kartu --}}
                     <div class="flex items-center justify-between gap-2 mb-1">

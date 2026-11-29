@@ -21,20 +21,23 @@ class StokController extends Controller
     private function tampilkanHalaman(?BahanBaku $bahanTerpilih): View
     {
         // Bahan menipis di atas, lalu urut kode_bahan
+        /** @var \Illuminate\Database\Eloquent\Collection<int, BahanBaku> $daftarBahan */
         $daftarBahan = BahanBaku::with('pemasokUtama')
             ->orderByRaw('CASE WHEN stok_saat_ini < ambang_minimum THEN 0 ELSE 1 END')
             ->orderBy('kode_bahan')
             ->get();
 
+        /** @var \Illuminate\Database\Eloquent\Collection<int, BahanBaku> $daftarBahanUrutKode */
         $daftarBahanUrutKode = $daftarBahan->sortBy('kode_bahan')->values();
 
         $totalBahan = $daftarBahan->count();
-        $jumlahMenipis = $daftarBahan->filter(fn (BahanBaku $b) => $b->apakahMenipis())->count();
+        $jumlahMenipis = $daftarBahan->filter(fn ($b) => $b->apakahMenipis())->count();
         $jumlahAman = $totalBahan - $jumlahMenipis;
 
         // K-18: Tanpa parameter bahan, pilih bahan menipis pertama; bila tidak ada, pilih B01
         if (! $bahanTerpilih) {
-            $bahanTerpilih = $daftarBahanUrutKode->first(fn (BahanBaku $b) => $b->apakahMenipis())
+            /** @var BahanBaku|null $bahanTerpilih */
+            $bahanTerpilih = $daftarBahanUrutKode->first(fn ($b) => $b->apakahMenipis())
                 ?? $daftarBahanUrutKode->firstWhere('kode_bahan', 'B01')
                 ?? $daftarBahanUrutKode->first();
         }

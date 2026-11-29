@@ -5,7 +5,7 @@
 @section('konten')
 <div class="min-h-screen flex flex-col lg:flex-row">
     {{-- Panel kiri gelap --}}
-    <div class="lg:w-[42%] bg-[#1D1D1F] text-white p-10 lg:p-12 flex flex-col justify-between">
+    <div class="lg:w-[42%] bg-teks text-white p-10 lg:p-12 flex flex-col justify-between">
         <div>
             <div class="w-10 h-10 rounded-xl bg-aksen-logo flex items-center justify-center shadow-sm">
                 <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -30,7 +30,7 @@
 
     {{-- Panel kanan form login --}}
     <div class="flex-1 bg-latar flex items-center justify-center p-6 lg:p-12">
-        <div class="w-full max-w-[420px] bg-white rounded-3xl border border-garis/80 shadow-[0_10px_35px_rgba(0,0,0,0.05)] p-8 lg:p-10">
+        <div class="w-full max-w-105 bg-white rounded-3xl border border-garis/80 shadow-[0_10px_35px_rgba(0,0,0,0.05)] p-8 lg:p-10">
             <h2 class="text-[24px] font-bold text-teks">Masuk ke Sistem</h2>
             <p class="text-[13px] text-teks-redup mt-1.5 mb-7">
                 Silakan masuk menggunakan akun staf terdaftar.
