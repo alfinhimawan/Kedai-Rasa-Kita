@@ -6,7 +6,10 @@ import {
     Boxes,
     Check,
     CheckCircle2,
+    ChevronsLeft,
+    ChevronsRight,
     CirclePlus,
+    Coffee,
     FileText,
     FlaskConical,
     Layers,
@@ -31,7 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
             Boxes,
             Check,
             CheckCircle2,
+            ChevronsLeft,
+            ChevronsRight,
             CirclePlus,
+            Coffee,
             FileText,
             FlaskConical,
             Layers,
@@ -46,4 +52,29 @@ document.addEventListener('DOMContentLoaded', () => {
             X,
         },
     });
+
+    // Toggle collapse sidebar
+    const sidebar = document.getElementById('sidebar-utama');
+    const btnToggle = document.getElementById('btn-toggle-sidebar');
+    const ikonKiri = document.getElementById('ikon-collapse-kiri');
+    const ikonKanan = document.getElementById('ikon-collapse-kanan');
+
+    if (sidebar && btnToggle) {
+        const aturStatusSidebar = (collapsed) => {
+            sidebar.dataset.collapsed = collapsed ? 'true' : 'false';
+            if (ikonKiri && ikonKanan) {
+                ikonKiri.classList.toggle('hidden', collapsed);
+                ikonKanan.classList.toggle('hidden', !collapsed);
+            }
+        };
+
+        const tersimpan = localStorage.getItem('krk_sidebar_collapsed') === 'true';
+        aturStatusSidebar(tersimpan);
+
+        btnToggle.addEventListener('click', () => {
+            const baru = sidebar.dataset.collapsed !== 'true';
+            aturStatusSidebar(baru);
+            localStorage.setItem('krk_sidebar_collapsed', baru ? 'true' : 'false');
+        });
+    }
 });

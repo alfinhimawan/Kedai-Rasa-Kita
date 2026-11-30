@@ -23,3 +23,24 @@
     --color-bahaya-tombol: #FF3B30;
     --color-aksen-logo: #C2610A;
 }
+
+/* Mode sidebar diperkecil (collapsed) */
+#sidebar-utama[data-collapsed="true"] .sidebar-teks {
+    display: none;
+}
+
+#sidebar-utama[data-collapsed="true"] .sidebar-tooltip {
+    display: block;
+}
+
+#sidebar-utama[data-collapsed="true"] nav a,
+#sidebar-utama[data-collapsed="true"] nav div[title="Segera hadir"] {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+#sidebar-utama[data-collapsed="true"] .group\/profil {
+    justify-content: center;
+    padding: 0.5rem;
+}
