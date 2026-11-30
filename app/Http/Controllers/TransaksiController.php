@@ -163,4 +163,28 @@ class TransaksiController extends Controller
             'totalTransaksi' => $totalTransaksi,
         ]);
     }
+
+    public function nota(TransaksiPenjualan $transaksi): View
+    {
+        Gate::authorize('view', $transaksi);
+
+        $transaksi->load(['kasir', 'detail.produk']);
+        $totalTransaksi = $transaksi->detail->sum(fn ($d) => (int) $d->jumlah * (float) $d->harga_satuan);
+
+        return view('transaksi.nota', [
+            'transaksi' => $transaksi,
+            'totalTransaksi' => $totalTransaksi,
+        ]);
+    }
+
+    public function orderSlip(TransaksiPenjualan $transaksi): View
+    {
+        Gate::authorize('viewOrderSlip', $transaksi);
+
+        $transaksi->load(['kasir', 'detail.produk']);
+
+        return view('transaksi.order-slip', [
+            'transaksi' => $transaksi,
+        ]);
+    }
 }

@@ -61,6 +61,14 @@
                                 <span class="font-semibold text-teks">
                                     {{ $item->jumlah }}× {{ $item->produk?->nama_produk ?? '-' }}
                                 </span>
+                                @if ($item->id_produk)
+                                    <a
+                                        href="{{ route('resep.show', $item->id_produk) }}"
+                                        class="text-[12px] font-semibold text-primer hover:underline shrink-0"
+                                    >
+                                        Lihat Resep
+                                    </a>
+                                @endif
                             </div>
                         @endforeach
                     </div>

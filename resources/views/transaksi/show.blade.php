@@ -18,20 +18,37 @@
     $bukaPanelBayar = $errors->has('metode_bayar') || $errors->has('catatan') || old('_aksi') === 'pembayaran';
 @endphp
 
-{{-- Header Navigasi + Judul + Lencana Status (Elemen 1) --}}
-<div class="flex flex-wrap items-center gap-3 mb-5">
-    <a
-        href="{{ route('transaksi.index') }}"
-        class="text-[14px] font-medium text-primer hover:underline inline-flex items-center gap-1 mr-1"
-    >
-        <span>‹ Daftar Transaksi</span>
-    </a>
-    <h1 class="text-[24px] font-bold text-teks">
-        Detail Transaksi {{ $transaksi->nomor_transaksi }}
-    </h1>
-    <span class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold {{ $kelasStatus }}">
-        {{ $transaksi->status->label() }}
-    </span>
+{{-- Header Navigasi + Judul + Lencana Status + Tombol Cetak (Elemen 1) --}}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div class="flex flex-wrap items-center gap-3">
+        <a
+            href="{{ route('transaksi.index') }}"
+            class="text-[14px] font-medium text-primer hover:underline inline-flex items-center gap-1 mr-1"
+        >
+            <span>‹ Daftar Transaksi</span>
+        </a>
+        <h1 class="text-[24px] font-bold text-teks">
+            Detail Transaksi {{ $transaksi->nomor_transaksi }}
+        </h1>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold {{ $kelasStatus }}">
+            {{ $transaksi->status->label() }}
+        </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <a
+            href="{{ route('transaksi.nota', $transaksi) }}"
+            class="h-9 px-3.5 rounded-xl bg-white border border-garis hover:bg-latar text-[13px] font-semibold text-teks inline-flex items-center gap-1.5 transition"
+        >
+            <span>🖨 Cetak Nota</span>
+        </a>
+        <a
+            href="{{ route('transaksi.order-slip', $transaksi) }}"
+            class="h-9 px-3.5 rounded-xl bg-white border border-garis hover:bg-latar text-[13px] font-semibold text-teks inline-flex items-center gap-1.5 transition"
+        >
+            <span>🧾 Cetak Order Slip</span>
+        </a>
+    </div>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">

@@ -22,6 +22,20 @@ class TransaksiPolicy
         return false;
     }
 
+    // Order slip boleh dilihat oleh kasir pemilik transaksi, staf_dapur, manajer, dan admin
+    public function viewOrderSlip(Pengguna $pengguna, TransaksiPenjualan $transaksi): bool
+    {
+        if (in_array($pengguna->peran, [Peran::StafDapur, Peran::Manajer, Peran::Admin], true)) {
+            return true;
+        }
+
+        if ($pengguna->peran === Peran::Kasir) {
+            return (int) $transaksi->id_kasir === (int) $pengguna->id_pengguna;
+        }
+
+        return false;
+    }
+
     // AB-20, AB-25: Hanya kasir pemilik transaksi yang boleh mengubah metode bayar dan catatan
     public function ubahPembayaran(Pengguna $pengguna, TransaksiPenjualan $transaksi): bool
     {

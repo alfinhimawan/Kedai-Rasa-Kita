@@ -9,6 +9,7 @@ use App\Http\Controllers\Master\ProdukController;
 use App\Http\Controllers\PembaruanTransaksiController;
 use App\Http\Controllers\PembelianController;
 use App\Http\Controllers\PenggunaController;
+use App\Http\Controllers\ResepController;
 use App\Http\Controllers\StokController;
 use App\Http\Controllers\TransaksiController;
 use App\Support\Format;
@@ -40,6 +41,12 @@ Route::middleware('auth')->group(function () {
     Route::middleware('peran:kasir,manajer,admin')->group(function () {
         Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
         Route::get('/transaksi/{transaksi}', [TransaksiController::class, 'show'])->name('transaksi.show');
+        Route::get('/transaksi/{transaksi}/nota', [TransaksiController::class, 'nota'])->name('transaksi.nota');
+    });
+
+    Route::middleware('peran:kasir,staf_dapur,manajer,admin')->group(function () {
+        Route::get('/transaksi/{transaksi}/order-slip', [TransaksiController::class, 'orderSlip'])->name('transaksi.order-slip');
+        Route::get('/resep/{produk}', [ResepController::class, 'show'])->name('resep.show');
     });
 
     Route::middleware('peran:kasir,staf_dapur')->group(function () {
