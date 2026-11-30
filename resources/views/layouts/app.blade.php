@@ -210,7 +210,7 @@
                     @endforeach
                 </nav>
 
-                {{-- Kartu Profil Pengguna & Tanggal Operasional di Bawah Sidebar --}}
+                {{-- Kartu Profil Pengguna di Bawah Sidebar --}}
                 <div class="pt-3 mt-6 border-t border-garis">
                     <div class="group/profil relative bg-white border border-garis rounded-xl p-2.5 flex items-center gap-2.5">
                         <div class="relative shrink-0">
@@ -223,11 +223,8 @@
                             <div class="text-[12.5px] font-semibold text-teks truncate leading-tight">
                                 {{ $pengguna->nama }}
                             </div>
-                            <div class="text-[11px] text-teks-redup truncate">
+                            <div class="text-[11px] text-teks-redup truncate mt-0.5">
                                 {{ $pengguna->email }}
-                            </div>
-                            <div class="text-[10.5px] text-teks-redup/80 mt-0.5">
-                                {{ \App\Support\Format::tanggalSidebar() }}
                             </div>
                         </div>
 
@@ -235,7 +232,6 @@
                         <div class="sidebar-tooltip hidden pointer-events-none absolute left-full bottom-0 ml-3 px-3 py-2 rounded-xl bg-teks text-white text-[11.5px] whitespace-nowrap shadow-md opacity-0 group-hover/profil:opacity-100 transition-opacity z-40">
                             <div class="font-semibold">{{ $pengguna->nama }}</div>
                             <div class="text-white/75">{{ $pengguna->email }}</div>
-                            <div class="text-white/60 text-[10.5px] mt-0.5">{{ \App\Support\Format::tanggalSidebar() }}</div>
                         </div>
                     </div>
                 </div>
