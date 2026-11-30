@@ -65,14 +65,14 @@ Seluruh akun menggunakan kata sandi yang sama: **`rasakita123`**
 
 | Kode | Nama | Email | Peran | Status | Halaman Awal |
 |---|---|---|---|---|---|
-| U1 | Manajer Kedai | `manajer@kedairasakita.id` | `manajer` | Aktif | Dashboard Manajemen (`/dashboard`) |
-| U2 | Kasir 1 | `kasir1@kedairasakita.id` | `kasir` | Aktif | Transaksi Baru (`/transaksi/baru`) |
-| U3 | Kasir 2 | `kasir2@kedairasakita.id` | `kasir` | Aktif | Transaksi Baru (`/transaksi/baru`) |
-| U4 | Staf Dapur 1 | `dapur1@kedairasakita.id` | `staf_dapur` | Aktif | Antrean Pesanan (`/dapur`) |
-| U5 | Staf Dapur 2 | `dapur2@kedairasakita.id` | `staf_dapur` | Aktif | Antrean Pesanan (`/dapur`) |
-| U6 | Staf Gudang 1 | `gudang1@kedairasakita.id` | `staf_gudang` | Aktif | Stok & Kartu Mutasi (`/stok`) |
-| U7 | Admin Sistem | `admin@kedairasakita.id` | `admin` | Aktif | Dashboard Manajemen (`/dashboard`) |
-| — | Kasir Nonaktif | `nonaktif@kedairasakita.id` | `kasir` | **Nonaktif** | Ditolak saat login (uji AB-26) |
+| U1 | Budi Santoso | `manajer@kedairasakita.id` | `manajer` | Aktif | Dashboard Manajemen (`/dashboard`) |
+| U2 | Siti Rahmawati | `kasir1@kedairasakita.id` | `kasir` | Aktif | Transaksi Baru (`/transaksi/baru`) |
+| U3 | Rizky Pratama | `kasir2@kedairasakita.id` | `kasir` | Aktif | Transaksi Baru (`/transaksi/baru`) |
+| U4 | Dimas Saputra | `dapur1@kedairasakita.id` | `staf_dapur` | Aktif | Antrean Pesanan (`/dapur`) |
+| U5 | Lestari Putri | `dapur2@kedairasakita.id` | `staf_dapur` | Aktif | Antrean Pesanan (`/dapur`) |
+| U6 | Hendra Wijaya | `gudang1@kedairasakita.id` | `staf_gudang` | Aktif | Stok & Kartu Mutasi (`/stok`) |
+| U7 | Andi Nugroho | `admin@kedairasakita.id` | `admin` | Aktif | Dashboard Manajemen (`/dashboard`) |
+| — | Rina Kartika | `nonaktif@kedairasakita.id` | `kasir` | **Nonaktif** | Ditolak saat login (uji AB-26) |
 
 ---
 

@@ -233,14 +233,14 @@ Seeder **tanpa nilai acak** (KNF07). Urutan: `PenggunaSeeder`, `KategoriProdukSe
 ### 6.1 Pengguna (kata sandi semua akun: `rasakita123`)
 | Kode | Nama | Email | Peran |
 |---|---|---|---|
-| U1 | Manajer Kedai | manajer@kedairasakita.id | manajer |
-| U2 | Kasir 1 | kasir1@kedairasakita.id | kasir |
-| U3 | Kasir 2 | kasir2@kedairasakita.id | kasir |
-| U4 | Staf Dapur 1 | dapur1@kedairasakita.id | staf_dapur |
-| U5 | Staf Dapur 2 | dapur2@kedairasakita.id | staf_dapur |
-| U6 | Staf Gudang 1 | gudang1@kedairasakita.id | staf_gudang |
-| U7 | Admin Sistem | admin@kedairasakita.id | admin |
-| — | Kasir Nonaktif | nonaktif@kedairasakita.id | kasir, **aktif = 0** (untuk uji AB-26) |
+| U1 | Budi Santoso | manajer@kedairasakita.id | manajer |
+| U2 | Siti Rahmawati | kasir1@kedairasakita.id | kasir |
+| U3 | Rizky Pratama | kasir2@kedairasakita.id | kasir |
+| U4 | Dimas Saputra | dapur1@kedairasakita.id | staf_dapur |
+| U5 | Lestari Putri | dapur2@kedairasakita.id | staf_dapur |
+| U6 | Hendra Wijaya | gudang1@kedairasakita.id | staf_gudang |
+| U7 | Andi Nugroho | admin@kedairasakita.id | admin |
+| — | Rina Kartika | nonaktif@kedairasakita.id | kasir, **aktif = 0** (untuk uji AB-26) |
 
 ### 6.2 Kategori
 Kopi, Non-Kopi, Makanan Ringan, Makanan Berat.
