@@ -24,7 +24,7 @@
         </div>
 
         <div class="text-[#6E6E73] text-[12px]">
-            Simulasi Proyek PMSI • 2026
+            © 2026 Kedai Rasa Kita • Sistem Informasi Operasional
         </div>
     </div>
 
