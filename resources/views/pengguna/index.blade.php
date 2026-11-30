@@ -102,21 +102,38 @@
                 >
             </div>
 
+            @php
+                $sedangEditAdmin = $penggunaEdit && $penggunaEdit->peran === \App\Enums\Peran::Admin;
+                $opsiPeranTersedia = collect(\App\Enums\Peran::cases())->reject(
+                    fn (\App\Enums\Peran $p) => ! $sedangEditAdmin && $p === \App\Enums\Peran::Admin
+                );
+            @endphp
+
             <div>
                 <label class="block text-[12px] font-semibold text-teks mb-1">Peran</label>
-                <select
-                    name="peran"
-                    class="w-full h-10 px-3 rounded-xl border border-garis bg-white text-[13px] text-teks"
-                >
-                    @foreach (\App\Enums\Peran::cases() as $opsiPeran)
-                        <option
-                            value="{{ $opsiPeran->value }}"
-                            @selected(old('peran', $penggunaEdit?->peran->value) === $opsiPeran->value)
-                        >
-                            {{ $opsiPeran->label() }}
-                        </option>
-                    @endforeach
-                </select>
+                @if ($sedangEditAdmin)
+                    <input type="hidden" name="peran" value="admin">
+                    <select
+                        disabled
+                        class="w-full h-10 px-3 rounded-xl border border-garis bg-latar text-[13px] text-teks-redup cursor-not-allowed"
+                    >
+                        <option selected>Admin Sistem</option>
+                    </select>
+                @else
+                    <select
+                        name="peran"
+                        class="w-full h-10 px-3 rounded-xl border border-garis bg-white text-[13px] text-teks"
+                    >
+                        @foreach ($opsiPeranTersedia as $opsiPeran)
+                            <option
+                                value="{{ $opsiPeran->value }}"
+                                @selected(old('peran', $penggunaEdit?->peran->value) === $opsiPeran->value)
+                            >
+                                {{ $opsiPeran->label() }}
+                            </option>
+                        @endforeach
+                    </select>
+                @endif
             </div>
 
             <div>
@@ -132,16 +149,29 @@
             </div>
 
             <div class="pt-1">
-                <label class="inline-flex items-center gap-2 text-[13px] font-medium text-teks cursor-pointer">
-                    <input
-                        type="checkbox"
-                        name="aktif"
-                        value="1"
-                        @checked(old('aktif', $penggunaEdit?->aktif ?? true))
-                        class="w-4 h-4 rounded text-primer"
-                    >
-                    <span>Akun Aktif</span>
-                </label>
+                @if ($sedangEditAdmin)
+                    <input type="hidden" name="aktif" value="1">
+                    <label class="inline-flex items-center gap-2 text-[13px] font-medium text-teks-redup cursor-not-allowed">
+                        <input
+                            type="checkbox"
+                            checked
+                            disabled
+                            class="w-4 h-4 rounded text-primer"
+                        >
+                        <span>Akun Aktif (akun Admin Sistem tidak dapat dinonaktifkan)</span>
+                    </label>
+                @else
+                    <label class="inline-flex items-center gap-2 text-[13px] font-medium text-teks cursor-pointer">
+                        <input
+                            type="checkbox"
+                            name="aktif"
+                            value="1"
+                            @checked(old('aktif', $penggunaEdit?->aktif ?? true))
+                            class="w-4 h-4 rounded text-primer"
+                        >
+                        <span>Akun Aktif</span>
+                    </label>
+                @endif
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-2">

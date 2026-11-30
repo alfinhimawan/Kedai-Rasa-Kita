@@ -28,12 +28,17 @@ class PenggunaController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        // AB-34: Email unik, peran enum, kata sandi wajib saat membuat (min. 8 karakter)
+        // AB-34 & K-29: Email unik, kata sandi wajib min. 8 karakter; tidak boleh menambah akun Admin Sistem baru
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:100', 'unique:pengguna,email'],
             'password' => ['required', 'string', 'min:8'],
-            'peran' => ['required', Rule::enum(Peran::class)],
+            'peran' => ['required', Rule::in([
+                Peran::Kasir->value,
+                Peran::StafDapur->value,
+                Peran::StafGudang->value,
+                Peran::Manajer->value,
+            ])],
             'aktif' => ['nullable', 'boolean'],
         ], [
             'nama.required' => 'Nama pengguna wajib diisi.',
@@ -43,6 +48,7 @@ class PenggunaController extends Controller
             'password.required' => 'Kata sandi wajib diisi.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
             'peran.required' => 'Peran wajib dipilih.',
+            'peran.in' => 'Tidak dapat menambahkan akun dengan peran Admin Sistem baru.',
         ]);
 
         $pengguna = Pengguna::create([
@@ -92,6 +98,12 @@ class PenggunaController extends Controller
                     ->with('galat', 'Anda tidak dapat menonaktifkan atau mengubah peran akun Anda sendiri.')
                     ->withErrors(['peran' => 'Anda tidak dapat menonaktifkan atau mengubah peran akun Anda sendiri.']);
             }
+        } elseif ($peranBaru === Peran::Admin->value && $pengguna->peran !== Peran::Admin) {
+            // K-29: Pengguna lain tidak dapat diubah perannya menjadi Admin Sistem
+            return back()
+                ->withInput()
+                ->with('galat', 'Peran pengguna lain tidak dapat diubah menjadi Admin Sistem.')
+                ->withErrors(['peran' => 'Peran pengguna lain tidak dapat diubah menjadi Admin Sistem.']);
         }
 
         $dataUpdate = [
