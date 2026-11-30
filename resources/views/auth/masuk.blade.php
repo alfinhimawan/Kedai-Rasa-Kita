@@ -5,7 +5,7 @@
 @section('konten')
 <div class="min-h-screen flex flex-col lg:flex-row">
     {{-- Panel kiri gelap --}}
-    <div class="lg:w-[42%] bg-teks text-white p-10 lg:p-12 flex flex-col justify-between">
+    <div class="lg:w-1/2 bg-teks text-white p-10 lg:p-14 flex flex-col justify-between">
         <div>
             <div class="w-10 h-10 rounded-xl bg-aksen-logo flex items-center justify-center shadow-sm">
                 <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
