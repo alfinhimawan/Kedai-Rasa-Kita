@@ -212,9 +212,9 @@
                                     <span class="font-medium text-teks">{{ $prod->nama_produk }}</span>
                                     <span class="font-bold text-teks">{{ $prod->total_terjual }}</span>
                                 </div>
-                                <div class="w-full h-1.5 bg-latar rounded-full overflow-hidden">
-                                    <div class="h-full bg-primer rounded-full" style="width: {{ $persen }}%"></div>
-                                </div>
+                                <svg viewBox="0 0 100 6" preserveAspectRatio="none" class="w-full h-1.5 bg-latar rounded-full overflow-hidden block">
+                                    <rect x="0" y="0" width="{{ $persen }}" height="6" rx="3" fill="#0071E3" />
+                                </svg>
                             </div>
                         </div>
                     @endforeach
