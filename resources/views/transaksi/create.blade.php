@@ -45,11 +45,13 @@
                 JENIS LAYANAN
             </div>
             <div class="bg-latar p-1 rounded-xl inline-flex items-center gap-1">
-                <button type="button" data-layanan="makan_di_tempat">
-                    Makan di tempat
+                <button type="button" data-layanan="makan_di_tempat" class="inline-flex items-center gap-1.5">
+                    <i data-lucide="utensils" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Makan di tempat</span>
                 </button>
-                <button type="button" data-layanan="bawa_pulang">
-                    Bawa pulang
+                <button type="button" data-layanan="bawa_pulang" class="inline-flex items-center gap-1.5">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Bawa pulang</span>
                 </button>
             </div>
         </div>
@@ -59,14 +61,17 @@
                 METODE BAYAR
             </div>
             <div class="bg-latar p-1 rounded-xl inline-flex items-center gap-1">
-                <button type="button" data-metode="tunai">
-                    Tunai
+                <button type="button" data-metode="tunai" class="inline-flex items-center gap-1.5">
+                    <i data-lucide="banknote" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Tunai</span>
                 </button>
-                <button type="button" data-metode="qris">
-                    QRIS
+                <button type="button" data-metode="qris" class="inline-flex items-center gap-1.5">
+                    <i data-lucide="qr-code" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>QRIS</span>
                 </button>
-                <button type="button" data-metode="transfer">
-                    Transfer
+                <button type="button" data-metode="transfer" class="inline-flex items-center gap-1.5">
+                    <i data-lucide="landmark" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Transfer</span>
                 </button>
             </div>
         </div>

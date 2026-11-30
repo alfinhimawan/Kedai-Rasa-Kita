@@ -35,8 +35,8 @@ function inisialisasiTransaksiBaru() {
         tombolLayanan.forEach((btn) => {
             const aktif = btn.dataset.layanan === nilai;
             btn.className = aktif
-                ? 'px-4 py-1.5 rounded-lg text-[13px] font-semibold bg-white text-teks shadow-xs transition cursor-pointer'
-                : 'px-4 py-1.5 rounded-lg text-[13px] font-medium text-teks-redup hover:text-teks transition cursor-pointer';
+                ? 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-[13px] font-semibold bg-white text-teks shadow-xs transition cursor-pointer'
+                : 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-[13px] font-medium text-teks-redup hover:text-teks transition cursor-pointer';
         });
     }
     tombolLayanan.forEach((btn) => {
@@ -54,8 +54,8 @@ function inisialisasiTransaksiBaru() {
         tombolMetode.forEach((btn) => {
             const aktif = btn.dataset.metode === nilai;
             btn.className = aktif
-                ? 'px-4 py-1.5 rounded-lg text-[13px] font-semibold bg-primer text-white shadow-xs transition cursor-pointer'
-                : 'px-4 py-1.5 rounded-lg text-[13px] font-medium text-teks-redup hover:text-teks transition cursor-pointer';
+                ? 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-[13px] font-semibold bg-primer text-white shadow-xs transition cursor-pointer'
+                : 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-[13px] font-medium text-teks-redup hover:text-teks transition cursor-pointer';
         });
     }
     tombolMetode.forEach((btn) => {
