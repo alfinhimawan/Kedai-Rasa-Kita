@@ -16,11 +16,11 @@
     $batasAtasY = ceil($nilaiMaksTren / 50000) * 50000;
 
     $lebarSvg = 860;
-    $tinggiSvg = 210;
+    $tinggiSvg = 185;
     $padKiri = 80;
-    $padKanan = 24;
-    $padAtas = 16;
-    $padBawah = 28;
+    $padKanan = 28;
+    $padAtas = 14;
+    $padBawah = 26;
     $lebarPlot = $lebarSvg - $padKiri - $padKanan;
     $tinggiPlot = $tinggiSvg - $padAtas - $padBawah;
 
@@ -69,38 +69,38 @@
 </div>
 
 {{-- LM1: Penjualan Hari Ini & Pendapatan Hari Ini --}}
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-    <div class="bg-white border border-garis rounded-2xl p-6">
-        <div class="text-[13px] text-teks-redup mb-1.5">Penjualan hari ini</div>
-        <div class="text-[28px] font-bold text-teks leading-tight">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+    <div class="bg-white border border-garis rounded-2xl p-5">
+        <div class="text-[13px] text-teks-redup mb-1">Penjualan hari ini</div>
+        <div class="text-[26px] font-bold text-teks leading-tight">
             {{ $lm1['jumlah_transaksi'] }} transaksi
         </div>
-        <div class="text-[12px] text-teks-redup mt-1.5">
+        <div class="text-[12px] text-teks-redup mt-1">
             {{ \App\Support\Format::tanggalSidebar() }}
         </div>
     </div>
 
-    <div class="bg-white border border-garis rounded-2xl p-6">
-        <div class="text-[13px] text-teks-redup mb-1.5">Pendapatan hari ini</div>
-        <div class="text-[28px] font-bold text-teks leading-tight">
+    <div class="bg-white border border-garis rounded-2xl p-5">
+        <div class="text-[13px] text-teks-redup mb-1">Pendapatan hari ini</div>
+        <div class="text-[26px] font-bold text-teks leading-tight">
             {{ \App\Support\Format::rupiah($lm1['pendapatan']) }}
         </div>
-        <div class="text-[12px] text-teks-redup mt-1.5">
+        <div class="text-[12px] text-teks-redup mt-1">
             Tidak termasuk transaksi dibatalkan
         </div>
     </div>
 </div>
 
 {{-- LM2: Tren Pendapatan Harian --}}
-<div class="bg-white border border-garis rounded-2xl p-6 mb-5">
-    <div class="flex items-center justify-between gap-2 mb-4">
+<div class="bg-white border border-garis rounded-2xl p-5 mb-4">
+    <div class="flex items-center justify-between gap-2 mb-3">
         <h2 class="text-[16px] font-semibold text-teks">
             Tren pendapatan harian ({{ $periode === '7_hari' ? '7 hari terakhir' : '30 hari terakhir' }})
         </h2>
     </div>
 
     <div class="w-full overflow-x-auto">
-        <svg viewBox="0 0 {{ $lebarSvg }} {{ $tinggiSvg }}" class="w-full h-52">
+        <svg viewBox="0 0 {{ $lebarSvg }} {{ $tinggiSvg }}" class="w-full h-44">
             <defs>
                 <linearGradient id="gradTren" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#0071E3" stop-opacity="0.20" />
@@ -160,7 +160,7 @@
                 @php
                     $tampilLabelX = $idx === 0
                         || $idx === count($koordinat) - 1
-                        || ($jmlTitik > 10 ? $idx % 7 === 0 : true);
+                        || ($jmlTitik > 10 ? ($idx % 7 === 0 && $idx < count($koordinat) - 3) : true);
                 @endphp
                 @if ($tampilLabelX)
                     <text
@@ -179,18 +179,18 @@
 </div>
 
 {{-- Baris Bawah: LM3 (Produk Terlaris), LM4 (Stok Menipis), LM5 (Ringkasan Pembelian) --}}
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
     {{-- LM3: Produk Terlaris --}}
-    <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-6 flex flex-col justify-between">
+    <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-5 flex flex-col justify-between">
         <div>
-            <h2 class="text-[16px] font-semibold text-teks mb-4">Produk terlaris</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-3">Produk terlaris</h2>
 
             @if ($lm3->isEmpty())
-                <div class="py-8 text-center text-[13px] text-teks-redup">
+                <div class="py-6 text-center text-[13px] text-teks-redup">
                     Belum ada produk terjual pada periode ini.
                 </div>
             @else
-                <div class="space-y-4">
+                <div class="space-y-3">
                     @foreach ($lm3 as $index => $prod)
                         @php
                             $persen = min(100, round(((int) $prod->total_terjual / $maksTerlaris) * 100));
@@ -214,9 +214,9 @@
     </div>
 
     {{-- LM4: Stok Menipis --}}
-    <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-6 flex flex-col justify-between">
+    <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-5 flex flex-col justify-between">
         <div>
-            <h2 class="text-[16px] font-semibold text-teks mb-4">Stok menipis</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-3">Stok menipis</h2>
 
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -250,9 +250,9 @@
     </div>
 
     {{-- LM5: Ringkasan Pembelian --}}
-    <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-6 flex flex-col justify-between">
+    <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-5 flex flex-col justify-between">
         <div>
-            <h2 class="text-[16px] font-semibold text-teks mb-4">Ringkasan pembelian</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-3">Ringkasan pembelian</h2>
 
             <div class="space-y-3 text-[13px]">
                 <div class="flex items-center justify-between">
