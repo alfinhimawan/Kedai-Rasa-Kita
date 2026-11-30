@@ -58,9 +58,9 @@
     <header class="h-15 bg-white border-b border-garis px-6 flex items-center justify-between shrink-0 sticky top-0 z-30">
         <div class="flex items-center">
             <a href="{{ $pengguna ? \App\Support\Format::berandaPeran($pengguna->peran) : url('/') }}" class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-aksen-logo flex items-center justify-center text-white">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M7 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm4 0a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm4 0a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1ZM4 8h13a4 4 0 0 1 0 8h-1.1A5.002 5.002 0 0 1 11 20H8a5 5 0 0 1-5-5V9a1 1 0 0 1 1-1Zm13 2h-1v4h1a2 2 0 1 0 0-4Z"/>
+                <div class="w-8 h-8 rounded-lg bg-primer flex items-center justify-center text-white shadow-xs">
+                    <svg data-lucide="coffee" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>
                     </svg>
                 </div>
                 <span class="font-semibold text-[16px] text-teks">Kedai Rasa Kita</span>
