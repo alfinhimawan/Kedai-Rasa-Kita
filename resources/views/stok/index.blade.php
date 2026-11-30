@@ -3,9 +3,18 @@
 @section('judul', 'Stok Bahan Baku & Kartu Mutasi')
 
 @section('konten')
-{{-- Header Judul (tanpa tombol Buat Dokumen Pembelian di Tahap 1) --}}
+{{-- Header Judul + Tombol Buat Dokumen Pembelian untuk Staf Gudang --}}
 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
     <h1 class="text-[24px] font-bold text-teks">Stok Bahan Baku & Kartu Mutasi</h1>
+
+    @if (auth()->user()?->peran?->value === 'staf_gudang')
+        <a
+            href="{{ route('pembelian.create', ['otomatis_menipis' => 1]) }}"
+            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition"
+        >
+            <span>+ Buat Dokumen Pembelian</span>
+        </a>
+    @endif
 </div>
 
 {{-- 3 Kartu Ringkasan --}}
@@ -214,7 +223,16 @@
                                         <span>{{ $mutasi->transaksi->nomor_transaksi }}</span>
                                     @endcan
                                 @elseif ($mutasi->dokumenPembelian)
-                                    <span>{{ $mutasi->dokumenPembelian->nomor_dokumen }}</span>
+                                    @if (in_array(auth()->user()?->peran?->value, ['staf_gudang', 'manajer', 'admin'], true))
+                                        <a
+                                            href="{{ route('pembelian.index', ['dokumen' => $mutasi->id_dokumen]) }}"
+                                            class="text-primer hover:underline font-medium"
+                                        >
+                                            {{ $mutasi->dokumenPembelian->nomor_dokumen }}
+                                        </a>
+                                    @else
+                                        <span>{{ $mutasi->dokumenPembelian->nomor_dokumen }}</span>
+                                    @endif
                                 @else
                                     <span>{{ $mutasi->keterangan ?: '-' }}</span>
                                 @endif

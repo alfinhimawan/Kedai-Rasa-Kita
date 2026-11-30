@@ -7,6 +7,7 @@ use App\Http\Controllers\Master\KategoriController;
 use App\Http\Controllers\Master\PemasokController;
 use App\Http\Controllers\Master\ProdukController;
 use App\Http\Controllers\PembaruanTransaksiController;
+use App\Http\Controllers\PembelianController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\StokController;
 use App\Http\Controllers\TransaksiController;
@@ -76,5 +77,21 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('peran:admin')->group(function () {
         Route::resource('pengguna', PenggunaController::class)->parameters(['pengguna' => 'pengguna'])->except(['show', 'destroy']);
+    });
+
+    // Bagian B Tahap 2: Pembelian Bahan Baku
+    Route::middleware('peran:staf_gudang')->group(function () {
+        Route::get('/pembelian/baru', [PembelianController::class, 'create'])->name('pembelian.create');
+        Route::post('/pembelian', [PembelianController::class, 'store'])->name('pembelian.store');
+        Route::patch('/pembelian/{dokumen}/terima', [PembelianController::class, 'terima'])->name('pembelian.terima');
+    });
+
+    Route::middleware('peran:staf_gudang,manajer,admin')->group(function () {
+        Route::get('/pembelian', [PembelianController::class, 'index'])->name('pembelian.index');
+    });
+
+    Route::middleware('peran:manajer')->group(function () {
+        Route::patch('/pembelian/{dokumen}/setujui', [PembelianController::class, 'setujui'])->name('pembelian.setujui');
+        Route::patch('/pembelian/{dokumen}/tolak', [PembelianController::class, 'tolak'])->name('pembelian.tolak');
     });
 });
