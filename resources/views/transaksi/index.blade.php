@@ -20,9 +20,9 @@
 
 {{-- Kartu Filter & Tab Status (Elemen 2) --}}
 <div class="bg-white border border-garis rounded-2xl p-5 mb-5">
-    <form method="GET" action="{{ route('transaksi.index') }}" class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+    <form method="GET" action="{{ route('transaksi.index') }}" class="flex flex-wrap xl:flex-nowrap items-end gap-3.5">
         {{-- Rentang Tanggal --}}
-        <div class="md:col-span-4">
+        <div class="w-full sm:w-auto sm:flex-2 min-w-64">
             <label class="block text-[11px] font-semibold text-teks-redup uppercase tracking-wider mb-1.5">
                 TANGGAL
             </label>
@@ -44,7 +44,7 @@
         </div>
 
         {{-- Status --}}
-        <div class="md:col-span-2">
+        <div class="w-[calc(50%-0.4375rem)] sm:w-36 shrink-0">
             <label for="filter-status" class="block text-[11px] font-semibold text-teks-redup uppercase tracking-wider mb-1.5">
                 STATUS
             </label>
@@ -61,7 +61,7 @@
         </div>
 
         {{-- Kasir --}}
-        <div class="md:col-span-2">
+        <div class="w-[calc(50%-0.4375rem)] sm:w-40 shrink-0">
             <label for="filter-kasir" class="block text-[11px] font-semibold text-teks-redup uppercase tracking-wider mb-1.5">
                 KASIR
             </label>
@@ -90,15 +90,13 @@
         </div>
 
         {{-- Nomor Transaksi --}}
-        <div class="md:col-span-3">
+        <div class="w-full sm:flex-1 min-w-44">
             <label for="filter-nomor" class="block text-[11px] font-semibold text-teks-redup uppercase tracking-wider mb-1.5">
                 NOMOR TRANSAKSI
             </label>
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-teks-redup pointer-events-none">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                    </svg>
+                    <i data-lucide="search" class="w-4 h-4"></i>
                 </span>
                 <input
                     id="filter-nomor"
@@ -112,10 +110,10 @@
         </div>
 
         {{-- Tombol Terapkan --}}
-        <div class="md:col-span-1">
+        <div class="w-full sm:w-auto shrink-0">
             <button
                 type="submit"
-                class="w-full h-10 px-3 rounded-xl bg-teks hover:bg-black text-white font-semibold text-[13px] inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+                class="w-full sm:w-auto h-10 px-5 rounded-xl bg-teks hover:bg-black text-white font-semibold text-[13px] inline-flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer"
             >
                 <i data-lucide="filter" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>Terapkan</span>

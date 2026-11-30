@@ -95,8 +95,8 @@
             @method('PUT')
         @endif
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 mb-5">
-            <div class="sm:col-span-2">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-5">
+            <div class="md:col-span-2">
                 <label for="input-kode-produk" class="block text-[12px] font-semibold text-teks mb-1">Kode Produk</label>
                 <input
                     id="input-kode-produk"
@@ -109,7 +109,7 @@
                 >
             </div>
 
-            <div class="sm:col-span-4">
+            <div class="md:col-span-3">
                 <label for="input-nama-produk" class="block text-[12px] font-semibold text-teks mb-1">Nama Produk</label>
                 <input
                     id="input-nama-produk"
@@ -123,7 +123,7 @@
                 >
             </div>
 
-            <div class="sm:col-span-3">
+            <div class="md:col-span-3">
                 <label for="input-kategori-produk" class="block text-[12px] font-semibold text-teks mb-1">Kategori</label>
                 <select
                     id="input-kategori-produk"
@@ -142,7 +142,7 @@
                 </select>
             </div>
 
-            <div class="sm:col-span-2">
+            <div class="md:col-span-2">
                 <label for="input-harga-jual" class="block text-[12px] font-semibold text-teks mb-1">Harga Jual (Rp)</label>
                 <input
                     id="input-harga-jual"
@@ -156,8 +156,8 @@
                 >
             </div>
 
-            <div class="sm:col-span-1 flex items-end pb-2">
-                <label class="inline-flex items-center gap-2 text-[13px] font-medium text-teks cursor-pointer">
+            <div class="md:col-span-2 flex items-end pb-2">
+                <label class="inline-flex items-center gap-2 text-[13px] font-medium text-teks cursor-pointer whitespace-nowrap">
                     <input
                         type="checkbox"
                         name="aktif"
