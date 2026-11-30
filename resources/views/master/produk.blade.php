@@ -4,6 +4,16 @@
 
 @section('konten')
 @php
+    /**
+     * @var \Illuminate\Support\Collection<int, \App\Models\BahanBaku> $daftarBahan
+     * @var \Illuminate\Support\Collection<int, \App\Models\Produk> $daftarProduk
+     * @var \Illuminate\Support\Collection<int, \App\Models\KategoriProduk> $daftarKategori
+     * @var \App\Models\Produk|null $produkTerpilih
+     * @var \App\Models\Produk|null $produkEdit
+     * @var bool $bukaModalTambah
+     * @var string $saranKode
+     * @var array<string, int> $hitunganMaster
+     */
     $petaBahanJson = $daftarBahan->mapWithKeys(fn ($b) => [
         $b->id_bahan => [
             'id_bahan' => $b->id_bahan,
@@ -20,7 +30,7 @@
         ])->values()
         : collect();
 
-    $sedangBukaForm = $bukaModalTambah || $produkEdit !== null || ($errors->any() && ! old('_hanya_resep'));
+    $sedangBukaForm = $bukaModalTambah || (bool) $produkEdit || ($errors->any() && ! old('_hanya_resep'));
     $resepFormAwal = old('resep', $produkEdit
         ? $produkEdit->resep->map(fn ($r) => [
             'id_bahan' => $r->id_bahan,

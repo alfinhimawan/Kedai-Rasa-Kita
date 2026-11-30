@@ -93,7 +93,8 @@
                             };
                         @endphp
                         <tr
-                            onclick="window.location.href = '{{ route('pembelian.index', array_merge(request()->query(), ['dokumen' => $dok->id_dokumen])) }}'"
+                            data-url="{{ route('pembelian.index', array_merge(request()->query(), ['dokumen' => $dok->id_dokumen])) }}"
+                            onclick="window.location.href = this.dataset.url;"
                             class="cursor-pointer transition {{ $terpilih ? 'bg-primer-muda/40 border-l-4 border-l-primer' : 'hover:bg-latar/40' }}"
                         >
                             <td class="py-3.5 px-4 font-semibold text-teks">
