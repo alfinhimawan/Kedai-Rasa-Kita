@@ -82,12 +82,13 @@
         {{-- Kolom Kiri: Pilih Produk (Elemen 5 & 6) --}}
         <div class="lg:col-span-7 bg-white border border-garis rounded-2xl p-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <h2 class="text-[17px] font-semibold text-teks">Pilih produk</h2>
+                <h2 class="text-[17px] font-semibold text-teks inline-flex items-center gap-2">
+                    <i data-lucide="coffee" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                    <span>Pilih produk</span>
+                </h2>
                 <div class="relative w-full sm:w-64">
                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-teks-redup pointer-events-none">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                        </svg>
+                        <i data-lucide="search" class="w-4 h-4"></i>
                     </span>
                     <input
                         type="text"
@@ -156,17 +157,19 @@
                             <button
                                 type="button"
                                 disabled
-                                class="w-full h-8 rounded-lg bg-garis text-teks-redup text-[12px] font-semibold cursor-not-allowed"
+                                class="w-full h-8 rounded-lg bg-garis text-teks-redup text-[12px] font-semibold inline-flex items-center justify-center gap-1 cursor-not-allowed"
                             >
-                                + Tambah
+                                <i data-lucide="ban" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>Habis</span>
                             </button>
                         @else
                             <button
                                 type="button"
                                 data-id-produk="{{ $produk->id_produk }}"
-                                class="btn-tambah-produk w-full h-8 rounded-lg bg-primer hover:bg-[#0062C4] text-white text-[12px] font-semibold transition cursor-pointer"
+                                class="btn-tambah-produk w-full h-8 rounded-lg bg-primer hover:bg-[#0062C4] text-white text-[12px] font-semibold inline-flex items-center justify-center gap-1 transition cursor-pointer"
                             >
-                                + Tambah
+                                <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>Tambah</span>
                             </button>
                         @endif
                     </div>
@@ -176,7 +179,10 @@
 
         {{-- Kolom Kanan: Rincian Pesanan (Elemen 7, 8, 9, 10) --}}
         <div class="lg:col-span-5 bg-white border border-garis rounded-2xl p-5">
-            <h2 class="text-[17px] font-semibold text-teks mb-4">Rincian pesanan</h2>
+            <h2 class="text-[17px] font-semibold text-teks mb-4 inline-flex items-center gap-2">
+                <i data-lucide="receipt-text" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Rincian pesanan</span>
+            </h2>
 
             <div class="flex items-center justify-between text-[11px] font-semibold text-teks-redup uppercase tracking-wider pb-2 border-b border-garis">
                 <span class="flex-1">PRODUK</span>
@@ -208,7 +214,7 @@
             {{-- Area Pesan Galat (Elemen 10) --}}
             @if ($errors->any())
                 <div class="mt-3.5 rounded-xl bg-bahaya-muda border border-bahaya/25 px-3.5 py-3 flex items-start gap-2.5 text-bahaya text-[13px]">
-                    <span class="w-4 h-4 rounded-full bg-bahaya text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">!</span>
+                    <i data-lucide="alert-circle" class="w-4 h-4 text-bahaya shrink-0 mt-0.5"></i>
                     <div class="space-y-1">
                         @foreach ($errors->all() as $pesan)
                             <div>{{ $pesan }}</div>
@@ -222,15 +228,17 @@
                 <button
                     type="button"
                     id="btn-batal-pesanan"
-                    class="h-10 px-5 rounded-xl bg-latar hover:bg-garis/80 text-teks font-semibold text-[13px] transition cursor-pointer"
+                    class="h-10 px-4 rounded-xl bg-latar hover:bg-garis/80 text-teks font-semibold text-[13px] inline-flex items-center gap-1.5 transition cursor-pointer"
                 >
-                    Batal
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Batal</span>
                 </button>
                 <button
                     type="submit"
-                    class="h-10 px-5 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition cursor-pointer"
+                    class="h-10 px-5 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] inline-flex items-center gap-1.5 transition cursor-pointer"
                 >
-                    Simpan Transaksi
+                    <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                    <span>Simpan Transaksi</span>
                 </button>
             </div>
         </div>
@@ -238,7 +246,7 @@
 
     {{-- Catatan kaki --}}
     <div class="mt-4 flex items-center gap-2 text-[12px] text-teks-redup">
-        <span class="w-4 h-4 rounded-full bg-teks-redup/25 text-teks-redup flex items-center justify-center text-[10px] font-bold shrink-0">i</span>
+        <i data-lucide="info" class="w-4 h-4 text-teks-redup shrink-0"></i>
         <span>Setelah disimpan: status = Diproses, stok bahan berkurang menurut resep, nota dan order slip tersedia.</span>
     </div>
 </form>

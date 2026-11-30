@@ -12,7 +12,8 @@
             href="{{ route('transaksi.create') }}"
             class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition"
         >
-            <span>+ Transaksi Baru</span>
+            <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
+            <span>Transaksi Baru</span>
         </a>
     @endif
 </div>
@@ -114,9 +115,10 @@
         <div class="md:col-span-1">
             <button
                 type="submit"
-                class="w-full h-10 px-4 rounded-xl bg-teks hover:bg-black text-white font-semibold text-[13px] transition cursor-pointer"
+                class="w-full h-10 px-3 rounded-xl bg-teks hover:bg-black text-white font-semibold text-[13px] inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
             >
-                Terapkan
+                <i data-lucide="filter" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Terapkan</span>
             </button>
         </div>
     </form>
@@ -124,14 +126,14 @@
     {{-- Tab Status --}}
     @php
         $daftarTab = [
-            '' => 'Semua',
-            'diproses' => 'Diproses',
-            'selesai' => 'Selesai',
-            'dibatalkan' => 'Dibatalkan',
+            '' => ['label' => 'Semua', 'ikon' => 'layers'],
+            'diproses' => ['label' => 'Diproses', 'ikon' => 'clock'],
+            'selesai' => ['label' => 'Selesai', 'ikon' => 'check-circle-2'],
+            'dibatalkan' => ['label' => 'Dibatalkan', 'ikon' => 'x-circle'],
         ];
     @endphp
     <div class="mt-4 bg-latar p-1 rounded-xl inline-flex flex-wrap items-center gap-1">
-        @foreach ($daftarTab as $kodeStatus => $labelStatus)
+        @foreach ($daftarTab as $kodeStatus => $infoTab)
             @php
                 $tabAktif = $statusFilter === $kodeStatus;
                 $queryTab = array_merge(request()->query(), [
@@ -143,9 +145,10 @@
             @endphp
             <a
                 href="{{ route('transaksi.index', $queryTab) }}"
-                class="px-3.5 py-1.5 rounded-lg text-[13px] transition {{ $tabAktif ? 'bg-primer-muda text-primer font-semibold' : 'text-teks-redup hover:text-teks font-medium' }}"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13px] transition {{ $tabAktif ? 'bg-primer-muda text-primer font-semibold' : 'text-teks-redup hover:text-teks font-medium' }}"
             >
-                {{ $labelStatus }} ({{ $hitunganTab[$kodeStatus] ?? 0 }})
+                <i data-lucide="{{ $infoTab['ikon'] }}" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>{{ $infoTab['label'] }} ({{ $hitunganTab[$kodeStatus] ?? 0 }})</span>
             </a>
         @endforeach
     </div>
@@ -189,10 +192,16 @@
                             {{ $trx->kasir?->nama ?? '-' }}
                         </td>
                         <td class="py-3.5 px-4 text-teks">
-                            {{ $trx->jenis_layanan->label() }}
+                            <span class="inline-flex items-center gap-1.5">
+                                <i data-lucide="{{ $trx->jenis_layanan->value === 'makan_di_tempat' ? 'utensils' : 'shopping-bag' }}" class="w-3.5 h-3.5 text-teks-redup shrink-0"></i>
+                                <span>{{ $trx->jenis_layanan->label() }}</span>
+                            </span>
                         </td>
                         <td class="py-3.5 px-4 text-teks">
-                            {{ $trx->metode_bayar->label() }}
+                            <span class="inline-flex items-center gap-1.5">
+                                <i data-lucide="{{ match ($trx->metode_bayar->value) { 'tunai' => 'banknote', 'qris' => 'qr-code', default => 'landmark' } }}" class="w-3.5 h-3.5 text-teks-redup shrink-0"></i>
+                                <span>{{ $trx->metode_bayar->label() }}</span>
+                            </span>
                         </td>
                         <td class="py-3.5 px-4 text-right font-bold text-teks">
                             {{ \App\Support\Format::rupiah($totalBaris) }}
@@ -205,9 +214,10 @@
                         <td class="py-3.5 px-5 text-right">
                             <a
                                 href="{{ route('transaksi.show', $trx) }}"
-                                class="text-primer hover:underline font-medium"
+                                class="inline-flex items-center gap-1 text-primer hover:underline font-medium"
                             >
-                                Detail ›
+                                <span>Detail</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
                             </a>
                         </td>
                     </tr>
@@ -255,7 +265,7 @@
 
 {{-- Catatan kaki --}}
 <div class="mt-4 flex items-center gap-2 text-[12px] text-teks-redup">
-    <span class="w-4 h-4 rounded-full bg-teks-redup/25 text-teks-redup flex items-center justify-center text-[10px] font-bold shrink-0">i</span>
+    <i data-lucide="info" class="w-4 h-4 text-teks-redup shrink-0"></i>
     <span>Kasir melihat transaksi yang ia buat; Manajer/Pemilik melihat seluruh transaksi.</span>
 </div>
 @endsection

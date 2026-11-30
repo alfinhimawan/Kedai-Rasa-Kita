@@ -18,7 +18,10 @@
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
     <div class="lg:col-span-8 bg-white border border-garis rounded-2xl overflow-hidden">
         <div class="p-5 border-b border-garis">
-            <h2 class="text-[16px] font-semibold text-teks">Daftar Akun Pengguna</h2>
+            <h2 class="text-[16px] font-semibold text-teks inline-flex items-center gap-2">
+                <i data-lucide="users" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Daftar Akun Pengguna</span>
+            </h2>
         </div>
 
         <table class="w-full text-left border-collapse">
@@ -49,8 +52,9 @@
                             @endif
                         </td>
                         <td class="py-3.5 px-5 text-right">
-                            <a href="{{ route('pengguna.edit', $u) }}" class="text-primer hover:underline font-medium">
-                                Ubah
+                            <a href="{{ route('pengguna.edit', $u) }}" class="inline-flex items-center gap-1 text-primer hover:underline font-medium">
+                                <i data-lucide="square-pen" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>Ubah</span>
                             </a>
                         </td>
                     </tr>
@@ -146,8 +150,9 @@
                         Batal
                     </a>
                 @endif
-                <button type="submit" class="h-10 px-5 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] cursor-pointer">
-                    {{ $penggunaEdit ? 'Simpan Perubahan' : 'Tambah Pengguna' }}
+                <button type="submit" class="h-10 px-5 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="{{ $penggunaEdit ? 'save' : 'user-plus' }}" class="w-4 h-4 shrink-0"></i>
+                    <span>{{ $penggunaEdit ? 'Simpan Perubahan' : 'Tambah Pengguna' }}</span>
                 </button>
             </div>
         </form>

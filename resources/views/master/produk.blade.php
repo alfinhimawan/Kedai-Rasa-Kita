@@ -49,6 +49,7 @@
         onclick="document.getElementById('panel-form-produk').classList.remove('hidden'); document.getElementById('panel-form-produk').scrollIntoView({behavior:'smooth'});"
         class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition cursor-pointer"
     >
+        <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
         <span>+ Tambah Produk Baru</span>
     </button>
 </div>
@@ -234,7 +235,10 @@
     {{-- Kolom Kiri: Daftar Produk & Harga Jual --}}
     <div class="lg:col-span-7 bg-white border border-garis rounded-2xl overflow-hidden">
         <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-garis">
-            <h2 class="text-[16px] font-semibold text-teks">Daftar Produk & Harga Jual</h2>
+            <h2 class="text-[16px] font-semibold text-teks inline-flex items-center gap-2">
+                <i data-lucide="coffee" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Daftar Produk & Harga Jual</span>
+            </h2>
 
             <div class="relative w-full sm:w-56">
                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-teks-redup pointer-events-none">
@@ -306,16 +310,18 @@
                                 @else
                                     <a
                                         href="{{ route('master.produk.index', ['produk' => $p->id_produk]) }}"
-                                        class="text-teks-redup hover:text-primer text-[12px]"
+                                        class="inline-flex items-center gap-1 text-teks-redup hover:text-primer text-[12px]"
                                     >
-                                        Resep
+                                        <i data-lucide="flask-conical" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <span>Resep</span>
                                     </a>
                                 @endif
                                 <a
                                     href="{{ route('master.produk.edit', $p) }}"
-                                    class="text-primer hover:underline font-medium"
+                                    class="inline-flex items-center gap-1 text-primer hover:underline font-medium"
                                 >
-                                    Ubah
+                                    <i data-lucide="square-pen" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span>Ubah</span>
                                 </a>
                             </td>
                         </tr>
@@ -395,6 +401,7 @@
                     type="submit"
                     class="w-full h-11 mt-5 rounded-xl bg-teks hover:bg-black text-white font-semibold text-[13px] inline-flex items-center justify-center gap-2 transition cursor-pointer"
                 >
+                    <i data-lucide="save" class="w-4 h-4 shrink-0"></i>
                     <span>Simpan Perubahan Resep</span>
                 </button>
             </form>

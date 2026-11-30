@@ -18,8 +18,9 @@
 @endphp
 
 <div class="flex flex-wrap items-center gap-3 mb-5">
-    <a href="{{ route('pembelian.index') }}" class="text-[14px] font-medium text-primer hover:underline">
-        ‹ Daftar Pembelian
+    <a href="{{ route('pembelian.index') }}" class="inline-flex items-center gap-1 text-[14px] font-medium text-primer hover:underline">
+        <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
+        <span>Daftar Pembelian</span>
     </a>
     <h1 class="text-[24px] font-bold text-teks">Ajukan Pembelian Bahan Baku</h1>
     <span class="px-3 py-1 rounded-full bg-[#E8E8ED] text-teks-redup text-[12px] font-medium">
@@ -87,9 +88,10 @@
         <button
             type="button"
             id="btn-tambah-baris-pembelian"
-            class="h-9 px-4 rounded-xl bg-latar hover:bg-garis/70 text-[13px] font-semibold text-teks transition cursor-pointer"
+            class="h-9 px-4 rounded-xl bg-latar hover:bg-garis/70 text-[13px] font-semibold text-teks inline-flex items-center gap-1.5 transition cursor-pointer"
         >
-            + Tambah Baris Bahan
+            <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
+            <span>Tambah Baris Bahan</span>
         </button>
 
         <div class="bg-latar rounded-xl px-5 py-4 mt-6 flex items-center justify-between">
@@ -100,16 +102,18 @@
         <div class="mt-6 flex items-center justify-end gap-3">
             <a
                 href="{{ route('pembelian.index') }}"
-                class="h-10 px-5 rounded-xl bg-latar hover:bg-garis/80 text-teks font-semibold text-[13px] inline-flex items-center"
+                class="h-10 px-5 rounded-xl bg-latar hover:bg-garis/80 text-teks font-semibold text-[13px] inline-flex items-center gap-1.5"
             >
-                Batal
+                <i data-lucide="x" class="w-4 h-4 shrink-0"></i>
+                <span>Batal</span>
             </a>
             <button
                 type="submit"
                 id="btn-simpan-pengajuan"
-                class="h-10 px-6 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition cursor-pointer"
+                class="h-10 px-6 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] inline-flex items-center gap-1.5 transition cursor-pointer"
             >
-                Ajukan Pembelian
+                <i data-lucide="send" class="w-4 h-4 shrink-0"></i>
+                <span>Ajukan Pembelian</span>
             </button>
         </div>
     </form>

@@ -9,11 +9,11 @@
     $adalahManajer = $peran === 'manajer';
 
     $daftarTab = [
-        '' => 'Semua',
-        'diajukan' => 'Diajukan',
-        'disetujui' => 'Disetujui',
-        'ditolak' => 'Ditolak',
-        'diterima' => 'Diterima',
+        '' => ['label' => 'Semua', 'ikon' => 'layers'],
+        'diajukan' => ['label' => 'Diajukan', 'ikon' => 'clock'],
+        'disetujui' => ['label' => 'Disetujui', 'ikon' => 'check-circle-2'],
+        'ditolak' => ['label' => 'Ditolak', 'ikon' => 'x-circle'],
+        'diterima' => ['label' => 'Diterima', 'ikon' => 'package-check'],
     ];
 @endphp
 
@@ -26,6 +26,7 @@
             href="{{ route('pembelian.create') }}"
             class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition"
         >
+            <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
             <span>+ Ajukan Pembelian Baru</span>
         </a>
     @endif
@@ -33,7 +34,7 @@
 
 @if ($errors->any())
     <div class="mb-5 rounded-xl bg-bahaya-muda border border-bahaya/25 px-4 py-3 flex items-start gap-2.5 text-bahaya text-[13px]">
-        <span class="w-4 h-4 rounded-full bg-bahaya text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">!</span>
+        <i data-lucide="alert-circle" class="w-4 h-4 text-bahaya shrink-0 mt-0.5"></i>
         <div class="space-y-1">
             @foreach ($errors->all() as $pesan)
                 <div>{{ $pesan }}</div>
@@ -46,19 +47,23 @@
     {{-- Kolom Kiri: Daftar Dokumen Pembelian (DP3) --}}
     <div class="lg:col-span-6 bg-white border border-garis rounded-2xl overflow-hidden">
         <div class="p-5 border-b border-garis">
-            <h2 class="text-[16px] font-semibold text-teks mb-3.5">Daftar Dokumen Pembelian (DP3)</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-3.5 inline-flex items-center gap-2">
+                <i data-lucide="file-text" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Daftar Dokumen Pembelian (DP3)</span>
+            </h2>
 
             {{-- Tab Filter Status --}}
             <div class="flex flex-wrap items-center gap-1.5">
-                @foreach ($daftarTab as $kodeStatus => $labelStatus)
+                @foreach ($daftarTab as $kodeStatus => $infoTab)
                     @php
                         $aktif = $statusFilter === $kodeStatus;
                     @endphp
                     <a
                         href="{{ route('pembelian.index', $kodeStatus !== '' ? ['status' => $kodeStatus] : []) }}"
-                        class="px-3.5 py-1.5 rounded-full text-[12px] transition {{ $aktif ? 'bg-primer text-white font-semibold' : 'bg-latar text-teks hover:bg-garis/60 font-medium' }}"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] transition {{ $aktif ? 'bg-primer text-white font-semibold' : 'bg-latar text-teks hover:bg-garis/60 font-medium' }}"
                     >
-                        {{ $labelStatus }} ({{ $hitunganTab[$kodeStatus] ?? 0 }})
+                        <i data-lucide="{{ $infoTab['ikon'] }}" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>{{ $infoTab['label'] }} ({{ $hitunganTab[$kodeStatus] ?? 0 }})</span>
                     </a>
                 @endforeach
             </div>
@@ -302,17 +307,19 @@
                                 type="submit"
                                 id="btn-setujui-pembelian"
                                 formaction="{{ route('pembelian.setujui', $dokumenTerpilih) }}"
-                                class="flex-1 h-10 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition cursor-pointer"
+                                class="flex-1 h-10 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
                             >
-                                Setujui
+                                <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                                <span>Setujui</span>
                             </button>
                             <button
                                 type="submit"
                                 id="btn-tolak-pembelian"
                                 formaction="{{ route('pembelian.tolak', $dokumenTerpilih) }}"
-                                class="flex-1 h-10 rounded-xl bg-white border border-bahaya-tombol text-bahaya-tombol hover:bg-bahaya-muda/40 font-semibold text-[13px] transition cursor-pointer"
+                                class="flex-1 h-10 rounded-xl bg-white border border-bahaya-tombol text-bahaya-tombol hover:bg-bahaya-muda/40 font-semibold text-[13px] inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
                             >
-                                Tolak
+                                <i data-lucide="x" class="w-4 h-4 shrink-0"></i>
+                                <span>Tolak</span>
                             </button>
                         </div>
                     </form>
@@ -388,9 +395,10 @@
                         <button
                             type="submit"
                             id="btn-konfirmasi-terima"
-                            class="w-full h-11 mt-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition cursor-pointer"
+                            class="w-full h-11 mt-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] inline-flex items-center justify-center gap-2 transition cursor-pointer"
                         >
-                            Konfirmasi Barang Diterima & Tambah Stok
+                            <i data-lucide="package-check" class="w-4 h-4 shrink-0"></i>
+                            <span>Konfirmasi Barang Diterima & Tambah Stok</span>
                         </button>
                     </form>
                 </div>

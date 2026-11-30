@@ -1,83 +1,12 @@
-import {
-    createIcons,
-    AlertCircle,
-    AlertTriangle,
-    ArrowUpRight,
-    Banknote,
-    BarChart3,
-    Bell,
-    BookOpen,
-    Boxes,
-    Calendar,
-    Check,
-    CheckCircle2,
-    ChevronRight,
-    ChevronsLeft,
-    ChevronsRight,
-    CirclePlus,
-    Clock,
-    Coffee,
-    FileText,
-    FlaskConical,
-    Landmark,
-    Layers,
-    List,
-    LogOut,
-    Package,
-    Plus,
-    Printer,
-    QrCode,
-    ShieldCheck,
-    ShoppingBag,
-    ShoppingCart,
-    SquarePen,
-    Trash2,
-    Users,
-    Utensils,
-    X,
-} from 'lucide';
+import { createIcons, icons } from 'lucide';
 import './transaksi-baru';
 
+window.refreshLucideIcons = () => {
+    createIcons({ icons });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-    createIcons({
-        icons: {
-            AlertCircle,
-            AlertTriangle,
-            ArrowUpRight,
-            Banknote,
-            BarChart3,
-            Bell,
-            BookOpen,
-            Boxes,
-            Calendar,
-            Check,
-            CheckCircle2,
-            ChevronRight,
-            ChevronsLeft,
-            ChevronsRight,
-            CirclePlus,
-            Clock,
-            Coffee,
-            FileText,
-            FlaskConical,
-            Landmark,
-            Layers,
-            List,
-            LogOut,
-            Package,
-            Plus,
-            Printer,
-            QrCode,
-            ShieldCheck,
-            ShoppingBag,
-            ShoppingCart,
-            SquarePen,
-            Trash2,
-            Users,
-            Utensils,
-            X,
-        },
-    });
+    window.refreshLucideIcons();
 
     // Toggle collapse sidebar
     const sidebar = document.getElementById('sidebar-utama');

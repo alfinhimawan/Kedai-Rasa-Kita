@@ -24,7 +24,10 @@
     {{-- Tabel Bahan Baku --}}
     <div class="lg:col-span-8 bg-white border border-garis rounded-2xl overflow-hidden">
         <div class="p-5 border-b border-garis">
-            <h2 class="text-[16px] font-semibold text-teks">Daftar Bahan Baku</h2>
+            <h2 class="text-[16px] font-semibold text-teks inline-flex items-center gap-2">
+                <i data-lucide="package" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Daftar Bahan Baku</span>
+            </h2>
         </div>
 
         <div class="overflow-x-auto">
@@ -50,8 +53,9 @@
                             <td class="py-3 px-3 text-teks">{{ \App\Support\Format::angka($b->ambang_minimum) }}</td>
                             <td class="py-3 px-3 text-teks-redup">{{ $b->pemasokUtama?->nama_pemasok ?? '-' }}</td>
                             <td class="py-3 px-4 text-right">
-                                <a href="{{ route('master.bahan.edit', $b) }}" class="text-primer hover:underline font-medium">
-                                    Ubah
+                                <a href="{{ route('master.bahan.edit', $b) }}" class="inline-flex items-center gap-1 text-primer hover:underline font-medium">
+                                    <i data-lucide="square-pen" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span>Ubah</span>
                                 </a>
                             </td>
                         </tr>
@@ -158,8 +162,9 @@
                         Batal
                     </a>
                 @endif
-                <button type="submit" class="h-10 px-5 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] cursor-pointer">
-                    {{ $bahanEdit ? 'Simpan Perubahan' : 'Tambah Bahan' }}
+                <button type="submit" class="h-10 px-5 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="{{ $bahanEdit ? 'save' : 'plus-circle' }}" class="w-4 h-4 shrink-0"></i>
+                    <span>{{ $bahanEdit ? 'Simpan Perubahan' : 'Tambah Bahan' }}</span>
                 </button>
             </div>
         </form>

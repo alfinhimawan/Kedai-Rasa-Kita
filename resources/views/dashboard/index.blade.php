@@ -71,7 +71,10 @@
 {{-- LM1: Penjualan Hari Ini & Pendapatan Hari Ini --}}
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
     <div class="bg-white border border-garis rounded-2xl p-5">
-        <div class="text-[13px] text-teks-redup mb-1">Penjualan hari ini</div>
+        <div class="text-[13px] text-teks-redup mb-1 inline-flex items-center gap-1.5">
+            <i data-lucide="receipt" class="w-4 h-4 text-primer shrink-0"></i>
+            <span>Penjualan hari ini</span>
+        </div>
         <div class="text-[26px] font-bold text-teks leading-tight">
             {{ $lm1['jumlah_transaksi'] }} transaksi
         </div>
@@ -81,7 +84,10 @@
     </div>
 
     <div class="bg-white border border-garis rounded-2xl p-5">
-        <div class="text-[13px] text-teks-redup mb-1">Pendapatan hari ini</div>
+        <div class="text-[13px] text-teks-redup mb-1 inline-flex items-center gap-1.5">
+            <i data-lucide="wallet" class="w-4 h-4 text-sukses shrink-0"></i>
+            <span>Pendapatan hari ini</span>
+        </div>
         <div class="text-[26px] font-bold text-teks leading-tight">
             {{ \App\Support\Format::rupiah($lm1['pendapatan']) }}
         </div>
@@ -94,8 +100,9 @@
 {{-- LM2: Tren Pendapatan Harian --}}
 <div class="bg-white border border-garis rounded-2xl p-5 mb-4">
     <div class="flex items-center justify-between gap-2 mb-3">
-        <h2 class="text-[16px] font-semibold text-teks">
-            Tren pendapatan harian ({{ $periode === '7_hari' ? '7 hari terakhir' : '30 hari terakhir' }})
+        <h2 class="text-[16px] font-semibold text-teks inline-flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+            <span>Tren pendapatan harian ({{ $periode === '7_hari' ? '7 hari terakhir' : '30 hari terakhir' }})</span>
         </h2>
     </div>
 
@@ -183,7 +190,10 @@
     {{-- LM3: Produk Terlaris --}}
     <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-5 flex flex-col justify-between">
         <div>
-            <h2 class="text-[16px] font-semibold text-teks mb-3">Produk terlaris</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-3 inline-flex items-center gap-2">
+                <i data-lucide="award" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Produk terlaris</span>
+            </h2>
 
             @if ($lm3->isEmpty())
                 <div class="py-6 text-center text-[13px] text-teks-redup">
@@ -216,7 +226,10 @@
     {{-- LM4: Stok Menipis --}}
     <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-5 flex flex-col justify-between">
         <div>
-            <h2 class="text-[16px] font-semibold text-teks mb-3">Stok menipis</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-3 inline-flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="w-4.5 h-4.5 text-bahaya shrink-0"></i>
+                <span>Stok menipis</span>
+            </h2>
 
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -252,7 +265,10 @@
     {{-- LM5: Ringkasan Pembelian --}}
     <div class="lg:col-span-4 bg-white border border-garis rounded-2xl p-5 flex flex-col justify-between">
         <div>
-            <h2 class="text-[16px] font-semibold text-teks mb-3">Ringkasan pembelian</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-3 inline-flex items-center gap-2">
+                <i data-lucide="shopping-cart" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Ringkasan pembelian</span>
+            </h2>
 
             <div class="space-y-3 text-[13px]">
                 <div class="flex items-center justify-between">
@@ -281,7 +297,7 @@
 
 {{-- Catatan kaki --}}
 <div class="mt-4 flex items-center gap-2 text-[12px] text-teks-redup">
-    <span class="w-4 h-4 rounded-full bg-teks-redup/25 text-teks-redup flex items-center justify-center text-[10px] font-bold shrink-0">i</span>
+    <i data-lucide="info" class="w-4 h-4 text-teks-redup shrink-0"></i>
     <span>Seluruh nilai diambil dari data transaksi, stok, dan pembelian; transaksi berstatus Dibatalkan tidak dihitung.</span>
 </div>
 @endsection

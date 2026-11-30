@@ -6,12 +6,14 @@
 <div class="max-w-2xl">
     <div class="flex flex-wrap items-center gap-3 mb-5">
         @if (auth()->user()?->peran?->value === 'staf_dapur')
-            <a href="{{ route('dapur.index') }}" class="text-[14px] font-medium text-primer hover:underline">
-                ‹ Antrean Order Slip Dapur
+            <a href="{{ route('dapur.index') }}" class="inline-flex items-center gap-1 text-[14px] font-medium text-primer hover:underline">
+                <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
+                <span>Antrean Order Slip Dapur</span>
             </a>
         @else
-            <a href="{{ url()->previous() }}" class="text-[14px] font-medium text-primer hover:underline">
-                ‹ Kembali
+            <a href="{{ url()->previous() }}" class="inline-flex items-center gap-1 text-[14px] font-medium text-primer hover:underline">
+                <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
+                <span>Kembali</span>
             </a>
         @endif
         <h1 class="text-[24px] font-bold text-teks">

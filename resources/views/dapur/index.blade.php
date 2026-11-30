@@ -5,9 +5,9 @@
 @section('konten')
 @php
     $daftarTab = [
-        '' => 'Semua Aktif',
-        'makan_di_tempat' => 'Makan di tempat',
-        'bawa_pulang' => 'Bawa pulang',
+        '' => ['label' => 'Semua Aktif', 'ikon' => 'layers'],
+        'makan_di_tempat' => ['label' => 'Makan di tempat', 'ikon' => 'utensils'],
+        'bawa_pulang' => ['label' => 'Bawa pulang', 'ikon' => 'shopping-bag'],
     ];
 @endphp
 
@@ -16,15 +16,16 @@
     <h1 class="text-[24px] font-bold text-teks">Antrean Order Slip Dapur</h1>
 
     <div class="bg-[#E8E8ED] p-1 rounded-xl inline-flex flex-wrap items-center gap-1">
-        @foreach ($daftarTab as $kodeLayanan => $labelTab)
+        @foreach ($daftarTab as $kodeLayanan => $infoTab)
             @php
                 $aktif = $layananFilter === $kodeLayanan;
             @endphp
             <a
                 href="{{ route('dapur.index', $kodeLayanan !== '' ? ['layanan' => $kodeLayanan] : []) }}"
-                class="px-3.5 py-1.5 rounded-lg text-[13px] transition {{ $aktif ? 'bg-white text-teks font-semibold shadow-xs' : 'text-teks-redup hover:text-teks font-medium' }}"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13px] transition {{ $aktif ? 'bg-white text-teks font-semibold shadow-xs' : 'text-teks-redup hover:text-teks font-medium' }}"
             >
-                {{ $labelTab }} ({{ $hitunganTab[$kodeLayanan] ?? 0 }})
+                <i data-lucide="{{ $infoTab['ikon'] }}" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>{{ $infoTab['label'] }} ({{ $hitunganTab[$kodeLayanan] ?? 0 }})</span>
             </a>
         @endforeach
     </div>
@@ -64,9 +65,10 @@
                                 @if ($item->id_produk)
                                     <a
                                         href="{{ route('resep.show', $item->id_produk) }}"
-                                        class="text-[12px] font-semibold text-primer hover:underline shrink-0"
+                                        class="inline-flex items-center gap-1 text-[12px] font-semibold text-primer hover:underline shrink-0"
                                     >
-                                        Lihat Resep
+                                        <i data-lucide="flask-conical" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <span>Lihat Resep</span>
                                     </a>
                                 @endif
                             </div>
@@ -76,8 +78,9 @@
 
                 <div class="mt-6 space-y-3">
                     {{-- Kotak Catatan --}}
-                    <div class="bg-latar rounded-xl px-3.5 py-2.5 text-[12px] text-teks">
-                        <strong class="font-semibold">Catatan:</strong> {{ $pesanan->catatan ?: '-' }}
+                    <div class="bg-latar rounded-xl px-3.5 py-2.5 text-[12px] text-teks flex items-start gap-2">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5 text-teks-redup shrink-0 mt-0.5"></i>
+                        <div><strong class="font-semibold">Catatan:</strong> {{ $pesanan->catatan ?: '-' }}</div>
                     </div>
 
                     {{-- Tombol Tandai Selesai --}}
@@ -86,9 +89,10 @@
                         @method('PATCH')
                         <button
                             type="submit"
-                            class="w-full h-10 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition cursor-pointer"
+                            class="w-full h-10 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] inline-flex items-center justify-center gap-2 transition cursor-pointer"
                         >
-                            Tandai Selesai
+                            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                            <span>Tandai Selesai</span>
                         </button>
                     </form>
                 </div>
@@ -99,7 +103,7 @@
 
 {{-- Catatan kaki --}}
 <div class="mt-5 flex items-center gap-2 text-[12px] text-teks-redup">
-    <span class="w-4 h-4 rounded-full bg-teks-redup/25 text-teks-redup flex items-center justify-center text-[10px] font-bold shrink-0">i</span>
+    <i data-lucide="info" class="w-4 h-4 text-teks-redup shrink-0"></i>
     <span>Catatan Sistem (TR3): Mengubah status ke Selesai mencatat log status otomatis dan bersifat final tanpa mengubah saldo stok.</span>
 </div>
 @endsection

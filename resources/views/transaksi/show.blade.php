@@ -25,7 +25,8 @@
             href="{{ route('transaksi.index') }}"
             class="text-[14px] font-medium text-primer hover:underline inline-flex items-center gap-1 mr-1"
         >
-            <span>‹ Daftar Transaksi</span>
+            <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
+            <span>Daftar Transaksi</span>
         </a>
         <h1 class="text-[24px] font-bold text-teks">
             Detail Transaksi {{ $transaksi->nomor_transaksi }}
@@ -62,27 +63,45 @@
     <div class="lg:col-span-8 space-y-5">
         {{-- Kartu Informasi Transaksi (Elemen 2) --}}
         <div class="bg-white border border-garis rounded-2xl p-6">
-            <h2 class="text-[16px] font-semibold text-teks mb-4">Informasi transaksi</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-4 inline-flex items-center gap-2">
+                <i data-lucide="info" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Informasi transaksi</span>
+            </h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-y-4 gap-x-6 text-[13px]">
                 <div>
-                    <div class="text-[12px] text-teks-redup mb-0.5">Waktu</div>
+                    <div class="text-[12px] text-teks-redup mb-0.5 inline-flex items-center gap-1">
+                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                        <span>Waktu</span>
+                    </div>
                     <div class="font-semibold text-teks">{{ \App\Support\Format::tanggalWaktu($transaksi->waktu_transaksi) }}</div>
                 </div>
                 <div>
-                    <div class="text-[12px] text-teks-redup mb-0.5">Kasir</div>
+                    <div class="text-[12px] text-teks-redup mb-0.5 inline-flex items-center gap-1">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                        <span>Kasir</span>
+                    </div>
                     <div class="font-semibold text-teks">{{ $transaksi->kasir?->nama ?? '-' }}</div>
                 </div>
                 <div>
-                    <div class="text-[12px] text-teks-redup mb-0.5">Jenis layanan</div>
+                    <div class="text-[12px] text-teks-redup mb-0.5 inline-flex items-center gap-1">
+                        <i data-lucide="{{ $transaksi->jenis_layanan->value === 'makan_di_tempat' ? 'utensils' : 'shopping-bag' }}" class="w-3.5 h-3.5"></i>
+                        <span>Jenis layanan</span>
+                    </div>
                     <div class="font-semibold text-teks">{{ $transaksi->jenis_layanan->label() }}</div>
                 </div>
                 <div>
-                    <div class="text-[12px] text-teks-redup mb-0.5">Metode bayar</div>
+                    <div class="text-[12px] text-teks-redup mb-0.5 inline-flex items-center gap-1">
+                        <i data-lucide="{{ match ($transaksi->metode_bayar->value) { 'tunai' => 'banknote', 'qris' => 'qr-code', default => 'landmark' } }}" class="w-3.5 h-3.5"></i>
+                        <span>Metode bayar</span>
+                    </div>
                     <div class="font-semibold text-teks">{{ $transaksi->metode_bayar->label() }}</div>
                 </div>
                 <div class="sm:col-span-2">
-                    <div class="text-[12px] text-teks-redup mb-0.5">Catatan</div>
+                    <div class="text-[12px] text-teks-redup mb-0.5 inline-flex items-center gap-1">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                        <span>Catatan</span>
+                    </div>
                     <div class="font-semibold text-teks">{{ $transaksi->catatan ?: '-' }}</div>
                 </div>
             </div>
@@ -90,7 +109,10 @@
 
         {{-- Kartu Rincian Item (Elemen 3 & 4) --}}
         <div class="bg-white border border-garis rounded-2xl p-6">
-            <h2 class="text-[16px] font-semibold text-teks mb-4">Rincian item</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-4 inline-flex items-center gap-2">
+                <i data-lucide="receipt-text" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Rincian item</span>
+            </h2>
 
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -315,7 +337,10 @@
     {{-- Kolom Kanan (4 kolom): Riwayat Status & Kotak Aturan (Elemen 5) --}}
     <div class="lg:col-span-4 space-y-5">
         <div class="bg-white border border-garis rounded-2xl p-6">
-            <h2 class="text-[16px] font-semibold text-teks mb-5">Riwayat status</h2>
+            <h2 class="text-[16px] font-semibold text-teks mb-5 inline-flex items-center gap-2">
+                <i data-lucide="history" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>Riwayat status</span>
+            </h2>
 
             <div class="relative pl-6 space-y-6">
                 @foreach ($transaksi->logStatus as $index => $log)

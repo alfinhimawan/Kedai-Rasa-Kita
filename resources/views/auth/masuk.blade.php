@@ -55,16 +55,21 @@
                     <label for="email" class="block text-[12px] font-semibold text-teks mb-1.5">
                         Alamat Surel
                     </label>
-                    <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value="{{ old('email') }}"
-                        placeholder="kasir1@kedairasakita.id"
-                        required
-                        autofocus
-                        class="w-full h-11 px-3.5 rounded-xl border border-garis bg-white text-[14px] text-teks placeholder:text-teks-redup/60 focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
-                    >
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-teks-redup pointer-events-none">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </span>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            value="{{ old('email') }}"
+                            placeholder="kasir1@kedairasakita.id"
+                            required
+                            autofocus
+                            class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-garis bg-white text-[14px] text-teks placeholder:text-teks-redup/60 focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
+                        >
+                    </div>
                 </div>
 
                 <div>
@@ -72,13 +77,16 @@
                         Kata Sandi
                     </label>
                     <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-teks-redup pointer-events-none">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                        </span>
                         <input
                             id="password"
                             name="password"
                             type="password"
                             placeholder="••••••••••••"
                             required
-                            class="w-full h-11 pl-3.5 pr-10 rounded-xl border border-garis bg-white text-[14px] text-teks placeholder:text-teks-redup/60 focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
+                            class="w-full h-11 pl-10 pr-10 rounded-xl border border-garis bg-white text-[14px] text-teks placeholder:text-teks-redup/60 focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
                         >
                         <button
                             type="button"
@@ -86,10 +94,7 @@
                             class="absolute inset-y-0 right-0 px-3 flex items-center text-teks-redup hover:text-teks cursor-pointer"
                             aria-label="Tampilkan kata sandi"
                         >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                            </svg>
+                            <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
@@ -97,9 +102,10 @@
                 <div class="pt-2">
                     <button
                         type="submit"
-                        class="w-full h-11 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[14px] transition cursor-pointer"
+                        class="w-full h-11 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[14px] inline-flex items-center justify-center gap-2 transition cursor-pointer"
                     >
-                        Masuk
+                        <i data-lucide="log-in" class="w-4 h-4 shrink-0"></i>
+                        <span>Masuk</span>
                     </button>
                 </div>
             </form>

@@ -12,6 +12,7 @@
             href="{{ route('pembelian.create', ['otomatis_menipis' => 1]) }}"
             class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition"
         >
+            <i data-lucide="shopping-cart" class="w-4 h-4 shrink-0"></i>
             <span>+ Buat Dokumen Pembelian</span>
         </a>
     @endif
@@ -20,7 +21,10 @@
 {{-- 3 Kartu Ringkasan --}}
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
     <div class="bg-white border border-garis rounded-2xl p-5">
-        <div class="text-[12px] text-teks-redup mb-1.5">Total Bahan Baku</div>
+        <div class="text-[12px] text-teks-redup mb-1.5 inline-flex items-center gap-1.5">
+            <i data-lucide="boxes" class="w-4 h-4 text-primer shrink-0"></i>
+            <span>Total Bahan Baku</span>
+        </div>
         <div class="flex items-baseline gap-2">
             <span class="text-[22px] font-bold text-teks">{{ $totalBahan }} bahan</span>
             <span class="text-[12px] text-teks-redup">(Satuan: g, ml, pcs)</span>
@@ -28,7 +32,10 @@
     </div>
 
     <div class="bg-white border border-garis rounded-2xl p-5">
-        <div class="text-[12px] text-teks-redup mb-1.5">Stok Kondisi Aman</div>
+        <div class="text-[12px] text-teks-redup mb-1.5 inline-flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-sukses shrink-0"></i>
+            <span>Stok Kondisi Aman</span>
+        </div>
         <div class="flex items-center gap-2.5">
             <span class="text-[22px] font-bold text-teks">{{ $jumlahAman }} bahan</span>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sukses-muda text-sukses">
@@ -38,7 +45,10 @@
     </div>
 
     <div class="bg-white border border-garis rounded-2xl p-5">
-        <div class="text-[12px] text-teks-redup mb-1.5">Stok Menipis</div>
+        <div class="text-[12px] text-teks-redup mb-1.5 inline-flex items-center gap-1.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-bahaya shrink-0"></i>
+            <span>Stok Menipis</span>
+        </div>
         <div class="flex items-center gap-2.5">
             <span class="text-[22px] font-bold text-teks">{{ $jumlahMenipis }} bahan</span>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-bahaya-muda text-bahaya">
@@ -51,7 +61,10 @@
 {{-- Tabel Saldo Stok Bahan Baku --}}
 <div class="bg-white border border-garis rounded-2xl overflow-hidden mb-5">
     <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-garis">
-        <h2 class="text-[16px] font-semibold text-teks">Saldo Stok Bahan Baku</h2>
+        <h2 class="text-[16px] font-semibold text-teks inline-flex items-center gap-2">
+            <i data-lucide="package" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+            <span>Saldo Stok Bahan Baku</span>
+        </h2>
 
         <div class="relative w-full sm:w-64">
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-teks-redup pointer-events-none">
@@ -126,9 +139,10 @@
                         <td class="py-3 px-5">
                             <a
                                 href="{{ route('stok.show', $bahan) }}#kartu-stok"
-                                class="text-primer hover:underline font-medium"
+                                class="inline-flex items-center gap-1.5 text-primer hover:underline font-medium"
                             >
-                                Lihat Kartu Stok
+                                <i data-lucide="history" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>Lihat Kartu Stok</span>
                             </a>
                         </td>
                     </tr>
@@ -142,10 +156,13 @@
 @if ($bahanTerpilih)
     <div id="kartu-stok" class="bg-white border border-garis rounded-2xl overflow-hidden">
         <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-garis">
-            <h2 class="text-[16px] font-semibold text-teks">
-                Riwayat Perubahan Stok (DP4):
-                <span class="font-normal text-teks-redup">
-                    [{{ $bahanTerpilih->kode_bahan }}] {{ $bahanTerpilih->nama_bahan }}
+            <h2 class="text-[16px] font-semibold text-teks inline-flex items-center gap-2">
+                <i data-lucide="history" class="w-4.5 h-4.5 text-primer shrink-0"></i>
+                <span>
+                    Riwayat Perubahan Stok (DP4):
+                    <span class="font-normal text-teks-redup">
+                        [{{ $bahanTerpilih->kode_bahan }}] {{ $bahanTerpilih->nama_bahan }}
+                    </span>
                 </span>
             </h2>
 
