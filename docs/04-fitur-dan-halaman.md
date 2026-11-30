@@ -25,29 +25,36 @@ Route model binding memakai kunci utama khusus (`id_transaksi`, `id_bahan`) — 
 
 ## 2. Tata letak umum (semua halaman setelah login)
 
-- **Topbar** (tinggi 60 px): logo cangkir oranye + "Kedai Rasa Kita" + garis pemisah + "Sistem Informasi Manajemen Terintegrasi" (abu-abu). Kanan: lencana "[Peran]: [Nama]" lalu tautan "Keluar" (form POST ke `/keluar`).
-- **Sidebar** (lebar 240 px): menu sesuai peran. Item aktif berlatar biru muda dengan teks biru. Kiri bawah: kartu tanggal ("Sabtu, 28 Nov 2026" — format `l, d M Y` bahasa Indonesia) dan empat lencana kecil TPS · OAS · KMS · MIS.
-- **Konten**: judul halaman besar di kiri atas, tombol aksi utama di kanan atas, isi dalam kartu putih bersudut membulat.
-- **Notifikasi flash** (hijau untuk sukses, merah untuk galat) di bawah judul halaman.
+- **Sidebar Full-Height** (lebar `w-64` / 256 px, dapat diperkecil menjadi mode ikon `w-18` / 72 px lewat tombol *collapse* `<<` / `>>` dengan status tersimpan di `localStorage` serta *floating tooltip* saat *hover*):
+  - **Atas**: kotak logo biru primer (`#0071E3`) dengan ikon Lucide `coffee` + **"Kedai Rasa Kita"** dan subjudul `"Sistem Operasional"`.
+  - **Tengah**: menu navigasi yang dikelompokkan berdasarkan **kategori fungsi** sesuai peran. Item aktif berlatar biru primer (`#0071E3`) dengan teks dan ikon putih; item rancangan yang belum aktif berlabel `"Segera"`.
+  - **Bawah**: kartu profil pengguna berisi avatar inisial bulat dengan indikator aktif hijau, nama lengkap, dan alamat surel.
+- **Navbar Konten** (tinggi 64 px / `h-16`, khusus di atas area konten kanan):
+  - **Kiri**: **Search Bar Cepat Global (`Ctrl / ⌘ K`)** (`"Cari transaksi, produk, atau bahan..."`) dengan *dropdown* hasil pencarian instan lintas Transaksi, Produk/Resep, Bahan Baku/Kartu Stok, dan Dokumen Pembelian sesuai hak akses peran pengguna.
+  - **Kanan**: tombol **Lonceng Notifikasi Operasional** (`NotifikasiService`, menampilkan lencana angka merah khusus item yang *Perlu Tindakan* serta *dropdown* terkelompok **Perlu Tindakan** dan **Informasi** sesuai peran — lihat `K-26`) dan tombol **Keluar** (form POST ke `/keluar`).
+- **Konten**: judul halaman besar di kiri atas, tombol aksi utama di kanan atas, isi dalam kartu putih bersudut membulat. Seluruh ikon antarmuka menggunakan pustaka **Lucide Icons (`lucide`)** tanpa emoji.
+- **Notifikasi flash** (hijau untuk sukses dengan ikon `check-circle-2`, merah untuk galat dengan ikon `alert-circle`) di bawah navbar.
 
 ### Menu per peran
 
-| Peran | Item menu aktif (Tahap 1) | Item nonaktif berlabel "Tahap 2" |
-|---|---|---|
-| kasir | Transaksi Baru, Daftar Transaksi, Stok | Laporan Harian, Panduan (KMS) |
-| staf_dapur | Antrean Pesanan | Data Bahan & Resep, Panduan (KMS) |
-| staf_gudang | Stok & Kartu Mutasi | Pembelian, Bahan & Pemasok, Panduan (KMS) |
-| manajer | Daftar Transaksi, Stok | Dashboard, Pembelian, Laporan Harian, Panduan (KMS) |
-| admin | Daftar Transaksi, Stok & Mutasi | Dashboard, Data Master & Resep, Pengguna & Peran, Panduan (KMS) |
+Menu di sidebar dikelompokkan ke dalam kategori fungsi per peran:
 
-Item nonaktif: teks abu-abu, tidak bisa diklik, lencana kecil "Tahap 2" di kanan.
+| Peran | Kategori & Item Menu Aktif (Tahap 1 & Tahap 2) | Item Nonaktif (berlabel `"Segera"`) |
+|---|---|---|
+| **kasir** | **Operasional**: Transaksi Baru, Daftar Transaksi<br>**Inventori**: Stok | **Laporan & Panduan**: Laporan Harian, Panduan (KMS) |
+| **staf_dapur** | **Operasional Dapur**: Antrean Pesanan | **Resep & Panduan**: Data Bahan & Resep, Panduan (KMS) |
+| **staf_gudang** | **Inventori & Pengadaan**: Stok & Kartu Mutasi, Pembelian<br>**Data Master**: Bahan & Pemasok | **Panduan**: Panduan (KMS) |
+| **manajer** | **Utama**: Dashboard<br>**Operasional & Pengadaan**: Daftar Transaksi, Pembelian, Stok<br>**Data Master**: Data Master & Resep | **Laporan & Panduan**: Laporan Harian, Panduan (KMS) |
+| **admin** | **Utama**: Dashboard<br>**Operasional & Inventori**: Daftar Transaksi, Stok & Mutasi, Pembelian<br>**Master & Administrasi**: Data Master & Resep, Pengguna & Peran | **Panduan**: Panduan (KMS) |
+
+Item nonaktif: teks abu-abu, tidak bisa diklik, lencana kecil `"Segera"` di kanan.
 
 ## 3. Halaman
 
 ### 3.1 Login — `/masuk` (desain: `sumber/desain/UM-00_login.png`)
-- Dua kolom: kiri panel gelap (#1D1D1F) berisi logo, "Kedai Rasa Kita." (besar), deskripsi, dan "Simulasi Proyek PMSI • 2026" di bawah. Kanan kartu "Masuk ke Sistem".
-- Isian: Alamat Surel, Kata Sandi (dengan tombol mata untuk tampil/sembunyi), tombol **Masuk**. Di bawah garis: "Akses peran: Kasir • Staf Dapur • Staf Gudang • Manajer/Pemilik • Admin Sistem".
-- **Hilangkan** "Ingat saya" dan "Lupa kata sandi?" (tidak ada di kebutuhan; tabel `pengguna` tidak punya `remember_token`).
+- Dua kolom seimbang **50:50** (`lg:w-1/2`): kiri panel gelap (`#1D1D1F`) berisi logo biru primer (`coffee`) + `"Kedai Rasa Kita"`, judul besar `"Kedai Rasa Kita."`, deskripsi, dan footer `"© 2026 Kedai Rasa Kita • Sistem Informasi Operasional"` di bawah. Kanan kartu `"Masuk ke Sistem"`.
+- Isian: Alamat Surel (dengan ikon `mail`), Kata Sandi (dengan ikon `lock` dan tombol mata `eye` untuk tampil/sembunyi), tombol **Masuk** (dengan ikon `log-in`).
+- **Hilangkan** `"Ingat saya"`, `"Lupa kata sandi?"`, dan daftar akses peran di bawah tombol Masuk.
 - Galat: AB-26, AB-27 ditampilkan di atas tombol dalam kotak merah. Email yang sudah diketik tetap terisi.
 - Regenerasi sesi setelah login berhasil; redirect sesuai AB-28.
 
