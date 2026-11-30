@@ -6,11 +6,12 @@ use App\Http\Controllers\PembaruanTransaksiController;
 use App\Http\Controllers\StokController;
 use App\Http\Controllers\TransaksiController;
 use App\Support\Format;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (auth()->check()) {
-        return redirect()->to(Format::berandaPeran(auth()->user()->peran));
+    if (Auth::check()) {
+        return redirect()->to(Format::berandaPeran(Auth::user()->peran));
     }
 
     return redirect()->route('login');
