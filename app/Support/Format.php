@@ -108,7 +108,7 @@ class Format
         return $c->format('H:i').' WIB';
     }
 
-    // AB-28: Halaman awal sesuai peran setelah login
+    // AB-28: Halaman awal sesuai peran setelah login (Tahap 2: manajer & admin -> Dashboard)
     public static function berandaPeran(Peran|string $peran): string
     {
         $nilai = $peran instanceof Peran ? $peran : Peran::from($peran);
@@ -117,7 +117,7 @@ class Format
             Peran::Kasir => route('transaksi.create'),
             Peran::StafDapur => route('dapur.index'),
             Peran::StafGudang => route('stok.index'),
-            Peran::Manajer, Peran::Admin => route('transaksi.index'),
+            Peran::Manajer, Peran::Admin => route('dashboard.index'),
         };
     }
 }

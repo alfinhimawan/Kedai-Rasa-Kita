@@ -43,8 +43,8 @@ class TpsTahapSatuTest extends TestCase
             'kasir1@kedairasakita.id' => '/transaksi/baru',
             'dapur1@kedairasakita.id' => '/dapur',
             'gudang1@kedairasakita.id' => '/stok',
-            'manajer@kedairasakita.id' => '/transaksi',
-            'admin@kedairasakita.id' => '/transaksi',
+            'manajer@kedairasakita.id' => '/dashboard',
+            'admin@kedairasakita.id' => '/dashboard',
         ];
 
         foreach ($arahPeran as $email => $tujuan) {

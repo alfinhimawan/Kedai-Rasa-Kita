@@ -33,21 +33,21 @@
                 ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
             ],
             'manajer' => [
+                ['label' => 'Dashboard', 'route' => 'dashboard.index', 'pola' => 'dashboard.*', 'ikon' => 'grafik', 'aktif' => true],
                 ['label' => 'Daftar Transaksi', 'route' => 'transaksi.index', 'pola' => 'transaksi.*', 'ikon' => 'daftar', 'aktif' => true],
                 ['label' => 'Pembelian', 'route' => 'pembelian.index', 'pola' => 'pembelian.*', 'ikon' => 'keranjang', 'aktif' => true],
                 ['label' => 'Stok', 'route' => 'stok.index', 'pola' => 'stok.*', 'ikon' => 'stok', 'aktif' => true],
                 ['label' => 'Data Master & Resep', 'route' => 'master.produk.index', 'pola' => 'master.*', 'ikon' => 'master', 'aktif' => true],
-                ['label' => 'Dashboard', 'ikon' => 'grafik', 'aktif' => false],
                 ['label' => 'Laporan Harian', 'ikon' => 'dokumen', 'aktif' => false],
                 ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
             ],
             'admin' => [
+                ['label' => 'Dashboard', 'route' => 'dashboard.index', 'pola' => 'dashboard.*', 'ikon' => 'grafik', 'aktif' => true],
                 ['label' => 'Daftar Transaksi', 'route' => 'transaksi.index', 'pola' => 'transaksi.*', 'ikon' => 'daftar', 'aktif' => true],
                 ['label' => 'Data Master & Resep', 'route' => 'master.produk.index', 'pola' => 'master.*', 'ikon' => 'master', 'aktif' => true],
                 ['label' => 'Stok & Mutasi', 'route' => 'stok.index', 'pola' => 'stok.*', 'ikon' => 'stok', 'aktif' => true],
                 ['label' => 'Pembelian', 'route' => 'pembelian.index', 'pola' => 'pembelian.*', 'ikon' => 'keranjang', 'aktif' => true],
                 ['label' => 'Pengguna & Peran', 'route' => 'pengguna.index', 'pola' => 'pengguna.*', 'ikon' => 'pengguna', 'aktif' => true],
-                ['label' => 'Dashboard', 'ikon' => 'grafik', 'aktif' => false],
                 ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
             ],
             default => [],
@@ -121,14 +121,14 @@
                         @else
                             <div
                                 class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg text-[14px] text-teks-redup/80 cursor-not-allowed select-none"
-                                title="Fitur Tahap 2"
+                                title="Segera hadir"
                             >
                                 <div class="flex items-center gap-2.5 truncate">
                                     @include('components.ikon-menu', ['ikon' => $item['ikon'], 'aktif' => false])
                                     <span class="truncate">{{ $item['label'] }}</span>
                                 </div>
                                 <span class="px-1.5 py-0.5 text-[10px] font-medium bg-white border border-garis rounded text-teks-redup shrink-0">
-                                    Tahap 2
+                                    Segera
                                 </span>
                             </div>
                         @endif

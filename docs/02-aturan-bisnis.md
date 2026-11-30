@@ -76,4 +76,4 @@ T = boleh membuat/mengubah, B = hanya melihat, — = tidak boleh (tampilkan hala
 | AB-25 | Pemeriksaan peran dilakukan dengan **middleware** di rute, ditambah pemeriksaan kepemilikan (kasir hanya transaksinya) di controller/policy. Akses ke transaksi milik kasir lain menghasilkan **403**, bukan data kosong. |
 | AB-26 | Pengguna dengan `aktif = 0` tidak bisa login: pesan "Akun Anda nonaktif. Hubungi admin." |
 | AB-27 | Login gagal (email tidak terdaftar atau kata sandi salah) memakai satu pesan yang sama: **"Email atau kata sandi salah."** |
-| AB-28 | Setelah login, arahkan ke halaman awal peran: kasir → Transaksi Baru; staf_dapur → Antrean Pesanan; staf_gudang → Stok; manajer → Daftar Transaksi; admin → Daftar Transaksi. |
+| AB-28 | Setelah login, arahkan ke halaman awal peran: kasir → Transaksi Baru; staf_dapur → Antrean Pesanan; staf_gudang → Stok; manajer → Dashboard (`/dashboard`); admin → Dashboard (`/dashboard`). |

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DapurController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Master\BahanController;
 use App\Http\Controllers\Master\KategoriController;
 use App\Http\Controllers\Master\PemasokController;
@@ -100,5 +101,10 @@ Route::middleware('auth')->group(function () {
     Route::middleware('peran:manajer')->group(function () {
         Route::patch('/pembelian/{dokumen}/setujui', [PembelianController::class, 'setujui'])->name('pembelian.setujui');
         Route::patch('/pembelian/{dokumen}/tolak', [PembelianController::class, 'tolak'])->name('pembelian.tolak');
+    });
+
+    // Bagian D Tahap 2: Dashboard Manajemen (LM1-LM5)
+    Route::middleware('peran:manajer,admin')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
     });
 });
