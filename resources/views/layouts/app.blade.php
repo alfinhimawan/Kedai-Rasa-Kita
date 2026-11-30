@@ -268,11 +268,15 @@
                             id="input-cari-navbar"
                             autocomplete="off"
                             placeholder="Cari transaksi, produk, atau bahan..."
-                            class="w-full h-9 pl-9.5 pr-14 rounded-xl border border-garis bg-latar/70 hover:bg-latar focus:bg-white text-[13px] text-teks placeholder:text-teks-redup/80 focus:outline-none focus:ring-2 focus:ring-primer/20 focus:border-primer transition"
+                            class="w-full h-9 pl-9.5 pr-20 rounded-xl border border-garis bg-latar/70 hover:bg-latar focus:bg-white text-[13px] text-teks placeholder:text-teks-redup/80 focus:outline-none focus:ring-2 focus:ring-primer/20 focus:border-primer transition"
                         >
                         <span class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
-                            <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-teks-redup bg-white border border-garis rounded-md shadow-2xs">
-                                ⌘K
+                            <kbd
+                                id="kbd-cari-navbar"
+                                title="Pintasan keyboard: Ctrl+K (Windows/Linux) atau ⌘K (Mac)"
+                                class="px-1.5 py-0.5 text-[10px] font-semibold text-teks-redup bg-white border border-garis rounded-md shadow-2xs"
+                            >
+                                Ctrl / ⌘ K
                             </kbd>
                         </span>
                     </div>
