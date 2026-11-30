@@ -159,8 +159,10 @@
             <div class="flex items-center justify-between px-4 mb-6">
                 {{-- 1. Diajukan --}}
                 <div class="flex flex-col items-center">
-                    <div class="w-6 h-6 rounded-full bg-primer text-white flex items-center justify-center text-[11px] font-bold">
-                        ✓
+                    <div class="w-6 h-6 rounded-full bg-primer text-white flex items-center justify-center">
+                        <svg data-lucide="check" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
                     </div>
                     <span class="text-[11px] font-semibold text-primer mt-1">1. Diajukan</span>
                 </div>
@@ -170,18 +172,22 @@
                 {{-- 2. Disetujui / Ditolak --}}
                 <div class="flex flex-col items-center">
                     @if ($statusPilih === 'ditolak')
-                        <div class="w-6 h-6 rounded-full bg-bahaya-tombol text-white flex items-center justify-center text-[11px] font-bold">
-                            ✕
+                        <div class="w-6 h-6 rounded-full bg-bahaya-tombol text-white flex items-center justify-center">
+                            <svg data-lucide="x" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                            </svg>
                         </div>
                         <span class="text-[11px] font-semibold text-bahaya mt-1">2. Ditolak</span>
                     @elseif (in_array($statusPilih, ['disetujui', 'diterima'], true))
-                        <div class="w-6 h-6 rounded-full bg-primer text-white flex items-center justify-center text-[11px] font-bold">
-                            ✓
+                        <div class="w-6 h-6 rounded-full bg-primer text-white flex items-center justify-center">
+                            <svg data-lucide="check" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
                         </div>
                         <span class="text-[11px] font-semibold text-primer mt-1">2. Disetujui</span>
                     @else
-                        <div class="w-6 h-6 rounded-full border-2 border-primer text-primer flex items-center justify-center text-[10px] font-bold">
-                            ●
+                        <div class="w-6 h-6 rounded-full border-2 border-primer flex items-center justify-center">
+                            <span class="w-2 h-2 rounded-full bg-primer"></span>
                         </div>
                         <span class="text-[11px] font-semibold text-primer mt-1">2. Persetujuan</span>
                     @endif
@@ -192,13 +198,15 @@
                 {{-- 3. Penerimaan --}}
                 <div class="flex flex-col items-center">
                     @if ($statusPilih === 'diterima')
-                        <div class="w-6 h-6 rounded-full bg-sukses text-white flex items-center justify-center text-[11px] font-bold">
-                            ✓
+                        <div class="w-6 h-6 rounded-full bg-sukses text-white flex items-center justify-center">
+                            <svg data-lucide="check" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
                         </div>
                         <span class="text-[11px] font-semibold text-sukses mt-1">3. Diterima</span>
                     @elseif ($statusPilih === 'disetujui')
-                        <div class="w-6 h-6 rounded-full border-2 border-primer text-primer flex items-center justify-center text-[10px] font-bold">
-                            ●
+                        <div class="w-6 h-6 rounded-full border-2 border-primer flex items-center justify-center">
+                            <span class="w-2 h-2 rounded-full bg-primer"></span>
                         </div>
                         <span class="text-[11px] font-semibold text-primer mt-1">3. Penerimaan</span>
                     @else
@@ -367,7 +375,7 @@
                                     </div>
 
                                     <div class="pratinjau-stok-terima mt-2 text-[12px] font-medium text-sukses flex items-center gap-1.5">
-                                        <span>●</span>
+                                        <span class="w-2 h-2 rounded-full bg-sukses shrink-0"></span>
                                         <span class="teks-pratinjau">
                                             Stok {{ $bahan?->nama_bahan }} akan bertambah: {{ \App\Support\Format::jumlah($stokLama, $satuan) }} → {{ \App\Support\Format::jumlah($stokBaruAwal, $satuan) }} (Status: {{ $statusBaruAwal }})
                                         </span>

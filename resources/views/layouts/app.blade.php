@@ -155,14 +155,18 @@
         <main class="flex-1 p-6 lg:p-8 overflow-x-auto">
             @if (session('sukses'))
                 <div class="mb-5 rounded-xl bg-sukses-muda border border-sukses/25 px-4 py-3 flex items-center gap-2.5 text-sukses text-[13px] font-medium">
-                    <span class="w-4 h-4 rounded-full bg-sukses text-white flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+                    <svg data-lucide="check-circle-2" class="w-4 h-4 text-sukses shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+                    </svg>
                     <span>{{ session('sukses') }}</span>
                 </div>
             @endif
 
             @if (session('galat'))
                 <div class="mb-5 rounded-xl bg-bahaya-muda border border-bahaya/25 px-4 py-3 flex items-center gap-2.5 text-bahaya text-[13px] font-medium">
-                    <span class="w-4 h-4 rounded-full bg-bahaya text-white flex items-center justify-center text-[10px] font-bold shrink-0">!</span>
+                    <svg data-lucide="alert-circle" class="w-4 h-4 text-bahaya shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+                    </svg>
                     <span>{{ session('galat') }}</span>
                 </div>
             @endif

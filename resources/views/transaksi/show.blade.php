@@ -40,13 +40,19 @@
             href="{{ route('transaksi.nota', $transaksi) }}"
             class="h-9 px-3.5 rounded-xl bg-white border border-garis hover:bg-latar text-[13px] font-semibold text-teks inline-flex items-center gap-1.5 transition"
         >
-            <span>🖨 Cetak Nota</span>
+            <svg data-lucide="printer" class="w-4 h-4 text-teks-redup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>
+            </svg>
+            <span>Cetak Nota</span>
         </a>
         <a
             href="{{ route('transaksi.order-slip', $transaksi) }}"
             class="h-9 px-3.5 rounded-xl bg-white border border-garis hover:bg-latar text-[13px] font-semibold text-teks inline-flex items-center gap-1.5 transition"
         >
-            <span>🧾 Cetak Order Slip</span>
+            <svg data-lucide="file-text" class="w-4 h-4 text-teks-redup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+            </svg>
+            <span>Cetak Order Slip</span>
         </a>
     </div>
 </div>
@@ -154,7 +160,10 @@
                                 onclick="document.getElementById('panel-ubah-bayar').classList.toggle('hidden'); document.getElementById('panel-batal')?.classList.add('hidden');"
                                 class="h-10 px-4 rounded-xl bg-white border border-garis hover:bg-latar text-teks font-semibold text-[13px] inline-flex items-center justify-center gap-2 transition cursor-pointer"
                             >
-                                <span>✎ Ubah bayar / catatan</span>
+                                <svg data-lucide="square-pen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+                                </svg>
+                                <span>Ubah bayar / catatan</span>
                             </button>
                         @endif
 
@@ -166,7 +175,10 @@
                                     type="submit"
                                     class="w-full h-10 px-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] inline-flex items-center justify-center gap-2 transition cursor-pointer"
                                 >
-                                    <span>✓ Tandai Selesai</span>
+                                    <svg data-lucide="check" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5"/>
+                                    </svg>
+                                    <span>Tandai Selesai</span>
                                 </button>
                             </form>
                         @endif
@@ -178,7 +190,10 @@
                                 onclick="document.getElementById('panel-batal').classList.remove('hidden'); document.getElementById('panel-ubah-bayar')?.classList.add('hidden');"
                                 class="h-10 px-4 rounded-xl bg-white border border-bahaya-tombol/70 hover:bg-bahaya-muda/40 text-bahaya-tombol font-semibold text-[13px] inline-flex items-center justify-center gap-2 transition cursor-pointer"
                             >
-                                <span>✕ Batalkan Transaksi</span>
+                                <svg data-lucide="x" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                                </svg>
+                                <span>Batalkan Transaksi</span>
                             </button>
                         @endif
                     </div>

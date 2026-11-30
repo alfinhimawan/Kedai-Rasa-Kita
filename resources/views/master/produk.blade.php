@@ -64,9 +64,12 @@
         </h2>
         <a
             href="{{ route('master.produk.index', $produkTerpilih ? ['produk' => $produkTerpilih->id_produk] : []) }}"
-            class="text-[13px] text-teks-redup hover:text-teks font-medium"
+            class="text-[13px] text-teks-redup hover:text-teks font-medium inline-flex items-center gap-1"
         >
-            ✕ Tutup
+            <svg data-lucide="x" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+            <span>Tutup</span>
         </a>
     </div>
 
@@ -324,7 +327,9 @@
 
         @if ($produkTerpilih)
             <div class="bg-latar rounded-xl px-3.5 py-2.5 mb-4 flex items-center gap-2 text-[13px] font-semibold text-teks">
-                <span class="text-primer">⚗</span>
+                <svg data-lucide="flask-conical" class="w-4 h-4 text-primer shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>
+                </svg>
                 <span>Resep: [{{ $produkTerpilih->kode_produk }}] {{ $produkTerpilih->nama_produk }}</span>
             </div>
 
@@ -440,8 +445,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td class="py-3 font-semibold text-teks">${b.nama_bahan}</td>
                 <td class="py-3 text-teks">${takaran} ${b.satuan}</td>
                 <td class="py-3 text-right">
-                    <button type="button" data-hapus-panel="${idBahan}" class="text-bahaya-tombol hover:text-bahaya font-semibold text-[13px] cursor-pointer" title="Hapus bahan">
-                        🗑
+                    <button type="button" data-hapus-panel="${idBahan}" class="text-bahaya-tombol hover:text-bahaya inline-flex items-center justify-center cursor-pointer" title="Hapus bahan">
+                        <svg data-lucide="trash-2" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>
+                        </svg>
                     </button>
                 </td>
             `;
@@ -520,7 +527,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="font-medium text-teks">${takaran} ${b.satuan}</span>
-                    <button type="button" data-hapus-modal="${idBahan}" class="text-bahaya-tombol hover:text-bahaya font-bold cursor-pointer">✕</button>
+                    <button type="button" data-hapus-modal="${idBahan}" class="text-bahaya-tombol hover:text-bahaya inline-flex items-center justify-center cursor-pointer" title="Hapus bahan">
+                        <svg data-lucide="x" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                        </svg>
+                    </button>
                 </div>
                 <input type="hidden" name="resep[${idx}][id_bahan]" value="${idBahan}">
                 <input type="hidden" name="resep[${idx}][jumlah_takaran]" value="${takaran}">
