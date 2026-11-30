@@ -50,7 +50,7 @@
         class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition cursor-pointer"
     >
         <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
-        <span>+ Tambah Produk Baru</span>
+        <span>Tambah Produk Baru</span>
     </button>
 </div>
 
@@ -200,9 +200,10 @@
                 <button
                     type="button"
                     id="btn-tambah-resep-modal"
-                    class="h-9 px-4 rounded-lg bg-white border border-garis hover:bg-latar text-[13px] font-semibold text-teks cursor-pointer"
+                    class="h-9 px-4 rounded-lg bg-white border border-garis hover:bg-latar text-[13px] font-semibold text-teks inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                    + Tambah Bahan
+                    <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Tambah Bahan</span>
                 </button>
             </div>
         </div>
@@ -391,9 +392,10 @@
                     <button
                         type="button"
                         id="btn-tambah-resep-panel"
-                        class="h-9 px-3 rounded-lg bg-white border border-garis hover:bg-latar text-[12px] font-semibold text-teks shrink-0 cursor-pointer"
+                        class="h-9 px-3 rounded-lg bg-white border border-garis hover:bg-latar text-[12px] font-semibold text-teks inline-flex items-center gap-1 shrink-0 cursor-pointer"
                     >
-                        + Tambah
+                        <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Tambah</span>
                     </button>
                 </div>
 

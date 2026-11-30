@@ -27,7 +27,7 @@
             class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primer hover:bg-[#0062C4] text-white font-semibold text-[13px] transition"
         >
             <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
-            <span>+ Ajukan Pembelian Baru</span>
+            <span>Ajukan Pembelian Baru</span>
         </a>
     @endif
 </div>
