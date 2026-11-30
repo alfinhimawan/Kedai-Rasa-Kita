@@ -65,4 +65,5 @@ Lingkungan pengguna: MacBook (Apple Silicon), DBngin sebagai server MySQL (host 
 | `docs/07-rencana-implementasi.md` | Langkah pengerjaan berurutan + prompt per langkah |
 | `docs/09-glosarium-dan-keputusan.md` | Istilah dan keputusan teknis |
 | `docs/10-desain-antarmuka.md` | Token desain, tata letak, komponen, peta layar |
+| `docs/11-tahap-2.md` | Spesifikasi fitur, aturan bisnis, dan kasus uji Tahap 2 |
 | `docs/sumber/` | Laporan kelompok, tangkapan layar desain Figma, diagram |

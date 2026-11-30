@@ -16,6 +16,7 @@ Paket ini berisi semua yang dibutuhkan agen untuk membangun **TPS Kedai Rasa Kit
 | 8 | `06-kasus-uji.md` | Setiap selesai fitur | Langkah uji dan angka yang harus muncul |
 | 9 | `07-rencana-implementasi.md` | Untuk menentukan langkah berikutnya | Urutan kerja + prompt siap pakai |
 | 10 | `09-glosarium-dan-keputusan.md` | Saat ragu istilah/keputusan | Istilah, keputusan teknis, tempat mencatat asumsi baru |
+| 11 | `11-tahap-2.md` | Saat mengerjakan Tahap 2 | Spesifikasi data master, pembelian, nota/order slip/resep, dashboard LM1–LM5, dan uji Tahap 2 |
 
 ## Folder `sumber/`
 
