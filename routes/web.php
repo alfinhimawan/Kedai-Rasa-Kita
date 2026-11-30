@@ -2,7 +2,12 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DapurController;
+use App\Http\Controllers\Master\BahanController;
+use App\Http\Controllers\Master\KategoriController;
+use App\Http\Controllers\Master\PemasokController;
+use App\Http\Controllers\Master\ProdukController;
 use App\Http\Controllers\PembaruanTransaksiController;
+use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\StokController;
 use App\Http\Controllers\TransaksiController;
 use App\Support\Format;
@@ -51,5 +56,25 @@ Route::middleware('auth')->group(function () {
     Route::middleware('peran:kasir,staf_gudang,manajer,admin')->group(function () {
         Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
         Route::get('/stok/{bahan}', [StokController::class, 'show'])->name('stok.show');
+    });
+
+    // Bagian A Tahap 2: Data Master & Pengguna
+    Route::prefix('master')->name('master.')->group(function () {
+        Route::middleware('peran:admin,manajer')->group(function () {
+            Route::resource('produk', ProdukController::class)->except(['show', 'destroy']);
+            Route::resource('kategori', KategoriController::class)->parameters(['kategori' => 'kategori'])->except(['show', 'destroy']);
+        });
+
+        Route::middleware('peran:admin,manajer,staf_gudang')->group(function () {
+            Route::resource('bahan', BahanController::class)->parameters(['bahan' => 'bahan'])->except(['show', 'destroy']);
+        });
+
+        Route::middleware('peran:admin,staf_gudang')->group(function () {
+            Route::resource('pemasok', PemasokController::class)->parameters(['pemasok' => 'pemasok'])->except(['show', 'destroy']);
+        });
+    });
+
+    Route::middleware('peran:admin')->group(function () {
+        Route::resource('pengguna', PenggunaController::class)->parameters(['pengguna' => 'pengguna'])->except(['show', 'destroy']);
     });
 });

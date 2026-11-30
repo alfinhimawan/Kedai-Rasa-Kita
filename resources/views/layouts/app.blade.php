@@ -29,12 +29,13 @@
             'staf_gudang' => [
                 ['label' => 'Stok & Kartu Mutasi', 'route' => 'stok.index', 'pola' => 'stok.*', 'ikon' => 'stok', 'aktif' => true],
                 ['label' => 'Pembelian', 'ikon' => 'keranjang', 'aktif' => false],
-                ['label' => 'Bahan & Pemasok', 'ikon' => 'daun', 'aktif' => false],
+                ['label' => 'Bahan & Pemasok', 'route' => 'master.bahan.index', 'pola' => 'master.*', 'ikon' => 'daun', 'aktif' => true],
                 ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
             ],
             'manajer' => [
                 ['label' => 'Daftar Transaksi', 'route' => 'transaksi.index', 'pola' => 'transaksi.*', 'ikon' => 'daftar', 'aktif' => true],
                 ['label' => 'Stok', 'route' => 'stok.index', 'pola' => 'stok.*', 'ikon' => 'stok', 'aktif' => true],
+                ['label' => 'Data Master & Resep', 'route' => 'master.produk.index', 'pola' => 'master.*', 'ikon' => 'master', 'aktif' => true],
                 ['label' => 'Dashboard', 'ikon' => 'grafik', 'aktif' => false],
                 ['label' => 'Pembelian', 'ikon' => 'keranjang', 'aktif' => false],
                 ['label' => 'Laporan Harian', 'ikon' => 'dokumen', 'aktif' => false],
@@ -42,10 +43,10 @@
             ],
             'admin' => [
                 ['label' => 'Daftar Transaksi', 'route' => 'transaksi.index', 'pola' => 'transaksi.*', 'ikon' => 'daftar', 'aktif' => true],
+                ['label' => 'Data Master & Resep', 'route' => 'master.produk.index', 'pola' => 'master.*', 'ikon' => 'master', 'aktif' => true],
                 ['label' => 'Stok & Mutasi', 'route' => 'stok.index', 'pola' => 'stok.*', 'ikon' => 'stok', 'aktif' => true],
+                ['label' => 'Pengguna & Peran', 'route' => 'pengguna.index', 'pola' => 'pengguna.*', 'ikon' => 'pengguna', 'aktif' => true],
                 ['label' => 'Dashboard', 'ikon' => 'grafik', 'aktif' => false],
-                ['label' => 'Data Master & Resep', 'ikon' => 'master', 'aktif' => false],
-                ['label' => 'Pengguna & Peran', 'ikon' => 'pengguna', 'aktif' => false],
                 ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
             ],
             default => [],
