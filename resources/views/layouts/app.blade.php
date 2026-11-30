@@ -14,10 +14,14 @@
         $pengguna = auth()->user();
         $peran = $pengguna?->peran?->value;
 
-        // Notifikasi operasional per peran (K-26); logikanya ada di NotifikasiService
+        // Notifikasi operasional & indeks pencarian cepat per peran (K-26)
+        $notifService = app(\App\Services\NotifikasiService::class);
         $notifikasi = $pengguna
-            ? app(\App\Services\NotifikasiService::class)->untuk($pengguna)
+            ? $notifService->untuk($pengguna)
             : ['chip' => [], 'item' => [], 'jumlah_tindakan' => 0];
+        $indeksPencarian = $pengguna
+            ? $notifService->indeksPencarian($pengguna)
+            : [];
 
         $grupMenu = match ($peran) {
             'kasir' => [
@@ -237,15 +241,8 @@
         <div class="flex-1 flex flex-col min-w-0 bg-latar/60">
             {{-- Navbar Operasional Live --}}
             <header class="h-16 bg-white/90 backdrop-blur-md border-b border-garis px-6 lg:px-8 flex items-center justify-between gap-4 shrink-0 sticky top-0 z-20">
-                {{-- Kiri: Indikator operasional sesuai peran (K-26), bisa diklik --}}
+                {{-- Kiri: Search Bar Cepat Global (⌘K) --}}
                 @php
-                    $kelasChip = [
-                        'bahaya' => 'bg-bahaya-muda border-bahaya/25 text-bahaya hover:bg-bahaya-muda/80',
-                        'peringatan' => 'bg-peringatan-muda border-peringatan/25 text-peringatan hover:bg-peringatan-muda/80',
-                        'primer' => 'bg-primer-muda border-primer/25 text-primer hover:bg-primer-muda/80',
-                        'sukses' => 'bg-sukses-muda/70 border-sukses/20 text-sukses hover:bg-sukses-muda',
-                        'netral' => 'bg-latar border-garis/80 text-teks-redup hover:text-teks hover:bg-garis/40',
-                    ];
                     $kelasTitik = [
                         'bahaya' => 'bg-bahaya',
                         'peringatan' => 'bg-peringatan',
@@ -257,16 +254,36 @@
                         'primer' => 'text-primer',
                     ];
                 @endphp
-                <div class="flex flex-wrap items-center gap-2 min-w-0">
-                    @foreach ($notifikasi['chip'] as $chip)
-                        <a
-                            href="{{ $chip['url'] }}"
-                            class="inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-[12px] font-semibold transition {{ $kelasChip[$chip['warna']] }}"
+                <div
+                    id="wadah-cari-navbar"
+                    data-indeks-cari='@json($indeksPencarian)'
+                    class="relative w-full max-w-md"
+                >
+                    <div class="relative flex items-center">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-teks-redup pointer-events-none">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </span>
+                        <input
+                            type="text"
+                            id="input-cari-navbar"
+                            autocomplete="off"
+                            placeholder="Cari transaksi, produk, atau bahan..."
+                            class="w-full h-9 pl-9.5 pr-14 rounded-xl border border-garis bg-latar/70 hover:bg-latar focus:bg-white text-[13px] text-teks placeholder:text-teks-redup/80 focus:outline-none focus:ring-2 focus:ring-primer/20 focus:border-primer transition"
                         >
-                            <i data-lucide="{{ $chip['ikon'] }}" class="w-3.5 h-3.5 shrink-0"></i>
-                            <span>{{ $chip['label'] }}</span>
-                        </a>
-                    @endforeach
+                        <span class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+                            <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-teks-redup bg-white border border-garis rounded-md shadow-2xs">
+                                ⌘K
+                            </kbd>
+                        </span>
+                    </div>
+
+                    {{-- Dropdown Hasil Pencarian Cepat --}}
+                    <div
+                        id="panel-hasil-cari-navbar"
+                        class="hidden absolute left-0 right-0 mt-2 bg-white border border-garis rounded-2xl shadow-xl z-50 overflow-hidden"
+                    >
+                        <div id="isi-hasil-cari-navbar" class="max-h-80 overflow-y-auto divide-y divide-garis/60 text-[12.5px]"></div>
+                    </div>
                 </div>
 
                 {{-- Kanan: Lonceng Notifikasi & Tombol Keluar --}}

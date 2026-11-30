@@ -39,6 +39,111 @@ class NotifikasiService
     }
 
     /**
+     * Susun indeks pencarian cepat global (⌘K) di navbar sesuai hak akses peran pengguna.
+     *
+     * @return array<int, array{kategori: string, judul: string, keterangan: string, url: string, ikon: string}>
+     */
+    public function indeksPencarian(Pengguna $pengguna): array
+    {
+        $peran = $pengguna->peran->value;
+        $hasil = [];
+
+        // 1. Transaksi Penjualan (Kasir hanya miliknya; Manajer & Admin semua; Staf Dapur antrean aktif)
+        if (in_array($peran, ['kasir', 'manajer', 'admin'], true)) {
+            $daftarTrx = TransaksiPenjualan::with('kasir')
+                ->when($peran === 'kasir', fn ($q) => $q->where('id_kasir', $pengguna->id_pengguna))
+                ->orderByDesc('id_transaksi')
+                ->limit(15)
+                ->get();
+
+            foreach ($daftarTrx as $trx) {
+                $hasil[] = [
+                    'kategori' => 'Transaksi',
+                    'judul' => $trx->nomor_transaksi,
+                    'keterangan' => $trx->status->label() . ' • ' . $trx->jenis_layanan->label() . ' • ' . Format::rupiah($trx->total_harga),
+                    'url' => route('transaksi.show', $trx),
+                    'ikon' => 'receipt-text',
+                ];
+            }
+        } elseif ($peran === 'staf_dapur') {
+            $antrean = TransaksiPenjualan::where('status', 'diproses')
+                ->orderBy('waktu_transaksi')
+                ->limit(15)
+                ->get();
+
+            foreach ($antrean as $trx) {
+                $hasil[] = [
+                    'kategori' => 'Antrean Dapur',
+                    'judul' => $trx->nomor_transaksi,
+                    'keterangan' => $trx->jenis_layanan->label() . ' • Diproses',
+                    'url' => route('dapur.index'),
+                    'ikon' => 'utensils',
+                ];
+            }
+        }
+
+        // 2. Produk & Resep (sesuai hak akses halaman peran)
+        if (in_array($peran, ['kasir', 'staf_dapur', 'manajer', 'admin'], true)) {
+            $daftarProduk = Produk::with('kategori')
+                ->where('aktif', true)
+                ->orderBy('kode_produk')
+                ->get();
+
+            foreach ($daftarProduk as $p) {
+                $urlProduk = match ($peran) {
+                    'kasir' => route('transaksi.create'),
+                    'staf_dapur' => route('resep.show', $p->id_produk),
+                    default => route('master.produk.index', ['produk' => $p->id_produk]),
+                };
+
+                $hasil[] = [
+                    'kategori' => $peran === 'staf_dapur' ? 'Resep Produk' : 'Produk',
+                    'judul' => "[{$p->kode_produk}] {$p->nama_produk}",
+                    'keterangan' => ($p->kategori?->nama_kategori ?? 'Menu') . ' • ' . Format::rupiah($p->harga_jual),
+                    'url' => $urlProduk,
+                    'ikon' => 'coffee',
+                ];
+            }
+        }
+
+        // 3. Bahan Baku & Kartu Stok
+        if (in_array($peran, ['kasir', 'staf_gudang', 'manajer', 'admin'], true)) {
+            $daftarBahan = BahanBaku::orderBy('kode_bahan')->get();
+
+            foreach ($daftarBahan as $b) {
+                $statusBahan = $b->apakahMenipis() ? 'Menipis' : 'Aman';
+                $hasil[] = [
+                    'kategori' => 'Bahan Baku & Stok',
+                    'judul' => "[{$b->kode_bahan}] {$b->nama_bahan}",
+                    'keterangan' => 'Stok: ' . Format::jumlah($b->stok_saat_ini, $b->satuan) . " ({$statusBahan})",
+                    'url' => route('stok.show', $b) . '#kartu-stok',
+                    'ikon' => 'package',
+                ];
+            }
+        }
+
+        // 4. Dokumen Pembelian (Staf Gudang, Manajer, Admin)
+        if (in_array($peran, ['staf_gudang', 'manajer', 'admin'], true)) {
+            $daftarDok = DokumenPembelian::with('pemasok')
+                ->orderByDesc('id_dokumen')
+                ->limit(15)
+                ->get();
+
+            foreach ($daftarDok as $dok) {
+                $hasil[] = [
+                    'kategori' => 'Pembelian',
+                    'judul' => $dok->nomor_dokumen,
+                    'keterangan' => ($dok->pemasok?->nama_pemasok ?? '-') . ' • ' . $dok->status->label(),
+                    'url' => route('pembelian.index', ['dokumen' => $dok->id_dokumen]),
+                    'ikon' => 'shopping-cart',
+                ];
+            }
+        }
+
+        return $hasil;
+    }
+
+    /**
      * Kasir:
      * - Tindakan: transaksi miliknya yang masih Diproses (buka detail -> Tandai Selesai).
      * - Info: produk aktif berstatus Habis menurut AB-24 (supaya tidak ditawarkan ke pelanggan).
