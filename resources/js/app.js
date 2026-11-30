@@ -1,7 +1,10 @@
 import {
     createIcons,
     AlertCircle,
+    AlertTriangle,
+    ArrowUpRight,
     BarChart3,
+    Bell,
     BookOpen,
     Boxes,
     Calendar,
@@ -11,6 +14,7 @@ import {
     ChevronsLeft,
     ChevronsRight,
     CirclePlus,
+    Clock,
     Coffee,
     FileText,
     FlaskConical,
@@ -33,7 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
     createIcons({
         icons: {
             AlertCircle,
+            AlertTriangle,
+            ArrowUpRight,
             BarChart3,
+            Bell,
             BookOpen,
             Boxes,
             Calendar,
@@ -43,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ChevronsLeft,
             ChevronsRight,
             CirclePlus,
+            Clock,
             Coffee,
             FileText,
             FlaskConical,
@@ -83,6 +91,23 @@ document.addEventListener('DOMContentLoaded', () => {
             const baru = sidebar.dataset.collapsed !== 'true';
             aturStatusSidebar(baru);
             localStorage.setItem('krk_sidebar_collapsed', baru ? 'true' : 'false');
+        });
+    }
+
+    // Dropdown Notifikasi Operasional di Navbar
+    const btnNotif = document.getElementById('btn-notifikasi-navbar');
+    const panelNotif = document.getElementById('panel-notifikasi-navbar');
+
+    if (btnNotif && panelNotif) {
+        btnNotif.addEventListener('click', (e) => {
+            e.stopPropagation();
+            panelNotif.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!panelNotif.contains(e.target) && e.target !== btnNotif) {
+                panelNotif.classList.add('hidden');
+            }
         });
     }
 });

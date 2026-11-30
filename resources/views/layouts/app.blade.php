@@ -13,6 +13,48 @@
         $pengguna = auth()->user();
         $peran = $pengguna?->peran?->value;
 
+        // Data indikator & notifikasi operasional live untuk Navbar
+        $daftarStokMenipis = collect();
+        $daftarPesananDiproses = collect();
+        $daftarPembelianDiajukan = collect();
+        $jmlStokMenipis = 0;
+        $jmlPesananDiproses = 0;
+        $jmlPembelianDiajukan = 0;
+        $bisaAksesStok = in_array($peran, ['kasir', 'staf_gudang', 'manajer', 'admin'], true);
+        $bisaAksesPembelian = in_array($peran, ['staf_gudang', 'manajer', 'admin'], true);
+        $bisaAksesPesanan = in_array($peran, ['kasir', 'staf_dapur', 'manajer', 'admin'], true);
+
+        if ($pengguna) {
+            if ($bisaAksesStok) {
+                $daftarStokMenipis = \App\Models\BahanBaku::whereColumn('stok_saat_ini', '<', 'ambang_minimum')
+                    ->orderBy('kode_bahan')
+                    ->get();
+                $jmlStokMenipis = $daftarStokMenipis->count();
+            }
+
+            if ($bisaAksesPesanan) {
+                $queryDiproses = \App\Models\TransaksiPenjualan::where('status', 'diproses')
+                    ->when($peran === 'kasir', fn ($q) => $q->where('id_kasir', $pengguna->id_pengguna));
+                $jmlPesananDiproses = (clone $queryDiproses)->count();
+                $daftarPesananDiproses = $queryDiproses->orderByDesc('id_transaksi')->limit(5)->get();
+            }
+
+            if ($bisaAksesPembelian) {
+                $daftarPembelianDiajukan = \App\Models\DokumenPembelian::with('pemasok')
+                    ->where('status', 'diajukan')
+                    ->orderByDesc('id_dokumen')
+                    ->get();
+                $jmlPembelianDiajukan = $daftarPembelianDiajukan->count();
+            }
+        }
+
+        $totalNotifikasi = $jmlStokMenipis + $jmlPesananDiproses + $jmlPembelianDiajukan;
+        $urlPesananDiproses = match ($peran) {
+            'staf_dapur' => route('dapur.index'),
+            'kasir', 'manajer', 'admin' => route('transaksi.index', ['status' => 'diproses']),
+            default => '#',
+        };
+
         $grupMenu = match ($peran) {
             'kasir' => [
                 'Operasional' => [
@@ -227,37 +269,163 @@
             </aside>
         @endif
 
-        {{-- Kolom Kanan: Navbar Konten + Area Konten Utama --}}
+        {{-- Kolom Kanan: Navbar Operasional Live + Area Konten Utama --}}
         <div class="flex-1 flex flex-col min-w-0 bg-latar/60">
-            {{-- Navbar Profesional (Hanya di Atas Area Konten) --}}
-            <header class="h-16 bg-white/90 backdrop-blur-md border-b border-garis px-6 lg:px-8 flex items-center justify-between shrink-0 sticky top-0 z-20">
-                {{-- Kiri: Breadcrumb Konteks Halaman --}}
-                <div class="flex items-center gap-2 text-[13px] min-w-0">
-                    <span class="text-teks-redup font-medium hidden sm:inline">Workspace</span>
-                    <svg data-lucide="chevron-right" class="w-3.5 h-3.5 text-teks-redup/60 hidden sm:inline shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m9 18 6-6-6-6"/>
-                    </svg>
-                    <span class="font-semibold text-teks truncate">@yield('judul', 'Beranda')</span>
+            {{-- Navbar Operasional Live --}}
+            <header class="h-16 bg-white/90 backdrop-blur-md border-b border-garis px-6 lg:px-8 flex items-center justify-between gap-4 shrink-0 sticky top-0 z-20">
+                {{-- Kiri: Indikator Operasional Live yang Bisa Diklik --}}
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                    @if ($pengguna && $bisaAksesPesanan)
+                        <a
+                            href="{{ $urlPesananDiproses }}"
+                            class="inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-[12px] font-semibold transition {{ $jmlPesananDiproses > 0 ? 'bg-peringatan-muda border-peringatan/25 text-peringatan hover:bg-peringatan-muda/80' : 'bg-latar border-garis/80 text-teks-redup hover:text-teks hover:bg-garis/40' }}"
+                            title="Lihat pesanan yang sedang diproses"
+                        >
+                            <svg data-lucide="clock" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <span>{{ $jmlPesananDiproses }} Pesanan Diproses</span>
+                        </a>
+                    @endif
+
+                    @if ($pengguna && $bisaAksesStok)
+                        <a
+                            href="{{ route('stok.index') }}"
+                            class="inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-[12px] font-semibold transition {{ $jmlStokMenipis > 0 ? 'bg-bahaya-muda border-bahaya/25 text-bahaya hover:bg-bahaya-muda/80' : 'bg-sukses-muda/70 border-sukses/20 text-sukses hover:bg-sukses-muda' }}"
+                            title="Lihat status stok bahan baku"
+                        >
+                            @if ($jmlStokMenipis > 0)
+                                <svg data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+                                </svg>
+                                <span>{{ $jmlStokMenipis }} Bahan Menipis</span>
+                            @else
+                                <svg data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+                                </svg>
+                                <span>Stok Bahan Aman</span>
+                            @endif
+                        </a>
+                    @endif
+
+                    @if ($pengguna && $bisaAksesPembelian)
+                        <a
+                            href="{{ route('pembelian.index', ['status' => 'diajukan']) }}"
+                            class="inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-[12px] font-semibold transition {{ $jmlPembelianDiajukan > 0 ? 'bg-primer-muda border-primer/25 text-primer hover:bg-primer-muda/80' : 'bg-latar border-garis/80 text-teks-redup hover:text-teks hover:bg-garis/40' }}"
+                            title="Lihat pengajuan pembelian menunggu persetujuan"
+                        >
+                            <svg data-lucide="shopping-cart" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                            </svg>
+                            <span>{{ $jmlPembelianDiajukan }} Menunggu Persetujuan</span>
+                        </a>
+                    @endif
                 </div>
 
-                {{-- Kanan: Tanggal Operasional, Peran Aktif, dan Tombol Keluar --}}
+                {{-- Kanan: Lonceng Notifikasi Operasional & Tombol Keluar --}}
                 @if ($pengguna)
-                    <div class="flex items-center gap-2.5">
-                        {{-- Badge Tanggal Operasional --}}
-                        <div class="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-latar border border-garis/80 text-[12px] text-teks-redup font-medium">
-                            <svg data-lucide="calendar" class="w-3.5 h-3.5 text-primer shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
-                            </svg>
-                            <span>{{ \App\Support\Format::tanggalSidebar() }}</span>
-                        </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        {{-- Dropdown Lonceng Notifikasi --}}
+                        <div class="relative">
+                            <button
+                                type="button"
+                                id="btn-notifikasi-navbar"
+                                title="Pusat Notifikasi Operasional"
+                                class="relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-garis hover:bg-latar text-teks transition cursor-pointer"
+                            >
+                                <svg data-lucide="bell" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>
+                                </svg>
+                                @if ($totalNotifikasi > 0)
+                                    <span class="absolute -top-1 -right-1 min-w-4.5 h-4.5 px-1 rounded-full bg-bahaya-tombol text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
+                                        {{ $totalNotifikasi }}
+                                    </span>
+                                @endif
+                            </button>
 
-                        {{-- Badge Peran & Pengguna Aktif --}}
-                        <div class="inline-flex items-center gap-2 h-8 px-3 rounded-lg bg-primer-muda/70 border border-primer/15 text-[12px]">
-                            <span class="w-1.5 h-1.5 rounded-full bg-primer shrink-0"></span>
-                            <span class="text-teks">
-                                <span class="text-teks-redup">{{ $pengguna->peran->label() }}:</span>
-                                <strong class="font-semibold text-primer">{{ $pengguna->nama }}</strong>
-                            </span>
+                            {{-- Panel Dropdown Notifikasi --}}
+                            <div
+                                id="panel-notifikasi-navbar"
+                                class="hidden absolute right-0 mt-2 w-85 bg-white border border-garis rounded-2xl shadow-xl z-50 overflow-hidden"
+                            >
+                                <div class="px-4 py-3 border-b border-garis flex items-center justify-between bg-latar/50">
+                                    <span class="text-[13px] font-bold text-teks">Notifikasi Operasional</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold {{ $totalNotifikasi > 0 ? 'bg-primer-muda text-primer' : 'bg-sukses-muda text-sukses' }}">
+                                        {{ $totalNotifikasi > 0 ? $totalNotifikasi . ' Perlu Tindakan' : 'Semua Aman' }}
+                                    </span>
+                                </div>
+
+                                <div class="max-h-80 overflow-y-auto divide-y divide-garis/70 text-[12.5px]">
+                                    @if ($totalNotifikasi === 0)
+                                        <div class="p-6 text-center text-teks-redup">
+                                            <div class="w-9 h-9 rounded-full bg-sukses-muda text-sukses flex items-center justify-center mx-auto mb-2">
+                                                <svg data-lucide="check-circle-2" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+                                                </svg>
+                                            </div>
+                                            <div class="font-semibold text-teks">Operasional Terkendali</div>
+                                            <div class="text-[11.5px] mt-0.5">Tidak ada stok menipis atau antrean tertunda.</div>
+                                        </div>
+                                    @else
+                                        {{-- Notifikasi Stok Menipis --}}
+                                        @foreach ($daftarStokMenipis as $bMenipis)
+                                            <a
+                                                href="{{ route('stok.show', $bMenipis) }}"
+                                                class="flex items-start justify-between gap-2.5 px-4 py-3 hover:bg-latar/60 transition"
+                                            >
+                                                <div class="min-w-0">
+                                                    <div class="font-semibold text-bahaya flex items-center gap-1.5">
+                                                        <span class="w-1.5 h-1.5 rounded-full bg-bahaya shrink-0"></span>
+                                                        <span class="truncate">Stok Menipis: [{{ $bMenipis->kode_bahan }}] {{ $bMenipis->nama_bahan }}</span>
+                                                    </div>
+                                                    <div class="text-[11.5px] text-teks-redup mt-0.5">
+                                                        Sisa {{ \App\Support\Format::jumlah($bMenipis->stok_saat_ini, $bMenipis->satuan) }} (Min. {{ \App\Support\Format::jumlah($bMenipis->ambang_minimum, $bMenipis->satuan) }})
+                                                    </div>
+                                                </div>
+                                                <span class="text-[11px] font-semibold text-primer shrink-0">Kartu Stok ›</span>
+                                            </a>
+                                        @endforeach
+
+                                        {{-- Notifikasi Pembelian Menunggu Persetujuan --}}
+                                        @foreach ($daftarPembelianDiajukan as $dokAjuan)
+                                            <a
+                                                href="{{ route('pembelian.index', ['dokumen' => $dokAjuan->id_dokumen]) }}"
+                                                class="flex items-start justify-between gap-2.5 px-4 py-3 hover:bg-latar/60 transition"
+                                            >
+                                                <div class="min-w-0">
+                                                    <div class="font-semibold text-primer flex items-center gap-1.5">
+                                                        <span class="w-1.5 h-1.5 rounded-full bg-primer shrink-0"></span>
+                                                        <span class="truncate">Pengajuan {{ $dokAjuan->nomor_dokumen }}</span>
+                                                    </div>
+                                                    <div class="text-[11.5px] text-teks-redup mt-0.5 truncate">
+                                                        {{ $dokAjuan->pemasok?->nama_pemasok ?? '-' }} • Menunggu persetujuan
+                                                    </div>
+                                                </div>
+                                                <span class="text-[11px] font-semibold text-primer shrink-0">Tinjau ›</span>
+                                            </a>
+                                        @endforeach
+
+                                        {{-- Notifikasi Pesanan Sedang Diproses --}}
+                                        @foreach ($daftarPesananDiproses as $trxProses)
+                                            <a
+                                                href="{{ $peran === 'staf_dapur' ? route('dapur.index') : route('transaksi.show', $trxProses) }}"
+                                                class="flex items-start justify-between gap-2.5 px-4 py-3 hover:bg-latar/60 transition"
+                                            >
+                                                <div class="min-w-0">
+                                                    <div class="font-semibold text-peringatan flex items-center gap-1.5">
+                                                        <span class="w-1.5 h-1.5 rounded-full bg-peringatan shrink-0"></span>
+                                                        <span class="truncate">Pesanan {{ $trxProses->nomor_transaksi }}</span>
+                                                    </div>
+                                                    <div class="text-[11.5px] text-teks-redup mt-0.5">
+                                                        {{ $trxProses->jenis_layanan->label() }} • {{ \App\Support\Format::rupiah($trxProses->total_harga) }}
+                                                    </div>
+                                                </div>
+                                                <span class="text-[11px] font-semibold text-primer shrink-0">Buka ›</span>
+                                            </a>
+                                        @endforeach
+                                    @endif
+                                </div>
+                            </div>
                         </div>
 
                         {{-- Tombol Keluar --}}
@@ -266,7 +434,7 @@
                             <button
                                 type="submit"
                                 title="Keluar dari sesi"
-                                class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-white border border-garis hover:bg-bahaya-muda hover:border-bahaya/30 text-[12px] text-teks-redup hover:text-bahaya font-semibold transition cursor-pointer"
+                                class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white border border-garis hover:bg-bahaya-muda hover:border-bahaya/30 text-[12.5px] text-teks-redup hover:text-bahaya font-semibold transition cursor-pointer"
                             >
                                 <svg data-lucide="log-out" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
