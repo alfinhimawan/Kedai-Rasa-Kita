@@ -102,12 +102,6 @@
                     </button>
                 </div>
             </form>
-
-            <div class="border-t border-garis mt-7 pt-5 text-center">
-                <p class="text-[11px] text-teks-redup leading-relaxed">
-                    Akses peran: Kasir • Staf Dapur • Staf Gudang • Manajer/Pemilik • Admin Sistem
-                </p>
-            </div>
         </div>
     </div>
 </div>
