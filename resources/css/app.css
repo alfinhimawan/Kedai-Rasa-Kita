@@ -40,7 +40,9 @@
     padding-right: 0.5rem;
 }
 
-#sidebar-utama[data-collapsed="true"] .group\/profil {
+#sidebar-utama[data-collapsed="true"] .group\/profil,
+#sidebar-utama[data-collapsed="true"] #sidebar-brand {
     justify-content: center;
-    padding: 0.5rem;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
 }

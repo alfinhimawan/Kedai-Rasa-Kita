@@ -1,5 +1,5 @@
 @php
-    $warna = $aktif ? 'text-primer' : 'text-current';
+    $warna = 'text-current';
 @endphp
 
 @switch($ikon)
