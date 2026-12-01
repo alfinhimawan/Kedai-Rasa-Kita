@@ -37,25 +37,25 @@ Aplikasi web **Sistem Informasi Manajemen Terintegrasi Kedai Rasa Kita** (mencak
 
 1. Pastikan layanan **MySQL** berjalan di **DBngin** (`127.0.0.1:3306`, user `root`, tanpa kata sandi).
 2. Buat database `kedai_rasa_kita` (dan `kedai_rasa_kita_test` untuk pengujian otomatis) di **DBeaver** dengan charset `utf8mb4` dan collation `utf8mb4_unicode_ci`.
-3. Salin konfigurasi lingkungan dan pasang dependensi:
+3. Salin file konfigurasi lingkungan:
    ```bash
    cp .env.example .env
+   ```
+4. Buka `.env` lalu isi bagian koneksi database (`DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_DATABASE=kedai_rasa_kita`, `DB_USERNAME=root`, `DB_PASSWORD=`) serta `APP_NAME="Kedai Rasa Kita"` dan `APP_URL=http://localhost:8000`.
+5. Pasang dependensi backend dan frontend, lalu bangun aset antarmuka:
+   ```bash
    composer install
-   npm install
+   npm install && npm run build
+   ```
+6. Buat kunci aplikasi, jalankan migrasi beserta seeder data master, lalu jalankan server aplikasi:
+   ```bash
    php artisan key:generate
-   ```
-4. Jalankan migrasi 15 tabel ERD beserta seeder data master simulasi:
-   ```bash
-   php artisan migrate:fresh --seed
-   ```
-5. Bangun aset antarmuka dan jalankan server aplikasi:
-   ```bash
-   npm run build
+   php artisan migrate --seed
    php artisan serve
    ```
-   Buka `http://127.0.0.1:8000`.
+   Buka `http://localhost:8000` (atau `http://127.0.0.1:8000`).
 
-> **Catatan Tanggal Simulasi:** File `.env` menyertakan `TANGGAL_SIMULASI=2026-11-28` agar penomoran transaksi (`TRX-20261128-NNNN`) dan dokumen pembelian (`PB-20261128-NN`) sesuai dengan skenario simulasi pada laporan kelompok. Kosongkan nilai `TANGGAL_SIMULASI` bila ingin memakai tanggal sistem sesungguhnya.
+> **Catatan Tanggal Simulasi:** Nilai `TANGGAL_SIMULASI` dikosongkan secara bawaan agar aplikasi berjalan *real-time* (WIB / `Asia/Jakarta`). Isi `TANGGAL_SIMULASI=2026-11-28` di `.env` hanya bila ingin menjalankan skenario simulasi tanggal pada laporan kelompok.
 
 ---
 

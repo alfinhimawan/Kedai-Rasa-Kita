@@ -1,27 +1,55 @@
-*.log
-.DS_Store
-.env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.codex
-/.cursor/
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
+# ===== Laravel =====
+/vendor
 /node_modules
 /public/build
-/public/fonts-manifest.dev.json
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
-/vendor
-_ide_helper.php
+/bootstrap/cache/*.php
+/.phpunit.cache
+.phpunit.result.cache
 Homestead.json
 Homestead.yaml
+auth.json
+.phpactor.json
+
+# ===== Environment (rahasia) =====
+.env
+.env.*
+!.env.example
+
+# ===== Log & dump =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.sql
+*.sqlite
+*.sqlite-journal
+
+# ===== Sistem operasi =====
+.DS_Store
+._*
 Thumbs.db
+desktop.ini
+
+# ===== Editor / IDE =====
+/.idea
+/.vscode
+/.fleet
+/.nova
+/.zed
+*.swp
+
+# ===== Dokumen internal & instruksi agent AI =====
+/docs/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.claude/
+.agents/
+.antigravity/
+.gemini/
+.cursor/
+.windsurf/
