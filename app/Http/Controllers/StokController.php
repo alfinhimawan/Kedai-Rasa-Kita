@@ -4,10 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\BahanBaku;
 use App\Models\MutasiStok;
+use App\Services\PanduanService;
 use Illuminate\View\View;
 
 class StokController extends Controller
 {
+    public function __construct(
+        private readonly PanduanService $panduanService
+    ) {}
     public function index(): View
     {
         return $this->tampilkanHalaman(null);
@@ -57,6 +61,7 @@ class StokController extends Controller
             'totalBahan' => $totalBahan,
             'jumlahAman' => $jumlahAman,
             'jumlahMenipis' => $jumlahMenipis,
+            'panduanBahanMenipis' => $jumlahMenipis > 0 ? $this->panduanService->tautan('bahan_menipis') : null,
         ]);
     }
 }

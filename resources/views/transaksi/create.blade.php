@@ -211,14 +211,28 @@
                 >
             </div>
 
-            {{-- Area Pesan Galat (Elemen 10) --}}
+            {{-- Area Pesan Galat (Elemen 10) & Tautan Panduan (AB-48) --}}
             @if ($errors->any())
                 <div class="mt-3.5 rounded-xl bg-bahaya-muda border border-bahaya/25 px-3.5 py-3 flex items-start gap-2.5 text-bahaya text-[13px]">
                     <i data-lucide="alert-circle" class="w-4 h-4 text-bahaya shrink-0 mt-0.5"></i>
-                    <div class="space-y-1">
+                    <div class="space-y-1.5 flex-1">
                         @foreach ($errors->all() as $pesan)
                             <div>{{ $pesan }}</div>
                         @endforeach
+
+                        @if ($errors->has('stok') && ! empty($panduanStokKurang))
+                            <div class="pt-1.5 border-t border-bahaya/20">
+                                <a
+                                    href="{{ route('panduan.show', $panduanStokKurang) }}"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="inline-flex items-center gap-1.5 font-semibold text-primer hover:underline"
+                                >
+                                    <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span>Lihat panduan: {{ $panduanStokKurang->judul }}</span>
+                                </a>
+                            </div>
+                        @endif
                     </div>
                 </div>
             @endif

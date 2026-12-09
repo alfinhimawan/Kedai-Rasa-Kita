@@ -84,13 +84,27 @@
         </div>
         <div class="divide-y divide-garis/70 border-t border-b border-garis">
             @foreach ($transaksi->detail as $item)
-                <div class="py-3 flex items-center justify-between text-[15px]">
+                @php
+                    $artikelResep = $item->produk?->artikelPengetahuan?->firstWhere('jenis', \App\Enums\JenisArtikel::Resep);
+                @endphp
+                <div class="py-3 flex items-center justify-between gap-2 text-[15px]">
                     <span class="font-bold text-teks">
                         {{ $item->jumlah }}× {{ $item->produk?->nama_produk ?? '-' }}
                     </span>
-                    <span class="text-[12px] text-teks-redup">
-                        {{ $item->produk?->kode_produk }}
-                    </span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-[12px] text-teks-redup">
+                            {{ $item->produk?->kode_produk }}
+                        </span>
+                        @if ($item->id_produk)
+                            <a
+                                href="{{ $artikelResep ? route('panduan.show', $artikelResep) : route('resep.show', $item->id_produk) }}"
+                                class="sembunyi-cetak inline-flex items-center gap-1 text-[11px] font-semibold text-primer hover:underline"
+                            >
+                                <i data-lucide="book-open" class="w-3 h-3 shrink-0"></i>
+                                <span>Lihat Resep</span>
+                            </a>
+                        @endif
+                    </div>
                 </div>
             @endforeach
         </div>

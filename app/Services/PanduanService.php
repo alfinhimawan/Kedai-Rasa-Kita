@@ -10,6 +10,30 @@ use Illuminate\Support\Facades\DB;
 class PanduanService
 {
     /**
+     * Cache tautan artikel per request berdasarkan kunci di config/panduan.php.
+     *
+     * @var array<string, ArtikelPengetahuan|null>
+     */
+    private array $cacheTautan = [];
+
+    /**
+     * KF24: Ambil artikel panduan berdasarkan kunci konfigurasi di config/panduan.php.
+     * Mengembalikan null (tanpa error) bila kunci atau artikel tidak ditemukan.
+     */
+    public function tautan(string $kunci): ?ArtikelPengetahuan
+    {
+        if (array_key_exists($kunci, $this->cacheTautan)) {
+            return $this->cacheTautan[$kunci];
+        }
+
+        $judul = config("panduan.tautan.{$kunci}");
+        if (! is_string($judul) || trim($judul) === '') {
+            return $this->cacheTautan[$kunci] = null;
+        }
+
+        return $this->cacheTautan[$kunci] = ArtikelPengetahuan::where('judul', $judul)->first();
+    }
+    /**
      * AB-43, AB-44: Simpan artikel pengetahuan baru.
      *
      * @param  array<string, mixed>  $data

@@ -55,6 +55,19 @@
                 Perlu belanja
             </span>
         </div>
+        @if ($jumlahMenipis > 0 && ! empty($panduanBahanMenipis))
+            <div class="mt-2.5 pt-2.5 border-t border-garis/70">
+                <a
+                    href="{{ route('panduan.show', $panduanBahanMenipis) }}"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-primer hover:underline"
+                >
+                    <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Lihat panduan: {{ $panduanBahanMenipis->judul }}</span>
+                </a>
+            </div>
+        @endif
     </div>
 </div>
 

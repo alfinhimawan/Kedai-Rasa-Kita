@@ -10,6 +10,7 @@ use App\Models\KategoriProduk;
 use App\Models\Pengguna;
 use App\Models\Produk;
 use App\Models\TransaksiPenjualan;
+use App\Services\PanduanService;
 use App\Services\PenjualanService;
 use App\Services\PenomoranTransaksi;
 use App\Services\StokService;
@@ -22,8 +23,11 @@ use Illuminate\View\View;
 
 class TransaksiController extends Controller
 {
-    public function create(StokService $stokService, PenomoranTransaksi $penomoran): View
-    {
+    public function create(
+        StokService $stokService,
+        PenomoranTransaksi $penomoran,
+        PanduanService $panduanService
+    ): View {
         $daftarKategori = KategoriProduk::orderBy('id_kategori')->get();
 
         /** @var \Illuminate\Database\Eloquent\Collection<int, Produk> $daftarProduk */
@@ -43,6 +47,7 @@ class TransaksiController extends Controller
             'daftarProduk' => $daftarProduk,
             'ketersediaan' => $ketersediaan,
             'nomorPerkiraan' => $penomoran->perkiraan(),
+            'panduanStokKurang' => $panduanService->tautan('stok_tidak_cukup'),
         ]);
     }
 
@@ -181,7 +186,7 @@ class TransaksiController extends Controller
     {
         Gate::authorize('viewOrderSlip', $transaksi);
 
-        $transaksi->load(['kasir', 'detail.produk']);
+        $transaksi->load(['kasir', 'detail.produk.artikelPengetahuan']);
 
         return view('transaksi.order-slip', [
             'transaksi' => $transaksi,

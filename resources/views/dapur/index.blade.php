@@ -63,11 +63,14 @@
                                     {{ $item->jumlah }}× {{ $item->produk?->nama_produk ?? '-' }}
                                 </span>
                                 @if ($item->id_produk)
+                                    @php
+                                        $artikelResep = $item->produk?->artikelPengetahuan?->firstWhere('jenis', \App\Enums\JenisArtikel::Resep);
+                                    @endphp
                                     <a
-                                        href="{{ route('resep.show', $item->id_produk) }}"
+                                        href="{{ $artikelResep ? route('panduan.show', $artikelResep) : route('resep.show', $item->id_produk) }}"
                                         class="inline-flex items-center gap-1 text-[12px] font-semibold text-primer hover:underline shrink-0"
                                     >
-                                        <i data-lucide="flask-conical" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <i data-lucide="{{ $artikelResep ? 'book-open' : 'flask-conical' }}" class="w-3.5 h-3.5 shrink-0"></i>
                                         <span>Lihat Resep</span>
                                     </a>
                                 @endif

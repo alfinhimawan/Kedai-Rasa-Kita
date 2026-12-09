@@ -6,6 +6,7 @@ use App\Enums\StatusPembelian;
 use App\Models\BahanBaku;
 use App\Models\DokumenPembelian;
 use App\Models\Pemasok;
+use App\Services\PanduanService;
 use App\Services\PembelianService;
 use App\Services\PenomoranPembelian;
 use DomainException;
@@ -16,7 +17,7 @@ use Illuminate\View\View;
 
 class PembelianController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, PanduanService $panduanService): View
     {
         $statusFilter = trim((string) $request->query('status', ''));
         if (! in_array($statusFilter, ['diajukan', 'disetujui', 'ditolak', 'diterima'], true)) {
@@ -59,6 +60,7 @@ class PembelianController extends Controller
             'daftarDokumen' => $daftarDokumen,
             'dokumenTerpilih' => $dokumenTerpilih,
             'statusFilter' => $statusFilter,
+            'panduanPenerimaan' => $panduanService->tautan('penerimaan'),
             'hitunganTab' => [
                 '' => $jmlSemua,
                 'diajukan' => $jmlDiajukan,

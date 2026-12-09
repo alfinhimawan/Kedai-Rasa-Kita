@@ -20,7 +20,7 @@ class DapurController extends Controller
         }
 
         // Ambil semua transaksi berstatus diproses, urut terlama di kiri (FIFO)
-        $semuaAktif = TransaksiPenjualan::with(['kasir', 'detail.produk'])
+        $semuaAktif = TransaksiPenjualan::with(['kasir', 'detail.produk.artikelPengetahuan'])
             ->where('status', StatusTransaksi::Diproses->value)
             ->orderBy('waktu_transaksi')
             ->orderBy('id_transaksi')

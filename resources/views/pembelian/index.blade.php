@@ -400,6 +400,20 @@
                             <i data-lucide="package-check" class="w-4 h-4 shrink-0"></i>
                             <span>Konfirmasi Barang Diterima & Tambah Stok</span>
                         </button>
+
+                        @if (! empty($panduanPenerimaan))
+                            <div class="mt-3 text-center">
+                                <a
+                                    href="{{ route('panduan.show', $panduanPenerimaan) }}"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="inline-flex items-center gap-1.5 text-[12px] font-medium text-primer hover:underline"
+                                >
+                                    <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span>Panduan: {{ $panduanPenerimaan->judul }}</span>
+                                </a>
+                            </div>
+                        @endif
                     </form>
                 </div>
             @endif
