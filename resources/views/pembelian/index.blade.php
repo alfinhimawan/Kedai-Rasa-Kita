@@ -248,7 +248,7 @@
                     <tr class="border-b border-garis text-[11px] font-semibold text-teks-redup tracking-wider">
                         <th class="py-2.5">Nama Bahan</th>
                         <th class="py-2.5 text-right">Jumlah</th>
-                        <th class="py-2.5 text-right">Harga</th>
+                        <th class="py-2.5 text-right">Harga / Satuan</th>
                         <th class="py-2.5 text-right">Subtotal</th>
                     </tr>
                 </thead>
@@ -256,6 +256,7 @@
                     @foreach ($dokumenTerpilih->detail as $baris)
                         @php
                             $pakaiAktual = $statusPilih === 'diterima';
+                            $satuanBaris = $baris->bahan?->satuan->value ?? '';
                             $jmlTampil = $pakaiAktual ? $baris->jumlah_diterima : $baris->jumlah_diajukan;
                             $hargaTampil = $pakaiAktual ? $baris->harga_aktual : $baris->perkiraan_harga;
                             $subtotalBaris = (float) $jmlTampil * (float) $hargaTampil;
@@ -269,7 +270,7 @@
                                 {{ \App\Support\Format::jumlah($jmlTampil, $baris->bahan?->satuan) }}
                             </td>
                             <td class="py-3 text-right text-teks">
-                                {{ \App\Support\Format::rupiah($hargaTampil) }}
+                                {{ \App\Support\Format::rupiah($hargaTampil) }}@if ($satuanBaris !== '')<span class="text-teks-redup text-[11.5px]">/{{ $satuanBaris }}</span>@endif
                             </td>
                             <td class="py-3 text-right font-bold text-teks">
                                 {{ \App\Support\Format::rupiah($subtotalBaris) }}
@@ -329,6 +330,13 @@
             {{-- Panel Penerimaan Barang Staf Gudang (Saat status Disetujui) --}}
             @if ($adalahGudang && $statusPilih === 'disetujui')
                 <div class="mt-6 bg-latar rounded-xl p-4">
+                    <div class="mb-3.5 text-[12px] text-teks-redup flex items-start gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-primer shrink-0 mt-0.5"></i>
+                        <span>
+                            Jumlah dan harga memakai satuan terkecil bahan. Isi awal mengikuti pengajuan dan dapat diubah sesuai nota pemasok.
+                        </span>
+                    </div>
+
                     <form method="POST" action="{{ route('pembelian.terima', $dokumenTerpilih) }}" id="form-terima-pembelian">
                         @csrf
                         @method('PATCH')
@@ -352,33 +360,48 @@
                                     data-stok-lama="{{ $stokLama }}"
                                     data-ambang="{{ $ambang }}"
                                 >
+                                    <div class="text-[12.5px] font-semibold text-teks mb-2">
+                                        [{{ $bahan?->kode_bahan }}] {{ $bahan?->nama_bahan }}
+                                    </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
                                             <label class="block text-[11px] font-medium text-teks-redup mb-1">
-                                                Jumlah Diterima ({{ $satuan }}) — {{ $bahan?->nama_bahan }}
+                                                Jumlah Diterima
                                             </label>
-                                            <input
-                                                type="number"
-                                                step="any"
-                                                name="detail[{{ $baris->id_detail_pembelian }}][jumlah_diterima]"
-                                                value="{{ old("detail.{$baris->id_detail_pembelian}.jumlah_diterima", $jmlAwal) }}"
-                                                required
-                                                class="input-jml-terima w-full h-10 px-3 rounded-lg border border-garis bg-white text-[13px] font-semibold text-teks"
-                                            >
+                                            <div class="relative flex items-center">
+                                                <input
+                                                    type="number"
+                                                    step="any"
+                                                    min="0.01"
+                                                    name="detail[{{ $baris->id_detail_pembelian }}][jumlah_diterima]"
+                                                    value="{{ old("detail.{$baris->id_detail_pembelian}.jumlah_diterima", $jmlAwal) }}"
+                                                    required
+                                                    class="input-jml-terima w-full h-10 pl-3 pr-12 rounded-lg border border-garis bg-white text-[13px] font-semibold text-teks focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
+                                                >
+                                                <span class="pointer-events-none absolute right-3 text-[11.5px] font-semibold text-teks-redup">
+                                                    {{ $satuan }}
+                                                </span>
+                                            </div>
                                         </div>
 
                                         <div>
                                             <label class="block text-[11px] font-medium text-teks-redup mb-1">
-                                                Harga Aktual per {{ $satuan }} (Rp)
+                                                Harga Aktual per Satuan (Rp)
                                             </label>
-                                            <input
-                                                type="number"
-                                                step="any"
-                                                name="detail[{{ $baris->id_detail_pembelian }}][harga_aktual]"
-                                                value="{{ old("detail.{$baris->id_detail_pembelian}.harga_aktual", $hargaAwal) }}"
-                                                required
-                                                class="w-full h-10 px-3 rounded-lg border border-garis bg-white text-[13px] font-semibold text-teks"
-                                            >
+                                            <div class="relative flex items-center">
+                                                <input
+                                                    type="number"
+                                                    step="any"
+                                                    min="0"
+                                                    name="detail[{{ $baris->id_detail_pembelian }}][harga_aktual]"
+                                                    value="{{ old("detail.{$baris->id_detail_pembelian}.harga_aktual", $hargaAwal) }}"
+                                                    required
+                                                    class="input-harga-terima w-full h-10 pl-3 pr-14 rounded-lg border border-garis bg-white text-[13px] font-semibold text-teks focus:outline-none focus:ring-2 focus:ring-primer/25 focus:border-primer"
+                                                >
+                                                <span class="pointer-events-none absolute right-3 text-[11.5px] font-semibold text-teks-redup">
+                                                    /{{ $satuan }}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
 

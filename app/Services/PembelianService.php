@@ -9,6 +9,7 @@ use App\Models\DetailPembelian;
 use App\Models\DokumenPembelian;
 use App\Models\MutasiStok;
 use App\Models\Pengguna;
+use App\Support\Format;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
@@ -17,6 +18,56 @@ class PembelianService
     public function __construct(
         private readonly PenomoranPembelian $penomoran
     ) {}
+
+    /**
+     * Ambil riwayat harga aktual terakhir per bahan dari dokumen pembelian berstatus diterima,
+     * urut tanggal_terima terbaru (satu entri terbaru per kombinasi bahan & pemasok).
+     *
+     * Format: [id_bahan => [['id_pemasok' => int, 'harga' => float, 'nomor' => string, 'tanggal' => string], ...]]
+     *
+     * @return array<int, array<int, array{id_pemasok: int, harga: float, nomor: string, tanggal: string}>>
+     */
+    public function hargaTerakhir(): array
+    {
+        $baris = DB::table('detail_pembelian as d')
+            ->join('dokumen_pembelian as p', 'p.id_dokumen', '=', 'd.id_dokumen')
+            ->where('p.status', StatusPembelian::Diterima->value)
+            ->whereNotNull('d.harga_aktual')
+            ->orderByDesc('p.tanggal_terima')
+            ->orderByDesc('p.id_dokumen')
+            ->orderByDesc('d.id_detail_pembelian')
+            ->select([
+                'd.id_bahan',
+                'p.id_pemasok',
+                'd.harga_aktual',
+                'p.nomor_dokumen',
+                'p.tanggal_terima',
+            ])
+            ->get();
+
+        $peta = [];
+        $sudahAda = [];
+
+        foreach ($baris as $row) {
+            $idBahan = (int) $row->id_bahan;
+            $idPemasok = (int) $row->id_pemasok;
+            $kunci = "{$idBahan}:{$idPemasok}";
+
+            if (isset($sudahAda[$kunci])) {
+                continue;
+            }
+            $sudahAda[$kunci] = true;
+
+            $peta[$idBahan][] = [
+                'id_pemasok' => $idPemasok,
+                'harga' => (float) $row->harga_aktual,
+                'nomor' => (string) $row->nomor_dokumen,
+                'tanggal' => Format::tanggalSingkat($row->tanggal_terima),
+            ];
+        }
+
+        return $peta;
+    }
 
     /**
      * AB-35, AB-36: Ajukan dokumen pembelian baru berstatus diajukan tanpa mengubah stok.

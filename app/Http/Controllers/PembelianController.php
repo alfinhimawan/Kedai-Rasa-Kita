@@ -71,7 +71,7 @@ class PembelianController extends Controller
         ]);
     }
 
-    public function create(Request $request, PenomoranPembelian $penomoran): View
+    public function create(Request $request, PenomoranPembelian $penomoran, PembelianService $service): View
     {
         $daftarPemasok = Pemasok::orderBy('id_pemasok')->get();
         /** @var \Illuminate\Database\Eloquent\Collection<int, BahanBaku> $daftarBahan */
@@ -92,7 +92,7 @@ class PembelianController extends Controller
                 $barisAwal[] = [
                     'id_bahan' => $b->id_bahan,
                     'jumlah_diajukan' => $saranJumlah,
-                    'perkiraan_harga' => 0,
+                    'perkiraan_harga' => '',
                 ];
             }
         }
@@ -100,6 +100,7 @@ class PembelianController extends Controller
         return view('pembelian.create', [
             'daftarPemasok' => $daftarPemasok,
             'daftarBahan' => $daftarBahan,
+            'riwayatHarga' => $service->hargaTerakhir(),
             'nomorPerkiraan' => $penomoran->perkiraan(),
             'barisAwal' => $barisAwal,
             'idPemasokAwal' => $idPemasokAwal,
