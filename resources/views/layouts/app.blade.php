@@ -37,7 +37,7 @@
                     ['label' => 'Stok', 'route' => 'stok.index', 'pola' => 'stok.*', 'ikon' => 'stok', 'aktif' => true],
                 ],
                 'Laporan & Panduan' => [
-                    ['label' => 'Laporan Harian', 'ikon' => 'dokumen', 'aktif' => false],
+                    ['label' => 'Laporan Harian', 'route' => 'laporan-harian.index', 'pola' => 'laporan-harian.*', 'ikon' => 'dokumen', 'aktif' => true],
                     ['label' => 'Panduan (KMS)', 'route' => 'panduan.index', 'pola' => 'panduan.*', 'ikon' => 'buku', 'aktif' => true],
                 ],
             ],
@@ -75,7 +75,7 @@
                     ['label' => 'Data Master & Resep', 'route' => 'master.produk.index', 'pola' => 'master.*', 'ikon' => 'master', 'aktif' => true],
                 ],
                 'Laporan & Panduan' => [
-                    ['label' => 'Laporan Harian', 'ikon' => 'dokumen', 'aktif' => false],
+                    ['label' => 'Laporan Harian', 'route' => 'laporan-harian.index', 'pola' => 'laporan-harian.*', 'ikon' => 'dokumen', 'aktif' => true],
                     ['label' => 'Panduan (KMS)', 'route' => 'panduan.index', 'pola' => 'panduan.*', 'ikon' => 'buku', 'aktif' => true],
                 ],
             ],
@@ -92,7 +92,8 @@
                     ['label' => 'Data Master & Resep', 'route' => 'master.produk.index', 'pola' => 'master.*', 'ikon' => 'master', 'aktif' => true],
                     ['label' => 'Pengguna & Peran', 'route' => 'pengguna.index', 'pola' => 'pengguna.*', 'ikon' => 'pengguna', 'aktif' => true],
                 ],
-                'Panduan' => [
+                'Laporan & Panduan' => [
+                    ['label' => 'Laporan Harian', 'route' => 'laporan-harian.index', 'pola' => 'laporan-harian.*', 'ikon' => 'dokumen', 'aktif' => true],
                     ['label' => 'Panduan (KMS)', 'route' => 'panduan.index', 'pola' => 'panduan.*', 'ikon' => 'buku', 'aktif' => true],
                 ],
             ],
@@ -106,7 +107,7 @@
             <aside
                 id="sidebar-utama"
                 data-collapsed="false"
-                class="group/sidebar sticky top-0 h-screen w-64 data-[collapsed=true]:w-18 shrink-0 bg-white border-r border-garis flex flex-col justify-between transition-all duration-200 select-none z-30"
+                class="group/sidebar sticky top-0 h-screen w-64 data-[collapsed=true]:w-18 shrink-0 bg-white border-r border-garis flex flex-col justify-between transition-all duration-200 select-none z-30 print:hidden"
             >
                 {{-- Tombol Collapse Sidebar (<< / >>) --}}
                 <button
@@ -170,42 +171,20 @@
                                             }
                                         @endphp
 
-                                        @if ($item['aktif'])
-                                            <a
-                                                href="{{ route($item['route']) }}"
-                                                class="group/item relative flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13.5px] transition {{ $sedangAktif ? 'bg-primer text-white font-semibold shadow-xs' : 'text-teks hover:bg-latar font-medium' }}"
-                                            >
-                                                <span class="shrink-0">
-                                                    @include('components.ikon-menu', ['ikon' => $item['ikon'], 'aktif' => $sedangAktif])
-                                                </span>
-                                                <span class="sidebar-teks truncate">{{ $item['label'] }}</span>
+                                        <a
+                                            href="{{ route($item['route']) }}"
+                                            class="group/item relative flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13.5px] transition {{ $sedangAktif ? 'bg-primer text-white font-semibold shadow-xs' : 'text-teks hover:bg-latar font-medium' }}"
+                                        >
+                                            <span class="shrink-0">
+                                                @include('components.ikon-menu', ['ikon' => $item['ikon'], 'aktif' => $sedangAktif])
+                                            </span>
+                                            <span class="sidebar-teks truncate">{{ $item['label'] }}</span>
 
-                                                {{-- Tooltip saat sidebar diperkecil --}}
-                                                <span class="sidebar-tooltip hidden pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-primer text-white text-[12px] font-medium whitespace-nowrap shadow-md opacity-0 group-hover/item:opacity-100 transition-opacity z-50">
-                                                    {{ $item['label'] }}
-                                                </span>
-                                            </a>
-                                        @else
-                                            <div
-                                                class="group/item relative flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13.5px] text-teks-redup/75 cursor-not-allowed"
-                                                title="Segera hadir"
-                                            >
-                                                <div class="flex items-center gap-2.5 truncate">
-                                                    <span class="shrink-0">
-                                                        @include('components.ikon-menu', ['ikon' => $item['ikon'], 'aktif' => false])
-                                                    </span>
-                                                    <span class="sidebar-teks truncate">{{ $item['label'] }}</span>
-                                                </div>
-                                                <span class="sidebar-teks px-1.5 py-0.5 text-[10px] font-medium bg-latar border border-garis rounded text-teks-redup shrink-0">
-                                                    Segera
-                                                </span>
-
-                                                {{-- Tooltip saat sidebar diperkecil --}}
-                                                <span class="sidebar-tooltip hidden pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-teks text-white text-[12px] font-medium whitespace-nowrap shadow-md opacity-0 group-hover/item:opacity-100 transition-opacity z-50">
-                                                    {{ $item['label'] }} (Segera)
-                                                </span>
-                                            </div>
-                                        @endif
+                                            {{-- Tooltip saat sidebar diperkecil --}}
+                                            <span class="sidebar-tooltip hidden pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-primer text-white text-[12px] font-medium whitespace-nowrap shadow-md opacity-0 group-hover/item:opacity-100 transition-opacity z-50">
+                                                {{ $item['label'] }}
+                                            </span>
+                                        </a>
                                     @endforeach
                                 </div>
                             </div>
@@ -244,7 +223,7 @@
         {{-- Kolom Kanan: Navbar Operasional Live + Area Konten Utama --}}
         <div class="flex-1 flex flex-col min-w-0 bg-latar/60">
             {{-- Navbar Operasional Live --}}
-            <header class="h-16 bg-white/90 backdrop-blur-md border-b border-garis px-6 lg:px-8 flex items-center justify-between gap-4 shrink-0 sticky top-0 z-20">
+            <header class="h-16 bg-white/90 backdrop-blur-md border-b border-garis px-6 lg:px-8 flex items-center justify-between gap-4 shrink-0 sticky top-0 z-20 print:hidden">
                 {{-- Kiri: Search Bar Cepat Global (⌘K) --}}
                 @php
                     $kelasTitik = [

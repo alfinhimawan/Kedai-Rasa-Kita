@@ -3,8 +3,10 @@
 namespace App\Providers;
 
 use App\Models\ArtikelPengetahuan;
+use App\Models\LaporanHarian;
 use App\Models\TransaksiPenjualan;
 use App\Policies\ArtikelPengetahuanPolicy;
+use App\Policies\LaporanHarianPolicy;
 use App\Policies\TransaksiPolicy;
 use App\Services\PanduanService;
 use Carbon\Carbon;
@@ -27,5 +29,6 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::policy(TransaksiPenjualan::class, TransaksiPolicy::class);
         Gate::policy(ArtikelPengetahuan::class, ArtikelPengetahuanPolicy::class);
+        Gate::policy(LaporanHarian::class, LaporanHarianPolicy::class);
     }
 }

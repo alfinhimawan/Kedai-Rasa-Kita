@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DapurController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LaporanHarianController;
 use App\Http\Controllers\Master\BahanController;
 use App\Http\Controllers\Master\KategoriController;
 use App\Http\Controllers\Master\PemasokController;
@@ -122,4 +123,21 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('/panduan/{artikel}', [PanduanController::class, 'show'])->name('panduan.show');
+
+    // Bagian D Tahap Final: Laporan Harian (KF22) — /hari-ini didaftarkan sebelum /{laporan}
+    Route::middleware('peran:kasir')->group(function () {
+        Route::get('/laporan-harian/hari-ini', [LaporanHarianController::class, 'hariIni'])->name('laporan-harian.hari-ini');
+        Route::post('/laporan-harian/{laporan}/kendala', [LaporanHarianController::class, 'tambahKendala'])->name('laporan-harian.kendala.store');
+        Route::delete('/laporan-harian/{laporan}/kendala/{kendala}', [LaporanHarianController::class, 'hapusKendala'])->name('laporan-harian.kendala.destroy');
+        Route::patch('/laporan-harian/{laporan}/kirim', [LaporanHarianController::class, 'kirim'])->name('laporan-harian.kirim');
+    });
+
+    Route::middleware('peran:manajer')->group(function () {
+        Route::patch('/laporan-harian/{laporan}/tinjau', [LaporanHarianController::class, 'tinjau'])->name('laporan-harian.tinjau');
+    });
+
+    Route::middleware('peran:kasir,manajer,admin')->group(function () {
+        Route::get('/laporan-harian', [LaporanHarianController::class, 'index'])->name('laporan-harian.index');
+        Route::get('/laporan-harian/{laporan}', [LaporanHarianController::class, 'show'])->name('laporan-harian.show');
+    });
 });

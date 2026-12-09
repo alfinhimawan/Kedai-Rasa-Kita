@@ -2,9 +2,11 @@
 
 namespace App\Services;
 
+use App\Enums\StatusLaporan;
 use App\Models\ArtikelPengetahuan;
 use App\Models\BahanBaku;
 use App\Models\DokumenPembelian;
+use App\Models\LaporanHarian;
 use App\Models\Pengguna;
 use App\Models\Produk;
 use App\Models\TransaksiPenjualan;
@@ -151,6 +153,31 @@ class NotifikasiService
                 'url' => route('panduan.show', $artikel),
                 'ikon' => 'book-open',
             ];
+        }
+
+        // 6. Laporan Harian (Kasir, Manajer, Admin)
+        if (in_array($peran, ['kasir', 'manajer', 'admin'], true)) {
+            $hariIni = now()->toDateString();
+            $daftarLaporan = LaporanHarian::with('pembuat')
+                ->when($peran === 'kasir', function ($q) use ($pengguna, $hariIni) {
+                    $q->where(function ($sub) use ($pengguna, $hariIni) {
+                        $sub->where('id_pembuat', $pengguna->id_pengguna)
+                            ->orWhereDate('tanggal', $hariIni);
+                    });
+                })
+                ->orderByDesc('tanggal')
+                ->limit(10)
+                ->get();
+
+            foreach ($daftarLaporan as $lap) {
+                $hasil[] = [
+                    'kategori' => 'Laporan Harian',
+                    'judul' => 'Laporan ' . Format::tanggalSingkat($lap->tanggal),
+                    'keterangan' => $lap->status->label() . ' • Oleh ' . ($lap->pembuat?->nama ?? '-'),
+                    'url' => route('laporan-harian.show', $lap),
+                    'ikon' => 'file-text',
+                ];
+            }
         }
 
         return $hasil;
@@ -400,6 +427,22 @@ class NotifikasiService
             ];
         }
 
+        $laporanDikirim = LaporanHarian::with('pembuat')
+            ->where('status', StatusLaporan::Dikirim->value)
+            ->orderByDesc('tanggal')
+            ->get();
+
+        foreach ($laporanDikirim as $lap) {
+            $item[] = [
+                'jenis' => 'tindakan',
+                'judul' => 'Laporan Menunggu Tinjauan: ' . Format::tanggalSingkat($lap->tanggal),
+                'keterangan' => 'Dibuat oleh ' . ($lap->pembuat?->nama ?? 'Kasir'),
+                'url' => route('laporan-harian.show', $lap),
+                'aksi' => 'Tinjau',
+                'warna' => 'primer',
+            ];
+        }
+
         $bahanMenipis = BahanBaku::whereColumn('stok_saat_ini', '<', 'ambang_minimum')
             ->orderBy('kode_bahan')
             ->get();
@@ -416,6 +459,7 @@ class NotifikasiService
         }
 
         $jmlDiajukan = $dokumenDiajukan->count();
+        $jmlLaporanDikirim = $laporanDikirim->count();
         $jmlMenipis = $bahanMenipis->count();
 
         $chip = [
@@ -443,7 +487,7 @@ class NotifikasiService
         return [
             'chip' => $chip,
             'item' => $item,
-            'jumlah_tindakan' => $jmlDiajukan,
+            'jumlah_tindakan' => $jmlDiajukan + $jmlLaporanDikirim,
         ];
     }
 

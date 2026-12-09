@@ -68,8 +68,8 @@
     </form>
 </div>
 
-{{-- LM1: Penjualan Hari Ini & Pendapatan Hari Ini --}}
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+{{-- LM1 & LM6: Penjualan Hari Ini, Pendapatan Hari Ini, & Laporan Menunggu Tinjauan --}}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
     <div class="bg-white border border-garis rounded-2xl p-5">
         <div class="text-[13px] text-teks-redup mb-1 inline-flex items-center gap-1.5">
             <i data-lucide="receipt" class="w-4 h-4 text-primer shrink-0"></i>
@@ -95,6 +95,26 @@
             Tidak termasuk transaksi dibatalkan
         </div>
     </div>
+
+    {{-- LM6: Laporan harian menunggu tinjauan --}}
+    <a
+        href="{{ route('laporan-harian.index', ['status' => 'dikirim']) }}"
+        class="group bg-white border border-garis hover:border-primer/50 rounded-2xl p-5 transition flex flex-col justify-between"
+    >
+        <div>
+            <div class="text-[13px] text-teks-redup mb-1 inline-flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-4 h-4 {{ $lm6['menunggu_tinjauan'] > 0 ? 'text-primer' : 'text-teks-redup' }} shrink-0"></i>
+                <span>Laporan harian menunggu tinjauan: {{ $lm6['menunggu_tinjauan'] }}</span>
+            </div>
+            <div class="text-[26px] font-bold {{ $lm6['menunggu_tinjauan'] > 0 ? 'text-primer' : 'text-teks' }} leading-tight">
+                {{ $lm6['menunggu_tinjauan'] }} laporan
+            </div>
+        </div>
+        <div class="text-[12px] text-primer font-semibold mt-1 inline-flex items-center gap-1 group-hover:underline">
+            <span>Buka daftar laporan dikirim</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </div>
+    </a>
 </div>
 
 {{-- LM2: Tren Pendapatan Harian --}}

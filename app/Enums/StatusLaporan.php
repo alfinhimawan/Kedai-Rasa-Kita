@@ -16,4 +16,13 @@ enum StatusLaporan: string
             self::Ditinjau => 'Ditinjau',
         };
     }
+
+    public function kelasBadge(): string
+    {
+        return match ($this) {
+            self::Draf => 'bg-latar text-teks-redup border border-garis',
+            self::Dikirim => 'bg-primer-muda text-primer',
+            self::Ditinjau => 'bg-sukses-muda text-sukses',
+        };
+    }
 }

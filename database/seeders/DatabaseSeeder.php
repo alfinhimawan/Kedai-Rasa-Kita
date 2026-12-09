@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             BahanBakuSeeder::class,
             ResepBahanSeeder::class,
             ArtikelPengetahuanSeeder::class,
+            LaporanHarianSeeder::class,
         ]);
     }
 }

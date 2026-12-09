@@ -2,12 +2,14 @@
 
 namespace App\Services;
 
+use App\Enums\StatusLaporan;
 use App\Enums\StatusPembelian;
 use App\Enums\StatusTransaksi;
 use App\Models\BahanBaku;
 use App\Models\DetailPembelian;
 use App\Models\DetailPenjualan;
 use App\Models\DokumenPembelian;
+use App\Models\LaporanHarian;
 use App\Models\TransaksiPenjualan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +17,32 @@ use Illuminate\Support\Facades\DB;
 class DashboardService
 {
     /**
-     * Hitung seluruh indikator dashboard manajemen LM1 s.d. LM5 langsung dari tabel transaksi, stok, dan pembelian.
+     * AB-54: Hitung jumlah transaksi (tidak termasuk dibatalkan) dan total pendapatan pada satu tanggal.
+     * Dipakai bersama oleh LM1 Dashboard dan ringkasan otomatis Laporan Harian agar angkanya selalu identik.
+     *
+     * @return array{jumlah_transaksi: int, pendapatan: float}
+     */
+    public function ringkasanPenjualanTanggal(string $tanggal): array
+    {
+        $idTransaksi = TransaksiPenjualan::whereDate('waktu_transaksi', $tanggal)
+            ->where('status', '!=', StatusTransaksi::Dibatalkan->value)
+            ->pluck('id_transaksi');
+
+        $jumlahTransaksi = $idTransaksi->count();
+        $pendapatan = $idTransaksi->isEmpty()
+            ? 0.0
+            : (float) DetailPenjualan::whereIn('id_transaksi', $idTransaksi)
+                ->selectRaw('COALESCE(SUM(jumlah * harga_satuan), 0) as total')
+                ->value('total');
+
+        return [
+            'jumlah_transaksi' => $jumlahTransaksi,
+            'pendapatan' => $pendapatan,
+        ];
+    }
+
+    /**
+     * Hitung seluruh indikator dashboard manajemen LM1 s.d. LM6 langsung dari tabel transaksi, stok, pembelian, dan laporan harian.
      *
      * @return array<string, mixed>
      */
@@ -46,17 +73,8 @@ class DashboardService
             ],
         };
 
-        // LM1: Penjualan hari ini & Pendapatan hari ini (status != dibatalkan, AB-19)
-        $idTransaksiHariIni = TransaksiPenjualan::whereDate('waktu_transaksi', $hariIniStr)
-            ->where('status', '!=', StatusTransaksi::Dibatalkan->value)
-            ->pluck('id_transaksi');
-
-        $jumlahPenjualanHariIni = $idTransaksiHariIni->count();
-        $pendapatanHariIni = $idTransaksiHariIni->isEmpty()
-            ? 0.0
-            : (float) DetailPenjualan::whereIn('id_transaksi', $idTransaksiHariIni)
-                ->selectRaw('COALESCE(SUM(jumlah * harga_satuan), 0) as total')
-                ->value('total');
+        // LM1: Penjualan hari ini & Pendapatan hari ini (status != dibatalkan, AB-19, AB-54)
+        $lm1 = $this->ringkasanPenjualanTanggal($hariIniStr);
 
         // LM2: Tren pendapatan harian (tampilkan rentang 30 hari terakhir untuk grafik, atau 7 hari bila filter 7_hari)
         $jumlahHariTren = $periode === '7_hari' ? 7 : 30;
@@ -122,13 +140,13 @@ class DashboardService
                 ->selectRaw('COALESCE(SUM(jumlah_diterima * harga_aktual), 0) as total')
                 ->value('total');
 
+        // LM6: Jumlah laporan harian yang menunggu tinjauan manajer (status = dikirim)
+        $laporanMenungguTinjauan = LaporanHarian::where('status', StatusLaporan::Dikirim->value)->count();
+
         return [
             'periode' => $periode,
             'labelPeriode' => $labelPeriode,
-            'lm1' => [
-                'jumlah_transaksi' => $jumlahPenjualanHariIni,
-                'pendapatan' => $pendapatanHariIni,
-            ],
+            'lm1' => $lm1,
             'lm2' => $trenHarian,
             'lm3' => $produkTerlaris,
             'lm4' => $stokMenipis,
@@ -137,6 +155,9 @@ class DashboardService
                 'disetujui' => $jmlDisetujui,
                 'diterima' => $jmlDiterima,
                 'total_belanja_diterima' => $totalBelanjaDiterima,
+            ],
+            'lm6' => [
+                'menunggu_tinjauan' => $laporanMenungguTinjauan,
             ],
         ];
     }
