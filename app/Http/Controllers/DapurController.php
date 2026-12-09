@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\JenisLayanan;
 use App\Enums\StatusTransaksi;
+use App\Models\BahanBaku;
+use App\Models\Produk;
 use App\Models\TransaksiPenjualan;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -40,6 +42,30 @@ class DapurController extends Controller
                 'makan_di_tempat' => $jumlahMakanDiTempat,
                 'bawa_pulang' => $jumlahBawaPulang,
             ],
+        ]);
+    }
+
+    /**
+     * Halaman baca saja Data Bahan & Resep khusus Staf Dapur (Tahap Final Bagian A).
+     */
+    public function bahanResep(): View
+    {
+        $daftarProduk = Produk::with(['kategori', 'resep.bahan', 'artikelPengetahuan'])
+            ->where('aktif', true)
+            ->orderBy('kode_produk')
+            ->get();
+
+        // Urutkan bahan menipis di atas agar dapur segera mengetahui ketersediaan bahan
+        $daftarBahan = BahanBaku::orderByRaw('CASE WHEN stok_saat_ini < ambang_minimum THEN 0 ELSE 1 END')
+            ->orderBy('kode_bahan')
+            ->get();
+
+        $jumlahMenipis = $daftarBahan->filter(fn (BahanBaku $b) => $b->apakahMenipis())->count();
+
+        return view('dapur.bahan-resep', [
+            'daftarProduk' => $daftarProduk,
+            'daftarBahan' => $daftarBahan,
+            'jumlahMenipis' => $jumlahMenipis,
         ]);
     }
 }

@@ -60,6 +60,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('peran:staf_dapur')->group(function () {
         Route::get('/dapur', [DapurController::class, 'index'])->name('dapur.index');
+        Route::get('/dapur/bahan-resep', [DapurController::class, 'bahanResep'])->name('dapur.bahan-resep');
     });
 
     Route::middleware('peran:kasir,staf_gudang,manajer,admin')->group(function () {

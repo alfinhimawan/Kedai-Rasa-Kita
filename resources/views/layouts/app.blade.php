@@ -43,10 +43,10 @@
             ],
             'staf_dapur' => [
                 'Operasional Dapur' => [
-                    ['label' => 'Antrean Pesanan', 'route' => 'dapur.index', 'pola' => 'dapur.*', 'ikon' => 'daftar', 'aktif' => true],
+                    ['label' => 'Antrean Pesanan', 'route' => 'dapur.index', 'pola' => 'dapur.index', 'ikon' => 'daftar', 'aktif' => true],
                 ],
                 'Resep & Panduan' => [
-                    ['label' => 'Data Bahan & Resep', 'ikon' => 'tambah-polos', 'aktif' => false],
+                    ['label' => 'Data Bahan & Resep', 'route' => 'dapur.bahan-resep', 'pola' => 'dapur.bahan-resep', 'ikon' => 'master', 'aktif' => true],
                     ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
                 ],
             ],
