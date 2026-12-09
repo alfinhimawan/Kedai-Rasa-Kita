@@ -56,11 +56,12 @@ class DapurController extends Controller
             ->get();
 
         // Urutkan bahan menipis di atas agar dapur segera mengetahui ketersediaan bahan
+        /** @var \Illuminate\Database\Eloquent\Collection<int, BahanBaku> $daftarBahan */
         $daftarBahan = BahanBaku::orderByRaw('CASE WHEN stok_saat_ini < ambang_minimum THEN 0 ELSE 1 END')
             ->orderBy('kode_bahan')
             ->get();
 
-        $jumlahMenipis = $daftarBahan->filter(fn (BahanBaku $b) => $b->apakahMenipis())->count();
+        $jumlahMenipis = $daftarBahan->filter(fn ($b) => $b->apakahMenipis())->count();
 
         return view('dapur.bahan-resep', [
             'daftarProduk' => $daftarProduk,

@@ -7,6 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id_laporan
+ * @property \Illuminate\Support\Carbon $tanggal
+ * @property int $id_pembuat
+ * @property StatusLaporan $status
+ * @property int|null $id_peninjau
+ * @property string|null $tindak_lanjut
+ */
 class LaporanHarian extends Model
 {
     protected $table = 'laporan_harian';
