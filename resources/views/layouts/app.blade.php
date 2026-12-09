@@ -38,7 +38,7 @@
                 ],
                 'Laporan & Panduan' => [
                     ['label' => 'Laporan Harian', 'ikon' => 'dokumen', 'aktif' => false],
-                    ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
+                    ['label' => 'Panduan (KMS)', 'route' => 'panduan.index', 'pola' => 'panduan.*', 'ikon' => 'buku', 'aktif' => true],
                 ],
             ],
             'staf_dapur' => [
@@ -47,7 +47,7 @@
                 ],
                 'Resep & Panduan' => [
                     ['label' => 'Data Bahan & Resep', 'route' => 'dapur.bahan-resep', 'pola' => 'dapur.bahan-resep', 'ikon' => 'master', 'aktif' => true],
-                    ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
+                    ['label' => 'Panduan (KMS)', 'route' => 'panduan.index', 'pola' => 'panduan.*', 'ikon' => 'buku', 'aktif' => true],
                 ],
             ],
             'staf_gudang' => [
@@ -59,7 +59,7 @@
                     ['label' => 'Bahan & Pemasok', 'route' => 'master.bahan.index', 'pola' => 'master.*', 'ikon' => 'daun', 'aktif' => true],
                 ],
                 'Panduan' => [
-                    ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
+                    ['label' => 'Panduan (KMS)', 'route' => 'panduan.index', 'pola' => 'panduan.*', 'ikon' => 'buku', 'aktif' => true],
                 ],
             ],
             'manajer' => [
@@ -76,7 +76,7 @@
                 ],
                 'Laporan & Panduan' => [
                     ['label' => 'Laporan Harian', 'ikon' => 'dokumen', 'aktif' => false],
-                    ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
+                    ['label' => 'Panduan (KMS)', 'route' => 'panduan.index', 'pola' => 'panduan.*', 'ikon' => 'buku', 'aktif' => true],
                 ],
             ],
             'admin' => [
@@ -93,7 +93,7 @@
                     ['label' => 'Pengguna & Peran', 'route' => 'pengguna.index', 'pola' => 'pengguna.*', 'ikon' => 'pengguna', 'aktif' => true],
                 ],
                 'Panduan' => [
-                    ['label' => 'Panduan (KMS)', 'ikon' => 'buku', 'aktif' => false],
+                    ['label' => 'Panduan (KMS)', 'route' => 'panduan.index', 'pola' => 'panduan.*', 'ikon' => 'buku', 'aktif' => true],
                 ],
             ],
             default => [],

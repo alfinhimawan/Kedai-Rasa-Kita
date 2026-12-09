@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\ArtikelPengetahuan;
 use App\Models\BahanBaku;
 use App\Models\DokumenPembelian;
 use App\Models\Pengguna;
@@ -138,6 +139,18 @@ class NotifikasiService
                     'ikon' => 'shopping-cart',
                 ];
             }
+        }
+
+        // 5. Panduan & Basis Pengetahuan (semua peran)
+        $daftarPanduan = ArtikelPengetahuan::orderByDesc('diperbarui_pada')->limit(20)->get();
+        foreach ($daftarPanduan as $artikel) {
+            $hasil[] = [
+                'kategori' => 'Panduan (' . $artikel->jenis->label() . ')',
+                'judul' => $artikel->judul,
+                'keterangan' => 'Diperbarui ' . Format::tanggalSingkat($artikel->diperbarui_pada),
+                'url' => route('panduan.show', $artikel),
+                'ikon' => 'book-open',
+            ];
         }
 
         return $hasil;

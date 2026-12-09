@@ -8,6 +8,7 @@ use App\Http\Controllers\Master\KategoriController;
 use App\Http\Controllers\Master\PemasokController;
 use App\Http\Controllers\Master\ProdukController;
 use App\Http\Controllers\PembaruanTransaksiController;
+use App\Http\Controllers\PanduanController;
 use App\Http\Controllers\PembelianController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\ResepController;
@@ -108,4 +109,17 @@ Route::middleware('auth')->group(function () {
     Route::middleware('peran:manajer,admin')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
     });
+
+    // Bagian B Tahap Final: Panduan / KMS (KF23) — /panduan/buat didaftarkan sebelum /panduan/{artikel}
+    Route::get('/panduan', [PanduanController::class, 'index'])->name('panduan.index');
+
+    Route::middleware('peran:admin,manajer')->group(function () {
+        Route::get('/panduan/buat', [PanduanController::class, 'create'])->name('panduan.create');
+        Route::post('/panduan', [PanduanController::class, 'store'])->name('panduan.store');
+        Route::get('/panduan/{artikel}/ubah', [PanduanController::class, 'edit'])->name('panduan.edit');
+        Route::put('/panduan/{artikel}', [PanduanController::class, 'update'])->name('panduan.update');
+        Route::delete('/panduan/{artikel}', [PanduanController::class, 'destroy'])->name('panduan.destroy');
+    });
+
+    Route::get('/panduan/{artikel}', [PanduanController::class, 'show'])->name('panduan.show');
 });

@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\ArtikelPengetahuan;
 use App\Models\TransaksiPenjualan;
+use App\Policies\ArtikelPengetahuanPolicy;
 use App\Policies\TransaksiPolicy;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Gate;
@@ -22,5 +24,6 @@ class AppServiceProvider extends ServiceProvider
         }
 
         Gate::policy(TransaksiPenjualan::class, TransaksiPolicy::class);
+        Gate::policy(ArtikelPengetahuan::class, ArtikelPengetahuanPolicy::class);
     }
 }
